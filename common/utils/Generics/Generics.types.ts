@@ -171,6 +171,11 @@ export type DeepMutable<T> = T extends (...args: never[]) => unknown
         ? { -readonly [K in keyof T]: DeepMutable<T[K]> }
         : T
 
+/** Union of every leaf value in a nested object */
+export type DeepValueOf<T> = T extends object
+    ? { [K in keyof T]: DeepValueOf<T[K]> }[keyof T]
+    : T
+
 /**
  * ============================================================================
  * Optional / Required Keys

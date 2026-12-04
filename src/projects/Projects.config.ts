@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import { Paths } from '@common-utils'
 import { Xmas } from './Xmas'
 import { WordDuelArena } from './WordDuelArena'
 import { Session } from './WordDuelArena/Session'
@@ -15,30 +16,30 @@ const LevelCreator = lazy(() =>
 
 export const ProjectsConfig: Dictionary<ProjectRouteConfig> = {
     Xmas2025: {
-        path: '/projects/xmas2025',
+        path: Paths.Client.Projects.Xmas,
         Component: Xmas,
     },
     Typist: {
-        path: '/projects/typist',
+        path: Paths.Client.Projects.Typist,
         Component: Typist,
-        props: { pageName: 'typist', path: '/projects/typist' },
+        props: { pageName: 'typist', path: Paths.Client.Projects.Typist },
     },
     WordDuelArena: {
-        path: '/projects/word-duel-arena',
+        path: Paths.Client.Projects.WordDuelArena,
         Component: WordDuelArena,
     },
     Session: {
-        path: '/projects/word-duel-arena/session/:sessionId',
+        path: Paths.Client.Projects.Session,
         Component: Session,
     },
     LevelCreator: {
-        path: '/projects/wda-level-creator',
+        path: Paths.Client.Projects.LevelCreator,
         Component: LevelCreator,
         fallback: true,
     },
     Gym: {
-        path: '/projects/gym',
+        path: Paths.Client.Projects.Gym,
         Component: Gym,
-        props: { path: '/projects/gym' },
+        props: { path: Paths.Client.Projects.Gym },
     },
 }

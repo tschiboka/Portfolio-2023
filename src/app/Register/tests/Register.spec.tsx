@@ -62,7 +62,7 @@ describe('Register', () => {
         it('should navigate to /api/login when login button is clicked', async () => {
             const { form } = await RegisterTestUtils.render()
             await form.Button(buttons.login).Do.click()
-            expect(Test.Screen.Get.navigatedTo()).toBe(Paths.Client.Login)
+            expect(Test.Screen.Get.navigatedTo()).toBe(Paths.Client.App.Login)
         }))
 
     describe('Form validation', () => {

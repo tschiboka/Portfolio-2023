@@ -1,12 +1,13 @@
 import { screen, waitFor, within } from '@testing-library/react'
+import { Paths } from '@common-utils'
 import { PageSideMenuMockHandlers } from '@shared-components/PageSideMenu/tests'
 import { Test } from '@shared-components/Screen/tests'
 import { Projects } from '../Projects'
 
 const render = async () => {
     Test.Screen.Do.render({
-        path: '/projects',
-        children: <Projects pageName="projects" path="/projects" />,
+        path: Paths.Client.Portfolio.Projects,
+        children: <Projects pageName="projects" path={Paths.Client.Portfolio.Projects} />,
         handlers: [...PageSideMenuMockHandlers.Defaults],
     })
     await waitFor(() => expect(Test.LoadingIndicator.Has.isLoading()).toBe(false))

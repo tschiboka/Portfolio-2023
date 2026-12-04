@@ -17,10 +17,10 @@ type AboutProps = {
     path: string
 }
 
-export const About = ({ pageName }: AboutProps) => (
+export const About = ({ pageName, path }: AboutProps) => (
     <Screen
         title="tschiboka | About"
-        path="/about"
+        path={path}
         variant="portfolio"
         pageName={pageName}
         sideMenu={<PageSideMenu />}

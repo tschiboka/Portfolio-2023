@@ -1,6 +1,7 @@
 import Reindeer from '@projects/assets/xmas/reindeer.png'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { Paths } from '@common-utils'
 import { Form, Heading, LoadingIndicator, Main, Paragraph } from '@common-ux'
 import { Session } from '@shared-context'
 import { Screen } from '@shared-components/Screen/Screen'
@@ -63,7 +64,7 @@ export const Xmas = () => {
     return (
         <Screen
             title="tschiboka | Xmas 2025"
-            path="/xmas2025"
+            path={Paths.Client.Projects.Xmas}
             loginRequired
             className="Xmas"
             variant="app"

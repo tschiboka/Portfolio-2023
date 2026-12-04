@@ -13,7 +13,7 @@ type ProjectsProps = {
     path: string
 }
 
-export const Projects = ({ pageName }: ProjectsProps) => {
+export const Projects = ({ pageName, path }: ProjectsProps) => {
     const [selectedLanguages, setSelectedLanguages] = useState<Set<string>>(new Set())
     const [selectedFilter, setSelectedFilter] = useState<string>(ProjectsDefaults.defaultFilter)
 
@@ -47,7 +47,7 @@ export const Projects = ({ pageName }: ProjectsProps) => {
     return (
         <Screen
             title="tschiboka | Projects"
-            path="/projects"
+            path={path}
             variant="portfolio"
             pageName={pageName}
             sideMenu={<PageSideMenu />}

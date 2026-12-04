@@ -16,14 +16,57 @@ a `TODO` that carries a ticket reference. Each is registered in
 of the rules already shipping.
 
 The candidates came from an audit of every `SKILL.md` and every example file
-beside one — §5 holds the result. These twenty are the first pass; the remaining
-`New` rows stay there until a later ticket picks them up.
+beside one — §5 holds the result. These thirty-two are the first pass; the
+remaining `New` rows stay there until a later ticket picks them up.
 
-## 1.1 Info
+## 1.1 Shortlist
+
+The thirty-two rules this ticket ships, in step order. `curly` and
+`no-magic-numbers` are ESLint's own, configured in
+[`eslint.config.js`](../eslint.config.js); the other thirty are registry rules,
+each with a spec. `matching-spec` is deferred to
+[0011](./0011-matching-spec-fe.md).
+
+| #   | Rule                           | Example                                                 |
+| --- | ------------------------------ | ------------------------------------------------------- |
+| 1   | `exactly-one-export`           | `export const schema` + `resolver` → one export         |
+| 2   | `role-export-name`             | `Permissions.ts`: three guards → `Permissions`          |
+| 3   | `no-default-export`            | `export default App` → `export const App`               |
+| 4   | `no-magic-breakpoint`          | `1024px` in `@media` → `Const.Breakpoint.lg`            |
+| 5   | `no-raw-color`                 | `#191b21` → `Const.Color` / `var(--black-2)`            |
+| 6   | `no-raw-zindex`                | `zIndex: 5` → `Const.ZIndex.dropdown`                   |
+| 7   | `no-raw-font-size`             | `fontSize: '24px'` → `Const.Font.lg`                    |
+| 8   | `test-name-verb`               | `it('renders the row')` → `it('should render the row')` |
+| 9   | `no-spec-local-declaration`    | `const setupRow = …` at suite level → `.spec.utils.ts`  |
+| 10  | `no-braced-arrow-body`         | `() => { void reset() }` → `() => void reset()`         |
+| 11  | `queries-export-shape`         | `useGetActivityFeed:` → `useGet:`                       |
+| 12  | `no-inline-validation-literal` | `.min(10)` → `fieldLimits.phone.min`                    |
+| 13  | `validation-message-source`    | `'Please select words'` → `ValidationMessage.Required`  |
+| 14  | `resolver-in-schema`           | `yupResolver` in `Login.tsx` → `Login.schema.ts`        |
+| 15  | `no-duplicate-import`          | two `@common-ux` imports → one                          |
+| 16  | `no-loop-statement`            | `for (el of siblings)` → `flatMap`                      |
+| 17  | `todo-ticket-ref`              | `// TODO: move` → `// TODO [0010]: move`                |
+| 18  | `role-file-pascal`             | `mergeStatus.types.ts` → `MergeStatus.types.ts`         |
+| 19  | `no-mixed-import-kind`         | `import { hasLength, type Optional }` → two imports     |
+| 20  | `import-order`                 | `./Row` above `react` → `react` first                   |
+| 21  | `export-order`                 | `export type` above `export { Row }` → type last        |
+| 22  | `no-duplicate-export`          | two `./Row` re-exports → one                            |
+| 23  | `no-qualified-type`            | `React.FormEvent` → `FormEvent`                         |
+| 24  | `no-empty-row-in-object`       | a blank row between `title` and `columns` → none        |
+| 25  | `predicate-case`               | `message.length > 0` → `Predicate.isNonEmpty(message)`  |
+| 26  | `alias-shape`                  | `string \| null` → `Nullable<string>`                   |
+| 27  | `curly`                        | `if (!user) { return }` → `if (!user) return`           |
+| 28  | `no-react-namespace`           | `import * as React` → `import { StrictMode }`           |
+| 29  | `no-magic-numbers`             | `100` inline → `fieldLimits.maxUsers.max`               |
+| 30  | `single-local-type`            | `type Props` → `type RowProps`                          |
+| 31  | `no-interface`                 | `interface Word` → `type Word`                          |
+| 32  | `regexp-registry`              | `/^[0-9]+$/` → `Regexp.Digits`                          |
+
+## 1.2 Info
 
 | Status       | Done — Step 3 continues in [0011](./0011-matching-spec-fe.md) |
 | ------------ | ------------------------------------------------------------- |
-| Last updated | 2026-11-20                                                    |
+| Last updated | 2026-11-27                                                    |
 | Created      | 2026-09-25                                                    |
 | Scope        | `rules/`                                                      |
 

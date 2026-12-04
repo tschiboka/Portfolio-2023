@@ -1,5 +1,5 @@
-/* eslint-disable standards/no-deep-import -- TODO [0006] this file is compiled into the node ESM rules build, which needs an extension */
-import { Regexp } from '../Regexp/Regexp.js'
+// `.js` is required: this file is compiled into the Node ESM rules build.
+import { Regexp } from '../Regexp/index.js'
 import type {
     Defined,
     Dictionary,
@@ -10,7 +10,7 @@ import type {
     Primitive,
     Truthy,
     TypeGuard,
-} from '../Generics/Generics.types.js'
+} from '../Generics/index.js'
 
 /**
  * Type guard that checks whether a value is neither `null` nor `undefined`.

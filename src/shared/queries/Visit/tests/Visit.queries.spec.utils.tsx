@@ -19,7 +19,7 @@ const settle = () => waitFor(() => expect(detectIncognito).toHaveBeenCalled())
 
 export const VisitQueriesTestUtils = {
     spies: { detectIncognito },
-    customRender: (path: string = Paths.Client.Home) =>
+    customRender: (path: string = Paths.Client.App.Home) =>
         Test.Screen.Do.render({
             path,
             children: <Recorder path={path} />,

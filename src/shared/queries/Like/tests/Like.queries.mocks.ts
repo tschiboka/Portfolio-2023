@@ -6,7 +6,7 @@ import type { GetLikeResponse, GetLikeSummaryResponse, PostLikeResponse } from '
 /** Base like response, recorded against the client home route. */
 const postLike = MockBuilder<PostLikeResponse>({
     like: {
-        path: Paths.Client.Home,
+        path: Paths.Client.App.Home,
         likeDate: TestMocks.createdAt,
     },
 })
@@ -16,7 +16,7 @@ const getLikes = MockBuilder<GetLikeResponse>({ likes: 1 })
 
 /** Counts for every path, keyed by path. */
 const getLikeSummary = MockBuilder<GetLikeSummaryResponse>({
-    likes: { [Paths.Client.Home]: 1 },
+    likes: { [Paths.Client.App.Home]: 1 },
 })
 
 export const LikeQueriesMocks = { postLike, getLikes, getLikeSummary }

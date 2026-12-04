@@ -77,6 +77,24 @@ satisfied by the installed linter version — see `ruleBuilder.build` in
 `builder.ts`. An unsatisfied requirement is skipped silently, so a mistyped
 `min` reads exactly like a rule that never fires.
 
+## Shared code
+
+Rules import four folders from `common/utils`: `Generics`, `Predicate`, `Regexp`
+and `Strings`. This tsconfig compiles them too — `rootDir: ".."`, `module:
+NodeNext` — so they ship in `rules/dist` as ESM.
+
+Node ESM does not guess extensions, so every relative specifier inside those four
+folders ends in `.js`, barrels included:
+
+```ts
+import { isFalsy } from '../../Predicate/index.js'
+```
+
+Everything else in `common/` is compiled by Vite for the app alone, where
+extensions are resolved for you — so those files carry none. Adding a fifth
+`common/` import here means its whole folder joins the build and gains `.js`
+specifiers.
+
 ## Rule
 
 Only three things are required. Everything else is metadata for editors, tooling and docs.

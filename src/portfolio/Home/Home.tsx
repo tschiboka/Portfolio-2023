@@ -6,12 +6,13 @@ import { Intro } from './Intro'
 
 type HomeProps = {
     pageName: string
+    path: string
 }
 
-export const Home = ({ pageName }: HomeProps) => (
+export const Home = ({ pageName, path }: HomeProps) => (
     <Screen
         title="tschiboka | Home"
-        path="/"
+        path={path}
         variant="portfolio"
         pageName={pageName}
         sideMenu={<PageSideMenu />}

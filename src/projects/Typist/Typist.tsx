@@ -6,11 +6,11 @@ import { TypistProvider } from './Typist.provider'
 import { HeadsUpDisplay } from './HeadsUpDisplay'
 import type { ScreenProps } from '@shared-components/Screen'
 
-export const Typist = ({ pageName }: Pick<ScreenProps, 'pageName' | 'path'>) => (
+export const Typist = ({ pageName, path }: Pick<ScreenProps, 'pageName' | 'path'>) => (
     <TypistProvider>
         <Screen
             title="tschiboka | Typist"
-            path="/projects/typist"
+            path={path}
             className="Typist"
             variant="portfolio"
             pageName={pageName}

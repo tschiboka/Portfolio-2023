@@ -28,7 +28,7 @@ Covers:
 - accessors
 - spec structure and assertions
 
-Does not decide what a feature should do, and does not score code quality — that is `review-file` and `review-feature`.
+Does not decide what a feature should do, and does not judge code quality — that is `review-file` and `review-feature`.
 
 ## Rules
 

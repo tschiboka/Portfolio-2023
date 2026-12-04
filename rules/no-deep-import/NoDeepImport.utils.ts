@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { isUndefined } from '../../common/utils/Predicate/Predicate.js'
+import { isDefined, isUndefined } from '../../common/utils/Predicate/Predicate.js'
 import type { Optional } from '../../common/utils/Generics/Generics.types.js'
 
 /** The files a folder uses to declare itself a barrel. */
@@ -13,6 +13,15 @@ const isAscent = (segment: string): boolean => segment === '.' || segment === '.
 const isExempt = (segments: string[]): boolean => segments.includes('tests')
 
 const isRelative = (source: string): boolean => source.startsWith('./') || source.startsWith('../')
+
+/** The extension a Node ESM build needs, taken from the specifier the author already wrote. */
+const EmittedExtensions = /\.([cm]?js|jsx)$/
+
+const extensionOf = (source: string): Optional<string> => {
+    const match = EmittedExtensions.exec(source)
+
+    return isDefined(match?.[1]) ? match[1] : undefined
+}
 
 /** Whether a folder declares a barrel, asked of the disk rather than guessed from its name. */
 const hasBarrel = (folder: string): boolean =>
@@ -45,5 +54,11 @@ export const getBarrelSpecifier = (source: string, filename: string): Optional<s
         .map((_, index) => names.length - index - 1)
         .find((candidate) => hasBarrel(folderAt(candidate)))
 
-    return isUndefined(depth) ? undefined : [...ascent, ...names.slice(0, depth)].join('/')
+    if (isUndefined(depth)) return undefined
+
+    const barrel = [...ascent, ...names.slice(0, depth)]
+    const extension = extensionOf(source)
+    const specifier = (isDefined(extension) ? [...barrel, `index.${extension}`] : barrel).join('/')
+
+    return specifier === source ? undefined : specifier
 }

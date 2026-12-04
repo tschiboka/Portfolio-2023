@@ -9,7 +9,7 @@ const { Counter, Summary, Poster, countText } = LikeQueriesTestUtils
 describe('LikeQueries', () => {
     describe('useGet', () => {
         it('should render the count for the given path', async () => {
-            LikeQueriesTestUtils.customRender(<Counter path={Paths.Client.Home} />, [
+            LikeQueriesTestUtils.customRender(<Counter path={Paths.Client.App.Home} />, [
                 LikeQueriesMockHandlers.Get,
             ])
 
@@ -40,7 +40,7 @@ describe('LikeQueries', () => {
 
     describe('usePost', () =>
         it('should report success when the post lands with a session', async () => {
-            LikeQueriesTestUtils.customRender(<Poster path={Paths.Client.Home} />)
+            LikeQueriesTestUtils.customRender(<Poster path={Paths.Client.App.Home} />)
 
             expect(await screen.findByText('posted:true')).toBeDefined()
         }))

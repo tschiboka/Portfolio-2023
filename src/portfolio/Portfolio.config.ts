@@ -1,3 +1,4 @@
+import { Paths } from '@common-utils'
 import { Home } from './Home'
 import { About } from './About'
 import { Projects } from './Projects'
@@ -25,102 +26,120 @@ import type { PortfolioRouteConfig } from './Portfolio.types'
 
 export const PortfolioConfig: Dictionary<PortfolioRouteConfig> = {
     Home: {
-        path: '/',
+        path: Paths.Client.Portfolio.Home,
         Component: Home,
-        props: { pageName: 'Home', path: '/' },
+        props: { pageName: 'Home', path: Paths.Client.Portfolio.Home },
     },
     About: {
-        path: '/about',
+        path: Paths.Client.Portfolio.About,
         Component: About,
-        props: { pageName: 'About', path: '/about' },
+        props: { pageName: 'About', path: Paths.Client.Portfolio.About },
     },
     Projects: {
-        path: '/projects',
+        path: Paths.Client.Portfolio.Projects,
         Component: Projects,
-        props: { pageName: 'Projects', path: '/projects' },
+        props: { pageName: 'Projects', path: Paths.Client.Portfolio.Projects },
     },
     Blog: {
-        path: '/blog',
+        path: Paths.Client.Portfolio.Blog,
         Component: Blog,
-        props: { pageName: 'Blog', path: '/blog' },
+        props: { pageName: 'Blog', path: Paths.Client.Portfolio.Blog },
     },
     Contact: {
-        path: '/contact',
+        path: Paths.Client.Portfolio.Contact,
         Component: Contact,
-        props: { pageName: 'Contact', path: '/contact' },
+        props: { pageName: 'Contact', path: Paths.Client.Portfolio.Contact },
     },
     PrivacyPolicy: {
-        path: '/privacy-policy',
+        path: Paths.Client.Portfolio.PrivacyPolicy,
         Component: PrivacyPolicy,
-        props: { pageName: 'privacy-policy', path: '/privacy-policy' },
+        props: { pageName: 'privacy-policy', path: Paths.Client.Portfolio.PrivacyPolicy },
     },
     RiffMaster: {
-        path: '/blog/riffmaster',
+        path: Paths.Client.Portfolio.Article.RiffMaster,
         Component: RiffMaster,
-        props: { pageName: 'riffmaster', path: '/blog/riffmaster' },
+        props: { pageName: 'riffmaster', path: Paths.Client.Portfolio.Article.RiffMaster },
     },
     SoundsWithHowler: {
-        path: '/blog/sounds-with-howler',
+        path: Paths.Client.Portfolio.Article.SoundsWithHowler,
         Component: SoundsWithHowler,
-        props: { pageName: 'sounds-with-howler', path: '/blog/sounds-with-howler' },
+        props: {
+            pageName: 'sounds-with-howler',
+            path: Paths.Client.Portfolio.Article.SoundsWithHowler,
+        },
     },
     JsDateValidation: {
-        path: '/blog/js-date-validation',
+        path: Paths.Client.Portfolio.Article.JsDateValidation,
         Component: JsDateValidation,
-        props: { pageName: 'js-date-validation', path: '/blog/js-date-validation' },
+        props: {
+            pageName: 'js-date-validation',
+            path: Paths.Client.Portfolio.Article.JsDateValidation,
+        },
     },
     JsSorting: {
-        path: '/blog/js-sorting',
+        path: Paths.Client.Portfolio.Article.JsSorting,
         Component: JsSorting,
-        props: { pageName: 'js-sorting', path: '/blog/js-sorting' },
+        props: { pageName: 'js-sorting', path: Paths.Client.Portfolio.Article.JsSorting },
     },
     GreenRooftop: {
-        path: '/blog/green-rooftop',
+        path: Paths.Client.Portfolio.Article.GreenRooftop,
         Component: GreenRooftop,
-        props: { pageName: 'green-rooftop', path: '/blog/green-rooftop' },
+        props: { pageName: 'green-rooftop', path: Paths.Client.Portfolio.Article.GreenRooftop },
     },
     CyclicEmailScheduling: {
-        path: '/blog/cyclic-email-scheduling',
+        path: Paths.Client.Portfolio.Article.CyclicEmailScheduling,
         Component: CyclicEmailScheduling,
-        props: { pageName: 'cyclic-email-scheduling', path: '/blog/cyclic-email-scheduling' },
+        props: {
+            pageName: 'cyclic-email-scheduling',
+            path: Paths.Client.Portfolio.Article.CyclicEmailScheduling,
+        },
     },
     ReactAnatomy: {
-        path: '/blog/brief-react-anatomy',
+        path: Paths.Client.Portfolio.Article.ReactAnatomy,
         Component: ReactAnatomy,
-        props: { pageName: 'brief-react-anatomy', path: '/blog/brief-react-anatomy' },
+        props: {
+            pageName: 'brief-react-anatomy',
+            path: Paths.Client.Portfolio.Article.ReactAnatomy,
+        },
     },
     GitCheatsheet: {
-        path: '/blog/git-cheatsheet',
+        path: Paths.Client.Portfolio.Article.GitCheatsheet,
         Component: GitCheatsheet,
-        props: { pageName: 'git-cheatsheet', path: '/blog/git-cheatsheet' },
+        props: { pageName: 'git-cheatsheet', path: Paths.Client.Portfolio.Article.GitCheatsheet },
     },
     Maybe: {
-        path: '/blog/maybe',
+        path: Paths.Client.Portfolio.Article.Maybe,
         Component: Maybe,
-        props: { pageName: 'maybe', path: '/blog/maybe' },
+        props: { pageName: 'maybe', path: Paths.Client.Portfolio.Article.Maybe },
     },
     HookPattern: {
-        path: '/blog/hook-pattern',
+        path: Paths.Client.Portfolio.Article.HookPattern,
         Component: HookPattern,
-        props: { pageName: 'hook-pattern', path: '/blog/hook-pattern' },
+        props: { pageName: 'hook-pattern', path: Paths.Client.Portfolio.Article.HookPattern },
     },
     StoppingTestEntropy: {
-        path: '/blog/stopping-test-entropy',
+        path: Paths.Client.Portfolio.Article.StoppingTestEntropy,
         Component: StoppingTestEntropy,
-        props: { pageName: 'stopping-test-entropy', path: '/blog/stopping-test-entropy' },
+        props: {
+            pageName: 'stopping-test-entropy',
+            path: Paths.Client.Portfolio.Article.StoppingTestEntropy,
+        },
     },
     DailyAnalyticsEmail: {
-        path: '/blog/daily-analytics-email',
+        path: Paths.Client.Portfolio.Article.DailyAnalyticsEmail,
         Component: DailyAnalyticsEmail,
-        props: { pageName: 'daily-analytics-email', path: '/blog/daily-analytics-email' },
+        props: {
+            pageName: 'daily-analytics-email',
+            path: Paths.Client.Portfolio.Article.DailyAnalyticsEmail,
+        },
     },
     ZIndexLayers: {
-        path: '/blog/z-index-layers',
+        path: Paths.Client.Portfolio.Article.ZIndexLayers,
         Component: ZIndexLayers,
-        props: { pageName: 'z-index-layers', path: '/blog/z-index-layers' },
+        props: { pageName: 'z-index-layers', path: Paths.Client.Portfolio.Article.ZIndexLayers },
     },
     Clock: {
-        path: '/clock',
+        path: Paths.Client.Portfolio.Clock,
         Component: Clock,
     },
 }

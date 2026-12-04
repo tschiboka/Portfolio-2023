@@ -76,10 +76,7 @@ window.scrollTo = vi.fn()
 // or other async side effects that trigger state updates outside of act().
 // All such warnings in this suite are false positives — the tests pass correctly.
 // Add new patterns here as needed — each entry is checked against the full message.
-const suppressedActPatterns = [
-    'inside a test was not wrapped in act',
-    'React Router Future Flag Warning',
-]
+const suppressedActPatterns = ['inside a test was not wrapped in act']
 
 // The version check narrates every poll; filter just those lines so spec output stays readable.
 const suppressedVersionPatterns = [

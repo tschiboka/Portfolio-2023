@@ -6,7 +6,7 @@ import type { PostVisitResponse } from '@common-types'
 /** Base visit response, recorded against the client home route. */
 const postVisit = MockBuilder<PostVisitResponse>({
     visit: {
-        path: Paths.Client.Home,
+        path: Paths.Client.App.Home,
         visitDate: TestMocks.createdAt,
     },
 })

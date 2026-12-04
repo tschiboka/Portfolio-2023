@@ -7,14 +7,10 @@ import type { Buildable } from '@common-ux/Test/Server'
 
 export const EmailVerificationTestUtils = {
     token: TestMocks.token,
-    route: `/api/email-verification/${TestMocks.token}`,
-    loginPath: Paths.Client.Login,
-    labels: {
-        heading: 'Verifying your email address',
-    },
-    messages: {
-        rejected: 'Verification token expired',
-    },
+    route: `${Paths.Client.App.EmailVerification}/${TestMocks.token}`,
+    loginPath: Paths.Client.App.Login,
+    labels: { heading: 'Verifying your email address' },
+    messages: { rejected: 'Verification token expired' },
     rejectedHandlers: [EmailVerificationMockHandlers.Confirm.PostRejected] as Buildable[],
     rejectedWithoutMessageHandlers: [
         EmailVerificationMockHandlers.Confirm.PostRejectedNoMessage,

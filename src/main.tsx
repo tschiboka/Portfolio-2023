@@ -1,23 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { RouterProvider } from 'react-router-dom'
-import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
-import { AppProvider, Session, Version } from '@shared-context'
+import { App } from './app'
 import { router } from './routes'
 import './main.styles.scss'
 
-const client = new QueryClient()
+const root = document.getElementById('root')
 
-createRoot(document.getElementById('root')!).render(
+if (!root) throw new Error('Root element not found')
+
+createRoot(root).render(
     <StrictMode>
-        <QueryClientProvider client={client}>
-            <Session.Provider>
-                <AppProvider>
-                    <Version.Provider>
-                        <RouterProvider router={router} />
-                    </Version.Provider>
-                </AppProvider>
-            </Session.Provider>
-        </QueryClientProvider>
+        <App router={router} />
     </StrictMode>,
 )

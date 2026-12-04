@@ -50,7 +50,7 @@ const trackRequests = (path: string) => {
  * token, and the request log.
  *
  * @example
- * LikeQueriesTestUtils.customRender(<Counter path={Paths.Client.Home} />)
+ * LikeQueriesTestUtils.customRender(<Counter path={Paths.Client.App.Home} />)
  */
 export const LikeQueriesTestUtils = {
     Counter,
@@ -63,7 +63,7 @@ export const LikeQueriesTestUtils = {
         handlers: Buildable[] = LikeQueriesMockHandlers.Defaults,
     ) =>
         Test.Screen.Do.render({
-            path: Paths.Client.Home,
+            path: Paths.Client.App.Home,
             children,
             handlers,
             session: { session: { token: TestMocks.token } },

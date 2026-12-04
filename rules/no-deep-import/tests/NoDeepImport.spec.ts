@@ -38,6 +38,11 @@ ruleTester.run('no-deep-import', Rules.Eslint.NoDeepImport9, {
             code: "import { HomeHarness } from '../tests/Home.harness'",
             filename: inRepo('src/app/Home/WebsiteStats/WebsiteStats.tsx'),
         },
+        {
+            name: 'should not throw when an ESM import already names the barrel',
+            code: "import { Regexp } from '../Regexp/index.js'",
+            filename: inRepo('common/utils/Predicate/Probe.ts'),
+        },
     ],
     invalid: [
         problemFor('src/app/Probe.ts', "import { Home } from './Home/Home'", './Home'),
@@ -52,6 +57,11 @@ ruleTester.run('no-deep-import', Rules.Eslint.NoDeepImport9, {
             'src/app/Home/tests/Probe.ts',
             "import { WebsiteStats } from '../WebsiteStats/WebsiteStats'",
             '../WebsiteStats',
+        ),
+        problemFor(
+            'common/utils/Predicate/Probe.ts',
+            "import { Regexp } from '../Regexp/Regexp.js'",
+            '../Regexp/index.js',
         ),
     ],
 })

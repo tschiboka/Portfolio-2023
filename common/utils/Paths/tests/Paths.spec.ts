@@ -1,5 +1,7 @@
 import { apiPathBuilder, Paths, getURL } from '..'
+import { isString } from '../../Predicate'
 import type { PathKey } from '..'
+import type { Dictionary } from '../../Generics'
 
 describe('getURL', () => {
     const originalHostname = window.location.hostname
@@ -61,13 +63,15 @@ describe('Paths', () => {
             Gym: 'projects/gym',
         }))
 
-    it('should have Client pages with all keys', () =>
-        expect(Paths.Client).toEqual({
-            Login: '/api/login',
-            Register: '/api/register',
-            Home: '/api/home',
-            EmailVerification: '/api/email-verification',
-        }))
+    it('should have Client routes grouped by area', () =>
+        expect(Object.keys(Paths.Client)).toEqual(['App', 'Portfolio', 'Projects']))
+
+    it('should give every Client route a leading slash', () => {
+        const collect = (node: unknown): string[] =>
+            isString(node) ? [node] : Object.values(node as Dictionary).flatMap(collect)
+
+        expect(collect(Paths.Client).every((route) => route.startsWith('/'))).toBe(true)
+    })
 
     it('should give every Api endpoint a value', () =>
         Object.values(Paths.Server.Api).forEach((value) => expect(value).toBeTruthy()))

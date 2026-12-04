@@ -24,7 +24,7 @@ const usePost = (token: string): UsePostResult => {
         ...request.Post({
             onSuccess: () => {
                 setMessage(ClientMessage.Success.Verified('email'))
-                void navigate(Paths.Client.Login)
+                void navigate(Paths.Client.App.Login)
             },
             onError: (error) =>
                 setMessage(errorMessage(error, ClientMessage.Failure.Verify('email'))),

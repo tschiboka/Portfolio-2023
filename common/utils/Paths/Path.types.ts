@@ -1,4 +1,4 @@
-import type { ValueOf } from '@common-utils'
+import type { DeepValueOf } from '@common-utils'
 import type { Paths } from './Paths'
 
 /** Every server endpoint group — the box a `PathKey` is looked up in. */
@@ -8,4 +8,4 @@ export type ServerGroup = keyof typeof Paths.Server
 export type PathKey = keyof (typeof Paths.Server)['Api'] | keyof (typeof Paths.Server)['Projects']
 
 /** Every page route the router serves. */
-export type ClientRoute = ValueOf<typeof Paths.Client>
+export type ClientRoute = DeepValueOf<typeof Paths.Client>

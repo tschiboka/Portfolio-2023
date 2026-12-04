@@ -132,7 +132,7 @@ describe('Screen', () => {
                 session: { isAuthenticated: false, isAuthLoading: false },
             })
 
-            expect(Test.Screen.Get.navigatedTo()).toBe(Paths.Client.Login)
+            expect(Test.Screen.Get.navigatedTo()).toBe(Paths.Client.App.Login)
         })
 
         it('should not redirect when loginRequired and authenticated', () => {

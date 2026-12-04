@@ -122,7 +122,7 @@ export const Register = ({ path, pageName }: RegisterProps) => {
                     <Form.ButtonGroup>
                         <Form.Button
                             variant="secondary"
-                            onClick={() => navigate(Paths.Client.Login)}
+                            onClick={() => navigate(Paths.Client.App.Login)}
                         >
                             Login
                         </Form.Button>
