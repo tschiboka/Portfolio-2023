@@ -134,7 +134,7 @@ export const Forms = ({ path }: FormsProps) => {
 
     return (
         <Screen
-            title={'tschiboka | Forms'}
+            title="tschiboka | Forms"
             path={path}
             variant="app"
             pageName="Projects"

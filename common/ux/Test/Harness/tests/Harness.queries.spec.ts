@@ -11,7 +11,7 @@ describe('Harness queries', () => {
         it('should find an element by every recipe kind', () => {
             const Spec = mount()
             expect(Spec.Get.save().tagName).toBe('BUTTON')
-            expect(Spec.Get.heading().textContent).toBe('Title')
+            expect(Spec.Get.heading()).toHaveTextContent('Title')
             expect(Spec.Get.name().id).toBe('name')
             expect(Spec.Get.placeholder().id).toBe('name')
             expect(Spec.Get.typed().id).toBe('name')
@@ -24,16 +24,16 @@ describe('Harness queries', () => {
         it('should throw when the index is past the last match', () =>
             expect(() => mount().Get.outOfRange()).toThrow('not found'))
 
-        it('should filter by a regular expression', () =>
-            expect(
-                mount()
-                    .GetAll.bananaRegex()
-                    .map((item) => item.textContent),
-            ).toEqual(['Banana yellow']))
+        it('should filter by a regular expression', () => {
+            const found = mount().GetAll.bananaRegex()
+
+            expect(found).toHaveLength(1)
+            expect(found[0]).toHaveTextContent('Banana yellow')
+        })
 
         it('should find an element inside another declared key', () => {
             const Spec = mount()
-            expect(Spec.Get.inner().textContent).toBe('Inner')
+            expect(Spec.Get.inner()).toHaveTextContent('Inner')
         })
 
         it('should throw when nothing matches', () =>
@@ -43,10 +43,10 @@ describe('Harness queries', () => {
             expect(() => mount().Get.items()).toThrow('more than one match'))
 
         it('should pick the match at index', () =>
-            expect(mount().Get.secondApple().textContent).toBe('Apple green'))
+            expect(mount().Get.secondApple()).toHaveTextContent('Apple green'))
 
         it('should narrow by hasText before picking', () =>
-            expect(mount().Get.banana().textContent).toBe('Banana yellow'))
+            expect(mount().Get.banana()).toHaveTextContent('Banana yellow'))
 
         it('should answer null on Query when nothing matches', () =>
             expect(mount().Query.missing()).toBeNull())
@@ -62,12 +62,13 @@ describe('Harness queries', () => {
     describe('a list lookup', () => {
         it('should return every match', () => expect(mount().GetAll.items()).toHaveLength(3))
 
-        it('should keep only the matches hasText allows', () =>
-            expect(
-                mount()
-                    .GetAll.apple()
-                    .map((item) => item.textContent),
-            ).toEqual(['Apple red', 'Apple green']))
+        it('should keep only the matches hasText allows', () => {
+            const found = mount().GetAll.apple()
+
+            expect(found).toHaveLength(2)
+            expect(found[0]).toHaveTextContent('Apple red')
+            expect(found[1]).toHaveTextContent('Apple green')
+        })
 
         it('should ignore index on the list channels', () =>
             expect(mount().GetAll.secondApple()).toHaveLength(2))
@@ -85,10 +86,10 @@ describe('Harness queries', () => {
 
     describe('a rooted harness', () => {
         it('should search inside the root by default', () =>
-            expect(mountRooted().Get.inner().textContent).toBe('Inner'))
+            expect(mountRooted().Get.inner()).toHaveTextContent('Inner'))
 
         it('should ignore the root when a recipe says screen', () =>
-            expect(mountRooted().Get.outside().textContent).toBe('Save'))
+            expect(mountRooted().Get.outside()).toHaveTextContent('Save'))
     })
 
     describe('Has', () =>

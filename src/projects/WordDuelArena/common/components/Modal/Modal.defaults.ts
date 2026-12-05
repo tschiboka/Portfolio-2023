@@ -1,5 +1,8 @@
 import { InvitationModal } from '../../../Home/components/InvitationModal'
 
+/** Getters, not values: `Modal` and `InvitationModal` import each other, so reading the binding at module scope throws. */
 export const ModalDefaults = {
-    invite: InvitationModal,
+    get invite() {
+        return InvitationModal
+    },
 }

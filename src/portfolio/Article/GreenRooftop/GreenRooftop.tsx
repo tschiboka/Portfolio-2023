@@ -50,7 +50,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={introImg}
                     size="md"
                     bgColor="white"
-                    alt={'Green Plant'}
+                    alt="Green Plant"
                     zoomAllowed={false}
                 />
                 <Paragraph>
@@ -90,7 +90,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={conceptImg}
                     size="md"
                     bgColor="white"
-                    alt={'Conceptual Drawing'}
+                    alt="Conceptual Drawing"
                     zoomAllowed={true}
                     caption="Conceptual Drawing"
                 />
@@ -119,7 +119,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={microcontrollerImg}
                     size="md"
                     bgColor="white"
-                    alt={'Arduino Rev 2 Wifi'}
+                    alt="Arduino Rev 2 Wifi"
                     zoomAllowed={true}
                     caption="Arduino Rev 2 Wifi"
                     reference={references[1]}
@@ -141,7 +141,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={moistureSensorImg}
                     size="sm"
                     bgColor="white"
-                    alt={'Grove Moisture Sensor'}
+                    alt="Grove Moisture Sensor"
                     zoomAllowed={true}
                     caption="Grove Moisture Sensor"
                 />
@@ -153,7 +153,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={lightSensorImg}
                     size="sm"
                     bgColor="white"
-                    alt={'Light Sensor'}
+                    alt="Light Sensor"
                     zoomAllowed={true}
                     caption="Light Sensor"
                 />
@@ -171,7 +171,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={dhtImg}
                     size="sm"
                     bgColor="white"
-                    alt={'DHT Sensor'}
+                    alt="DHT Sensor"
                     zoomAllowed={true}
                     caption="DHT Sensor"
                 />
@@ -187,7 +187,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={liquidLevelSensorImg}
                     size="sm"
                     bgColor="white"
-                    alt={'Liquid Level Sensor'}
+                    alt="Liquid Level Sensor"
                     zoomAllowed={true}
                     caption="Liquid Level Sensor"
                 />
@@ -200,7 +200,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={userIOImg}
                     size="lg"
                     bgColor="white"
-                    alt={'User IO'}
+                    alt="User IO"
                     zoomAllowed={true}
                     caption="UserIO"
                 />
@@ -217,7 +217,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={ledsImg}
                     size="sm"
                     bgColor="white"
-                    alt={'LEDs'}
+                    alt="LEDs"
                     zoomAllowed={true}
                     caption="LEDs"
                 />
@@ -233,7 +233,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={lcdImg}
                     size="sm"
                     bgColor="white"
-                    alt={'LCD'}
+                    alt="LCD"
                     zoomAllowed={true}
                     caption="LCD"
                 />
@@ -248,7 +248,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={buzzerImg}
                     size="sm"
                     bgColor="white"
-                    alt={'Buzzer'}
+                    alt="Buzzer"
                     zoomAllowed={true}
                     caption="Buzzer"
                 />
@@ -277,7 +277,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={protocolsImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Protocols'}
+                    alt="Protocols"
                     zoomAllowed={true}
                     caption="Protocols"
                 />
@@ -295,7 +295,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={useCaseImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Use Case Diagram'}
+                    alt="Use Case Diagram"
                     zoomAllowed={true}
                     caption="Use Case Diagram"
                 />
@@ -314,7 +314,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={sequenceImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Sequence Diagram'}
+                    alt="Sequence Diagram"
                     zoomAllowed={true}
                     caption="Sequence Diagram"
                 />
@@ -329,7 +329,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={activityImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Activity Diagram'}
+                    alt="Activity Diagram"
                     zoomAllowed={true}
                     caption="Activity Diagram"
                 />
@@ -344,7 +344,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={electricDesignImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Electric Design'}
+                    alt="Electric Design"
                     zoomAllowed={true}
                     caption="Electric Design"
                 />
@@ -363,7 +363,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={projectionDiagramImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Projection Diagram'}
+                    alt="Projection Diagram"
                     zoomAllowed={true}
                     caption="Projection Diagram"
                 />
@@ -380,7 +380,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={menuImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Menu'}
+                    alt="Menu"
                     zoomAllowed={true}
                     caption="Menu"
                 />
@@ -398,7 +398,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={restfulImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Routes'}
+                    alt="Routes"
                     zoomAllowed={true}
                     caption="Routes"
                 />
@@ -412,7 +412,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={erImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Entity Diagram'}
+                    alt="Entity Diagram"
                     zoomAllowed={true}
                     caption="Entity Diagram"
                 />
@@ -430,7 +430,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={wireframesImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Wireframes'}
+                    alt="Wireframes"
                     zoomAllowed={true}
                     caption="Wireframes"
                 />
@@ -446,7 +446,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={plasticComponentsImg}
                     size="md"
                     bgColor="white"
-                    alt={'Plastic Components'}
+                    alt="Plastic Components"
                     zoomAllowed={true}
                     caption="Plastic Components"
                 />
@@ -454,7 +454,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={electricHousingImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Electric Housing'}
+                    alt="Electric Housing"
                     zoomAllowed={true}
                     caption="Electric Housing"
                 />
@@ -467,7 +467,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={assembly1Img}
                     size="md"
                     bgColor="white"
-                    alt={'Assembly 1'}
+                    alt="Assembly 1"
                     zoomAllowed={true}
                     caption="Assembly 1"
                 />
@@ -475,7 +475,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={assembly2Img}
                     size="lg"
                     bgColor="white"
-                    alt={'Assembly 2'}
+                    alt="Assembly 2"
                     zoomAllowed={true}
                     caption="Assembly 2"
                 />
@@ -489,7 +489,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={assembly3Img}
                     size="md"
                     bgColor="white"
-                    alt={'Assembly 3'}
+                    alt="Assembly 3"
                     zoomAllowed={true}
                     caption="Assembly 3"
                 />
@@ -497,7 +497,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={assembly4Img}
                     size="lg"
                     bgColor="white"
-                    alt={'Assembly 4'}
+                    alt="Assembly 4"
                     zoomAllowed={true}
                     caption="Assembly 4"
                 />
@@ -506,7 +506,7 @@ export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
                     image={finalProductImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Final Product'}
+                    alt="Final Product"
                     zoomAllowed={true}
                     caption="Final Product"
                 />

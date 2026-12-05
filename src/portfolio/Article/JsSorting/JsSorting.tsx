@@ -24,7 +24,7 @@ export const JsSorting = ({ pageName, path }: JsSortingProps) => {
                     image={matryoshkaImg}
                     size="md"
                     bgColor="white"
-                    alt={'Sorting'}
+                    alt="Sorting"
                     zoomAllowed={false}
                 />
                 <Paragraph>
@@ -269,7 +269,7 @@ export const JsSorting = ({ pageName, path }: JsSortingProps) => {
                     image={sortingAlgoComplexityImg}
                     size="md"
                     bgColor="white"
-                    alt={'Algorithm Complexities'}
+                    alt="Algorithm Complexities"
                     zoomAllowed={true}
                     caption="Array Sorting Algorithms"
                 />

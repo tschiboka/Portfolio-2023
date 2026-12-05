@@ -23,7 +23,7 @@ type RegionsProps = { path: string }
 
 export const Regions = ({ path }: RegionsProps) => (
     <Screen
-        title={'tschiboka | Regions'}
+        title="tschiboka | Regions"
         path={path}
         variant="app"
         pageName="Projects"

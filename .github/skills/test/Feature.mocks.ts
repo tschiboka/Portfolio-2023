@@ -6,8 +6,9 @@ import { MockResource, TestMocks } from '@common-mocks'
 
 /** Feature-local mocks — derived from the common base, never re-declared. */
 export const FeatureMocks = {
-    defaultResource: MockResource.modify({ field1: TestMocks.id1 }),
-    otherResource: MockResource.modify({ field2: 'other' }),
+    defaultResource: MockResource.modify({ field1: TestMocks.prop3 }),
+    otherResource: MockResource.modify({ field2: TestMocks.prop3 }),
+    rejectedMessage: 'Rejected',
 }
 
 /** GET /api/feature — the default read. */
@@ -29,7 +30,7 @@ const postFeatureRejected = RequestBuilder({
     path: '/api/feature',
     method: HttpMethods.POST,
     status: HttpStatus.BAD_REQUEST,
-    response: { message: 'Rejected' },
+    response: { message: FeatureMocks.rejectedMessage },
 })
 
 /** The handler set a spec registers wholesale. */

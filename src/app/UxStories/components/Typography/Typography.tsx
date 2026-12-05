@@ -23,7 +23,7 @@ type TypographyProps = { path: string }
 
 export const Typography = ({ path }: TypographyProps) => (
     <Screen
-        title={'tschiboka | Typography'}
+        title="tschiboka | Typography"
         path={path}
         variant="app"
         pageName="Projects"

@@ -1,5 +1,5 @@
 import { createElement, Fragment, ReactNode } from 'react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, waitFor } from '@testing-library/react'
 import { AppProvider, SessionContext, VersionContext } from '@shared-context'
@@ -17,8 +17,13 @@ const resolvePath = (path: string | AppRoute) => (isString(path) ? path : path.p
 
 const resolveElement = (options: ScreenSetupOptions) => {
     if (options.children) return options.children
-    if (!isString(options.path)) return options.path.element
-    return createElement(Fragment)
+    if (isString(options.path)) return createElement(Fragment)
+
+    return createElement(
+        Routes,
+        null,
+        createElement(Route, { path: options.path.path, element: options.path.element }),
+    )
 }
 
 const withScreenProviders = (options: ScreenSetupOptions) => {

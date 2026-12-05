@@ -11,7 +11,7 @@ type FiguresProps = { path: string }
 
 export const Figures = ({ path }: FiguresProps) => (
     <Screen
-        title={'tschiboka | Figures'}
+        title="tschiboka | Figures"
         path={path}
         variant="app"
         pageName="Projects"

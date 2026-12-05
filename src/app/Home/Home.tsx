@@ -10,7 +10,7 @@ type HomeProps = {
 
 export const Home = ({ path }: HomeProps) => (
     <Screen
-        title={'tschiboka | Home'}
+        title="tschiboka | Home"
         path={path}
         loginRequired
         variant="app"

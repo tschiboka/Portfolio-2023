@@ -7,7 +7,7 @@ type StatsProps = {
 }
 
 export const Stats = ({ path }: StatsProps) => (
-    <Screen title={'tschiboka | Stats'} path={path} loginRequired variant="app" pageName="Stats">
+    <Screen title="tschiboka | Stats" path={path} loginRequired variant="app" pageName="Stats">
         <Heading as="h1">Stats</Heading>
     </Screen>
 )

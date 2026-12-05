@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { Paths } from '@common-utils'
 import { Session, SessionStorage } from '@shared-context'
 
 export const LogoutHooks = {
@@ -9,7 +10,7 @@ export const LogoutHooks = {
         return () => {
             SessionStorage.getInstance().drop()
             setSession(undefined)
-            void navigate('/api/home')
+            void navigate(Paths.Client.App.Home)
         }
     },
 }

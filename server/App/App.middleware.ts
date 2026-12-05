@@ -21,7 +21,12 @@ export const AppMiddleware = {
         const { message, name, stack } = err
         const timestamp = DateTime.Format.to('DisplayTimeStamp', new Date()) ?? ''
         const log = new LogModel({ timestamp, name, message, stack })
-        await log.save()
+
+        try {
+            await log.save()
+        } catch (logError) {
+            console.error(logError)
+        }
 
         console.error(err)
 

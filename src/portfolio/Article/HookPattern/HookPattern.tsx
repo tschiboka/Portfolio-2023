@@ -37,8 +37,8 @@ export const HookPattern = ({ pageName, path }: HookPatternProps) => {
                 <Heading as="h1">React Custom Hook Pattern</Heading>
                 <Figure
                     image={CoverImg}
-                    className={'image--med bg--white'}
-                    alt={'Ship on rough see'}
+                    className="image--med bg--white"
+                    alt="Ship on rough see"
                     zoomAllowed={false}
                 />
                 <Paragraph>
@@ -263,8 +263,8 @@ export const HookPattern = ({ pageName, path }: HookPatternProps) => {
                 </Paragraph>
                 <Figure
                     image={ErrorImg}
-                    className={'image--med bg--white'}
-                    alt={'Error message'}
+                    className="image--med bg--white"
+                    alt="Error message"
                     zoomAllowed={true}
                 />
                 <Paragraph>

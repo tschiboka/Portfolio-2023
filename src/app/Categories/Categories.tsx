@@ -99,7 +99,7 @@ export const Categories = ({ path }: CategoriesProps) => {
                                     options={parentOptions}
                                     name="parent"
                                     control={control}
-                                    buttonIcon={'arrow'}
+                                    buttonIcon="arrow"
                                     highlightMatch
                                     onSelect={(option: SearchInputOption) =>
                                         setValue('parent', option.label)

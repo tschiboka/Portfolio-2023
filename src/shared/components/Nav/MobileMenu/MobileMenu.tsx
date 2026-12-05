@@ -8,6 +8,7 @@ import { Const, Link, Toggle } from '@common-ux'
 import { MenuItem } from '../Nav.types'
 import { NavUtils } from '../Nav.utils'
 import { AccessGuard } from '../../AccessGuard'
+import type { KeyboardEvent } from 'react'
 import type { MobileMenuProps } from './MobileMenu.types'
 import './MobileMenu.styles.css'
 
@@ -40,6 +41,10 @@ export const MobileMenu = ({
     const handleBackClick = () => {
         setMenuStack(dropLast(1, menuStack))
         setSubmenuStack(dropLast(1, submenuStack))
+    }
+
+    const handleBackKeyDown = (event: KeyboardEvent<HTMLLIElement>) => {
+        if (event.key === 'Enter' || event.key === ' ') handleBackClick()
     }
 
     const handleItemClick = (item: MenuItem) => {
@@ -85,8 +90,15 @@ export const MobileMenu = ({
                     </AccessGuard>
                 ))}
                 {menuStack.length > 1 && (
-                    <li key="back" onClick={handleBackClick}>
-                        <Link to="">Back</Link>
+                    <li
+                        key="back"
+                        className="link"
+                        role="button"
+                        tabIndex={0}
+                        onClick={handleBackClick}
+                        onKeyDown={handleBackKeyDown}
+                    >
+                        Back
                     </li>
                 )}
             </div>

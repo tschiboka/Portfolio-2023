@@ -54,6 +54,7 @@ export default tseslint.config(
             ...reactHooks.configs.recommended.rules,
             'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
             'react/jsx-newline': ['error', { prevent: true }],
+            'react/jsx-curly-brace-presence': ['error', { props: 'never', children: 'ignore' }],
             'padding-line-between-statements': [
                 'error',
                 { blankLine: 'always', prev: 'import', next: '*' },

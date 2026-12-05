@@ -37,6 +37,7 @@ export default defineConfig(() => {
         test: {
             globals: true,
             reporters: ['dot'],
+            silent: 'passed-only',
             css: false,
             pool: 'threads',
             execArgv: ['--no-experimental-webstorage'],
@@ -80,8 +81,22 @@ export default defineConfig(() => {
                         include: [
                             'src/**/*.{test,spec}.{ts,tsx}',
                             'common/ux/**/*.{test,spec}.{ts,tsx}',
+                            'common/mocks/**/*.{test,spec}.{ts,tsx}',
                             'common/utils/{Browser,Canvas,Context,Paths,Storage,Version}/**/*.{test,spec}.{ts,tsx}',
                         ],
+                    },
+                },
+                // The API is tested against a real MongoDB held in memory: unique indexes, atomic
+                // claims and `findOneAndDelete` only behave as the services expect on a live one.
+                {
+                    extends: true,
+                    test: {
+                        name: 'server',
+                        environment: 'node',
+                        setupFiles: ['./server/tests/setupTests.ts'],
+                        include: ['server/**/*.{test,spec}.ts'],
+                        exclude: ['server/node_modules/**'],
+                        restoreMocks: true,
                     },
                 },
             ],

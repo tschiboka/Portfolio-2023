@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { BaseSyntheticEvent, useState } from 'react'
 import { Screen } from '@shared-components/Screen/Screen'
 import { ClientMessage, isTruthy, Paths, errorMessage } from '@common-utils'
-import { Form, Heading, LoadingIndicator, Main, Paragraph } from '@common-ux'
+import { Form, Heading, LoadingIndicator, Main, Paragraph, Spacer } from '@common-ux'
 import { RegisterSchema } from './Register.schema'
 import { RegistrationFormData } from './Register.types'
 import { RegisterQueries } from './Register.queries'
@@ -45,7 +45,8 @@ export const Register = ({ path, pageName }: RegisterProps) => {
 
     const submitHandler = (data: RegistrationFormData, event?: BaseSyntheticEvent) => {
         event?.preventDefault()
-        registerRequest.mutate(data)
+        const { fullName, userName, email, password } = data
+        registerRequest.mutate({ fullName, userName, email, password })
     }
 
     const isLoading = registerRequest.isPending
@@ -60,9 +61,14 @@ export const Register = ({ path, pageName }: RegisterProps) => {
         >
             <Main>
                 <div>
-                    <Heading as="h1">Register</Heading>
-                    <Heading as="h2">Tschiboka Personal App</Heading>
+                    <Heading as="h1" align="center">
+                        Register
+                    </Heading>
+                    <Heading as="h2" align="center">
+                        Tschiboka Personal App
+                    </Heading>
                 </div>
+                <Spacer size="24" />
                 <Form onSubmit={handleSubmit(submitHandler)} ariaLabel="Register form">
                     <Form.Fieldset>
                         <Form.Label for="fullName">Full name</Form.Label>
@@ -75,7 +81,12 @@ export const Register = ({ path, pageName }: RegisterProps) => {
                     </Form.Fieldset>
                     <Form.Fieldset>
                         <Form.Label for="userName">User name</Form.Label>
-                        <Form.Input name="userName" control={control} type="text" />
+                        <Form.Input
+                            name="userName"
+                            control={control}
+                            type="text"
+                            autoComplete="nickname"
+                        />
                     </Form.Fieldset>
                     <Form.Fieldset>
                         <Form.Label for="email">Email</Form.Label>
@@ -92,6 +103,7 @@ export const Register = ({ path, pageName }: RegisterProps) => {
                             name="password"
                             control={control}
                             type="password"
+                            autoComplete="new-password"
                             addRevealPasswordIcon={true}
                             revealPassword={revealPassword}
                             setRevealPassword={setRevealPassword}
@@ -103,6 +115,7 @@ export const Register = ({ path, pageName }: RegisterProps) => {
                             name="passwordConfirmation"
                             control={control}
                             type="password"
+                            autoComplete="new-password"
                             addRevealPasswordIcon={true}
                             revealPassword={revealPassword}
                             setRevealPassword={setRevealPassword}

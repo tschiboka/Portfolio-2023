@@ -9,7 +9,7 @@ type LinksProps = { path: string }
 
 export const Links = ({ path }: LinksProps) => (
     <Screen
-        title={'tschiboka | Links'}
+        title="tschiboka | Links"
         path={path}
         variant="app"
         pageName="Projects"

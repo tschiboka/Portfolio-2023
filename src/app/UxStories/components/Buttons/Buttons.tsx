@@ -10,7 +10,7 @@ type ButtonsProps = { path: string }
 
 export const Buttons = ({ path }: ButtonsProps) => (
     <Screen
-        title={'tschiboka | Buttons'}
+        title="tschiboka | Buttons"
         path={path}
         variant="app"
         pageName="Projects"

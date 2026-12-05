@@ -8,7 +8,7 @@ type RecordProps = {
 
 export const Record = ({ path }: RecordProps) => (
     <Screen
-        title={'tschiboka | View Records'}
+        title="tschiboka | View Records"
         path={path}
         loginRequired
         variant="app"

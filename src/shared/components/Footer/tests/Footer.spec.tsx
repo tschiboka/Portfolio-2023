@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/react'
 import { Paragraph } from '@common-ux'
+import { Paths } from '@common-utils'
 import { Test } from '@shared-components/Screen/tests'
 import { VersionTestUtils } from '@common-utils/Version/tests/Version.spec.utils'
 import { FooterTestUtils } from './Footer.spec.utils'
@@ -13,7 +14,7 @@ describe('Footer', () => {
         const year = String(new Date().getFullYear())
         renderFooter()
 
-        expect(Test.Link(year).Get.href()).toBe('#/clock')
+        expect(Test.Link(year).Get.href()).toBe(Paths.Client.Portfolio.Clock)
     })
 
     it('should render the owner line', () => {

@@ -1,165 +1,187 @@
-import { screen, waitFor } from '@testing-library/react'
-import { Test } from '@shared-components/Screen/tests'
+import { waitFor } from '@testing-library/react'
+import { Paths } from '@common-utils'
 import { SettingsMocks, UserMocks } from '@common-mocks'
+import { Test } from '@shared-components/Screen/tests'
 import { LoginMocks } from './Login.mocks'
 import { LoginMockHandlers } from './Login.mockHandlers'
+import { LoginHarness } from './Login.harness'
 import { LoginTestUtils } from './Login.spec.utils'
 
-const { fields, buttons, errors } = LoginTestUtils.labels
+const { fields, form: formLabel } = LoginTestUtils.labels
 const { setSession } = LoginMocks
 
 describe('Login', () => {
     beforeEach(() => vi.clearAllMocks())
 
     describe('Layout', () => {
-        it('should render heading and subheading', () => {
-            LoginTestUtils.render()
-            expect(screen.getByRole('heading', { name: 'Login' })).toBeInTheDocument()
-            expect(screen.getByText('Tschiboka Personal App')).toBeInTheDocument()
+        it('should render the headings', () => {
+            const Login = LoginHarness.Render()
+
+            Login.Expect.text.heading('Login')
+            Login.Expect.text.subheading('Tschiboka Personal App')
         })
 
-        it('should render the email input with label', () => {
-            const { form } = LoginTestUtils.render()
-            expect(form.Input(fields.email).Get.value()).toBeDefined()
-        })
+        it('should render both fields, the form and the login button', () => {
+            const Login = LoginHarness.Render()
 
-        it('should render the password input with label', () => {
-            const { form } = LoginTestUtils.render()
-            expect(form.Input(fields.password).Get.value()).toBeDefined()
-        })
-
-        it('should render the login button', () => {
-            const { form } = LoginTestUtils.render()
-            expect(form.Button(buttons.login).Get.textContent()).toMatch(buttons.login)
-        })
-
-        it('should render the form with accessible label', () => {
-            const { form } = LoginTestUtils.render()
-            expect(form).toBeDefined()
+            Login.Expect.visible.email()
+            Login.Expect.visible.password()
+            Login.Expect.visible.form()
+            Login.Expect.enabled.loginButton()
         })
     })
 
     describe('Registration button', () => {
-        it('should render the register button when registration is enabled', async () => {
-            const { form } = LoginTestUtils.render()
-            const button = await waitFor(() => form.Button(buttons.register))
-            expect(button).toBeDefined()
+        it('should offer register when the settings allow it', async () => {
+            const Login = LoginHarness.Render()
+            await Login.Wait.registerButton()
         })
 
-        it('should not render the register button when registration is disabled', async () => {
-            const { form } = LoginTestUtils.render()
-            Test.Screen.Set.handlers(
-                LoginMockHandlers.Settings.Get.updateResponse((builder) =>
-                    builder.setValue('settings', {
-                        ...SettingsMocks.build(),
-                        enableUserRegistration: false,
-                    }),
-                ),
-            )
-            await waitFor(() => expect(form.Has.byText(buttons.register)).toBe(false))
+        it('should hide register when the settings forbid it', async () => {
+            const Login = LoginHarness.Render({
+                handlers: [
+                    LoginMockHandlers.Settings.Get.updateResponse((builder) =>
+                        builder.setValue('settings', {
+                            ...SettingsMocks.build(),
+                            enableUserRegistration: false,
+                        }),
+                    ),
+                ],
+            })
+
+            await Login.Wait.loginButton()
+            Login.Expect.absent.registerButton()
         })
 
-        it('should navigate to /api/register when register button is clicked', async () => {
-            const { form } = LoginTestUtils.render()
-            const button = await waitFor(() => form.Button(buttons.register))
+        it('should navigate to the register page when it is pressed', async () => {
+            const Login = LoginHarness.Render()
 
-            expect(button).toBeDefined()
-            await form.Button(buttons.register).Do.click()
-            expect(Test.Screen.Get.navigatedTo()).toBe('/api/register')
+            await Login.Wait.registerButton()
+            await Login.Do.click('registerButton')
+
+            expect(Test.Screen.Get.navigatedTo()).toBe(Paths.Client.App.Register)
         })
     })
 
-    describe('Form validation', () => {
-        it('should show validation error when email is empty on submit', async () => {
-            const { form } = LoginTestUtils.render()
-            await form.Do.submit()
-            expect(await form.Wait.errorMsgs()).toBeDefined()
+    describe('Validation', () => {
+        it('should report an error when the form is submitted empty', async () => {
+            const Login = LoginHarness.Render()
+
+            await Login.Do.click('loginButton')
+            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
         })
 
-        it('should show validation error when email is too short', async () => {
-            const { form } = LoginTestUtils.render()
-            await form.Input(fields.email).Do.type('ab@c.co')
-            await form.Do.submit()
-            expect(await form.Wait.errorMsgs()).toBeDefined()
+        it('should report an error when the email is too short', async () => {
+            const Login = LoginHarness.Render()
+
+            await Login.Do.fill('email', 'ab@c.co')
+            await Login.Do.click('loginButton')
+
+            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
         })
 
-        it('should show validation error when password is empty on submit', async () => {
-            const { form } = LoginTestUtils.render()
-            await form.Input(fields.email).Do.type('valid@email.com')
-            await form.Do.submit()
-            expect(await form.Wait.errorMsg()).toBeInTheDocument()
+        it('should report an error when the password is missing', async () => {
+            const Login = LoginHarness.Render()
+
+            await Login.Do.fill('email', LoginMocks.credentials.build().email)
+            await Login.Do.click('loginButton')
+
+            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
         })
 
-        it('should show validation error when password is too short', async () => {
-            const { form } = LoginTestUtils.render()
-            await form.Input(fields.email).Do.type('valid@email.com')
-            await form.Input(fields.password).Do.type('short')
-            await form.Do.submit()
-            expect(await form.Wait.errorMsg()).toBeInTheDocument()
+        it('should report an error when the password is too short', async () => {
+            const Login = LoginHarness.Render()
+
+            await Login.Do.fill('email', LoginMocks.credentials.build().email)
+            await Login.Do.fill('password', 'short')
+            await Login.Do.click('loginButton')
+
+            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
         })
 
-        it('should not call login API when form is invalid', async () => {
-            const { form } = LoginTestUtils.render()
-            await form.Do.submit()
-            expect(await form.Wait.errorMsgs()).toBeDefined()
+        it('should not sign in while the form is invalid', async () => {
+            const Login = LoginHarness.Render()
+
+            await Login.Do.click('loginButton')
+            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
+
             expect(setSession).not.toHaveBeenCalled()
             expect(Test.Screen.Has.navigated()).toBe(false)
         })
     })
 
-    describe('Successful login', () => {
-        it('should set session with token, user, and settings on success', async () => {
-            await LoginTestUtils.fillAndSubmit()
+    describe('Sign in', () => {
+        it('should set the session from the response', async () => {
+            const Login = LoginHarness.Render()
+
+            await Login.Flow.signIn()
+
             await waitFor(() =>
                 expect(setSession).toHaveBeenCalledWith({
-                    token: 'mock-jwt-token',
+                    token: LoginMocks.loginSuccess.token,
                     user: UserMocks.build(),
                     settings: SettingsMocks.build(),
                 }),
             )
         })
 
-        it('should navigate to /api/home on successful login', async () => {
-            await LoginTestUtils.fillAndSubmit()
-            await Test.Screen.Wait.navigatedTo('/api/home')
-        })
-    })
+        it('should navigate home on a successful sign in', async () => {
+            const Login = LoginHarness.Render()
 
-    describe('Failed login', () => {
-        it('should display server error message on login failure', async () => {
-            const form = await LoginTestUtils.fillAndSubmitInvalid()
-            expect(await form.Wait.byText(errors.invalidCredentials)).toBeInTheDocument()
+            await Login.Flow.signIn()
+            await Test.Screen.Wait.navigatedTo(Paths.Client.App.Home)
         })
 
-        it('should not navigate on login failure', async () => {
-            const form = await LoginTestUtils.fillAndSubmitInvalid()
-            expect(await form.Wait.byText(errors.invalidCredentials)).toBeInTheDocument()
-            expect(Test.Screen.Has.navigated()).toBe(false)
+        it('should show the server message when the credentials are rejected', async () => {
+            const Login = LoginHarness.Render({
+                handlers: [LoginMockHandlers.Settings.Get, LoginMockHandlers.Login.PostRejected],
+            })
+
+            await Login.Flow.signIn()
+            await Login.Wait.errorMessage()
         })
 
-        it('should not set session on login failure', async () => {
-            const form = await LoginTestUtils.fillAndSubmitInvalid()
-            expect(await form.Wait.byText(errors.invalidCredentials)).toBeInTheDocument()
+        it('should not sign in or navigate when the credentials are rejected', async () => {
+            const Login = LoginHarness.Render({
+                handlers: [LoginMockHandlers.Settings.Get, LoginMockHandlers.Login.PostRejected],
+            })
+
+            await Login.Flow.signIn()
+            await Login.Wait.errorMessage()
+
             expect(setSession).not.toHaveBeenCalled()
+            expect(Test.Screen.Has.navigated()).toBe(false)
         })
     })
 
     describe('Password reveal', () => {
-        it('should render password field as type password by default', () => {
-            const { form } = LoginTestUtils.render()
-            expect(form.Input(fields.password).Get.type()).toBe('password')
+        it('should render the password field as a password by default', () => {
+            LoginHarness.Render()
+            expect(Test.Form(formLabel).Input(fields.password).Get.type()).toBe('password')
         })
 
-        it('should toggle password visibility when reveal icon is clicked', () => {
-            const { form } = LoginTestUtils.render()
-            const toggleBtn = form.Button(buttons.togglePassword)
-            expect(toggleBtn.Get.textContent()).toBeDefined()
+        it('should reveal the password when the toggle is pressed', async () => {
+            const Login = LoginHarness.Render()
+            await Login.Flow.revealPassword()
+            expect(Test.Form(formLabel).Input(fields.password).Get.type()).toBe('text')
+        })
+
+        it('should hide the password again on a second press', async () => {
+            const Login = LoginHarness.Render()
+
+            await Login.Flow.revealPassword()
+            await Login.Flow.revealPassword()
+
+            expect(Test.Form(formLabel).Input(fields.password).Get.type()).toBe('password')
         })
     })
 
     describe('Loading state', () =>
-        it('should hide loading indicator once settings are loaded', async () => {
-            LoginTestUtils.render()
+        it('should show the loading indicator until the settings answer', async () => {
+            LoginHarness.Render({ handlers: [LoginMockHandlers.Settings.GetHeld] })
+            await waitFor(() => expect(Test.LoadingIndicator.Has.isLoading()).toBe(true))
+
+            LoginMockHandlers.Settings.GetHeld.release()
             await waitFor(() => expect(Test.LoadingIndicator.Has.isLoading()).toBe(false))
         }))
 })

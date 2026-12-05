@@ -9,7 +9,7 @@ type AddRecordsProps = {
 
 export const AddRecords = ({ path }: AddRecordsProps) => (
     <Screen
-        title={'tschiboka | Add Records'}
+        title="tschiboka | Add Records"
         path={path}
         loginRequired
         variant="app"

@@ -1,5 +1,5 @@
-import { MockBuilder } from '@common-ux/Test'
 import { DateTime } from '@common-utils'
+import { MockBuilder } from './MockBuilder'
 import type { Settings } from '@common-types'
 
 export const SettingsMocks = MockBuilder<Settings>({

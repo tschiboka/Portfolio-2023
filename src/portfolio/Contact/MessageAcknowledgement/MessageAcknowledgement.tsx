@@ -1,5 +1,6 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import thumbsupImg from '@portfolio/assets/messages/thumbs_up.png'
+import { Paths } from '@common-utils'
 import { Heading, Link, Paragraph } from '@common-ux'
 import './MessageAcknowledgement.scss'
 
@@ -19,6 +20,6 @@ export const MessageAcknowledgement = () => (
             <br />
             Best regards, Tivadar.
         </Paragraph>
-        <Link to="/">Back to Home</Link>
+        <Link to={Paths.Client.Portfolio.Home}>Back to Home</Link>
     </div>
 )

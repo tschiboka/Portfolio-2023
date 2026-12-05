@@ -1,6 +1,6 @@
 import http from 'http'
 import { ApiMessage } from '@common-utils/Messages'
-import { App, AppConstants, AppRoutes } from './App'
+import { App, AppConstants, AppMiddleware, AppRoutes } from './App'
 import { initWebSocket } from './projects/WordDuelArena/transport/ws'
 import { ProjectsRoutes } from './projects'
 
@@ -8,6 +8,7 @@ void (async () => {
     const app = await App.start()
     AppRoutes.register(app)
     ProjectsRoutes.register(app)
+    app.use(AppMiddleware.error)
     const server = http.createServer(app)
     await initWebSocket(server)
 

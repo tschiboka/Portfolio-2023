@@ -1,5 +1,6 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import faceImg from '@portfolio/assets/home/headshot_placeholder.png'
+import { Paths } from '@common-utils'
 import { Button, Link, Paragraph, Section } from '@common-ux'
 import './Disclaimer.scss'
 
@@ -12,7 +13,7 @@ export const Disclaimer = () => (
             <br />
             Thank you, and happy coding!
         </Paragraph>
-        <Button as={Link} to="/contact" className="contact-link">
+        <Button as={Link} to={Paths.Client.Portfolio.Contact} className="contact-link">
             Contact Tivadar
         </Button>
     </Section>

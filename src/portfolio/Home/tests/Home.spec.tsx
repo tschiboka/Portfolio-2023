@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/react'
 import { Accessor } from '@common-ux/Test'
+import { Paths } from '@common-utils'
 import { Test } from '@shared-components/Screen/tests'
 import { HomeTestUtils } from './Home.spec.utils'
 
@@ -130,7 +131,7 @@ describe('Home', () => {
                 'Headshot',
             )
             await headshot.Do.click()
-            expect(Test.Screen.Get.navigatedTo()).toBe('./api/login')
+            expect(Test.Screen.Get.navigatedTo()).toBe(Paths.Client.App.Login)
         }))
 
     describe('PageSideMenu interactions', () => {

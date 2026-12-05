@@ -1,6 +1,7 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import headshot from '@portfolio/assets/home/headshot_placeholder.png'
 import { useNavigate } from 'react-router-dom'
+import { Paths } from '@common-utils'
 import { AppHooks } from '@shared-context'
 import { Heading } from '@common-ux'
 import './Welcome.scss'
@@ -16,7 +17,7 @@ export const Welcome = () => {
                     className="headshot"
                     src={headshot}
                     alt="Headshot Image"
-                    onClick={() => navigate('./api/login')}
+                    onClick={() => navigate(Paths.Client.App.Login)}
                 />
             </div>
             <Heading as="h1">

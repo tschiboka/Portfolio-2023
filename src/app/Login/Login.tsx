@@ -92,7 +92,7 @@ export const Login = ({ path, pageName }: LoginProps) => {
                             {enableRegistration && (
                                 <Form.Button
                                     variant="secondary"
-                                    onClick={() => navigate('/api/register')}
+                                    onClick={() => navigate(Paths.Client.App.Register)}
                                 >
                                     Register
                                 </Form.Button>

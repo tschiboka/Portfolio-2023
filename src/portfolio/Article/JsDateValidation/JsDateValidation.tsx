@@ -22,7 +22,7 @@ export const JsDateValidation = ({ pageName, path }: JsDateValidationProps) => {
                     image={calendarImg}
                     size="md"
                     bgColor="white"
-                    alt={'Calendar'}
+                    alt="Calendar"
                     zoomAllowed={false}
                 />
                 <Paragraph>

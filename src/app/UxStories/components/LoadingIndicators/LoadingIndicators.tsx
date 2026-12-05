@@ -18,7 +18,7 @@ type LoadingIndicatorsProps = { path: string }
 
 export const LoadingIndicators = ({ path }: LoadingIndicatorsProps) => (
     <Screen
-        title={'tschiboka | Loading Indicators'}
+        title="tschiboka | Loading Indicators"
         path={path}
         variant="app"
         pageName="Projects"

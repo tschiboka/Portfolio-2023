@@ -31,7 +31,7 @@ export const Admin = ({ path }: AdminProps) => {
 
     return (
         <Screen
-            title={'tschiboka | Admin'}
+            title="tschiboka | Admin"
             path={path}
             loginRequired
             variant="app"

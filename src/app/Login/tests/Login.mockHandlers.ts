@@ -3,11 +3,16 @@ import { HttpStatus } from '@common-utils'
 import { SettingsMocks } from '@common-mocks'
 import { LoginMocks } from './Login.mocks'
 
-const getSettings = RequestBuilder({
+const settingsOptions = {
     path: '/api/settings',
     method: HttpMethods.GET,
     response: MockBuilder({ settings: SettingsMocks.build() }),
-})
+}
+
+const getSettings = RequestBuilder(settingsOptions)
+
+/** GET /api/settings — held, so a test can see the screen before the answer lands. */
+const getSettingsHeld = RequestBuilder({ ...settingsOptions, hold: true })
 
 const postLogin = RequestBuilder({
     path: '/api/user/login',
@@ -23,7 +28,7 @@ const postLoginRejected = RequestBuilder({
 })
 
 export const LoginMockHandlers = {
-    Settings: { Get: getSettings },
+    Settings: { Get: getSettings, GetHeld: getSettingsHeld },
     Login: { Post: postLogin, PostRejected: postLoginRejected },
     Defaults: [getSettings, postLogin],
 }

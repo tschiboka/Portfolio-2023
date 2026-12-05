@@ -9,7 +9,7 @@ type CodeBlocksProps = { path: string }
 
 export const CodeBlocks = ({ path }: CodeBlocksProps) => (
     <Screen
-        title={'tschiboka | Code Blocks'}
+        title="tschiboka | Code Blocks"
         path={path}
         variant="app"
         pageName="Projects"
@@ -33,7 +33,7 @@ export const CodeBlocks = ({ path }: CodeBlocksProps) => (
                     The component renders the snippet inside a styled container with the language
                     tag in the header.
                 </Paragraph>
-                <Code language="tsx" content={`const x = 42`} />
+                <Code language="tsx" content="const x = 42" />
                 <Code language="tsx" content={CodeBlocksCode.Basic.minimal} />
             </Section>
             <Section>
@@ -47,7 +47,7 @@ export const CodeBlocks = ({ path }: CodeBlocksProps) => (
                 <Code
                     fileName="utils.ts"
                     language="typescript"
-                    content={`export const sum = (a: number, b: number) => a + b`}
+                    content="export const sum = (a: number, b: number) => a + b"
                 />
                 <Code language="tsx" content={CodeBlocksCode.Basic.withFileName} />
             </Section>

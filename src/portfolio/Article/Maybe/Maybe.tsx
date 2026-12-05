@@ -21,8 +21,8 @@ export const Maybe = ({ pageName, path }: MaybeProps) => {
                 <Heading as="h1">Functional Programming with Monet.js</Heading>
                 <Figure
                     image={monetCoverImg}
-                    className={'image--med bg--white'}
-                    alt={'Houses of Parliament (Monet)'}
+                    className="image--med bg--white"
+                    alt="Houses of Parliament (Monet)"
                     caption="Houses of Parliament, Monet"
                     zoomAllowed={false}
                     reference={references[0]}
@@ -261,8 +261,8 @@ export const Maybe = ({ pageName, path }: MaybeProps) => {
                 </Paragraph>
                 <Figure
                     image={comicImg}
-                    className={'image--med bg--white'}
-                    alt={'Nullpointer Exception'}
+                    className="image--med bg--white"
+                    alt="Nullpointer Exception"
                     caption="Nullpointer Exception"
                     zoomAllowed={true}
                     reference={references[5]}

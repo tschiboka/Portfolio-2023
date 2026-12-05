@@ -28,6 +28,7 @@ import highlightImg from '@portfolio/assets/blog/soundsWithHowler/Highlighted.pn
 import { Howl } from 'howler'
 import { useEffect, useState } from 'react'
 import { BsSoundwave } from 'react-icons/bs'
+import { Paths } from '@common-utils'
 import { Button, Code, CodeText, Grid, Heading, Link, Paragraph, Section } from '@common-ux'
 import { Figure } from '@shared-components/Figure'
 import { SoundsWithHowlerCode } from './SoundsWithHowler.code'
@@ -87,7 +88,7 @@ export const SoundsWithHowler = ({ pageName, path }: SoundsWithHowlerProps) => {
         <Article path={path} pageName={pageName} title="Sounds with Howler">
             <Heading as="h1">Creating Sounds with Howler</Heading>
             <Section>
-                <Figure image={equalizerImg} size="md" alt={'Equalizer'} zoomAllowed={false} />
+                <Figure image={equalizerImg} size="md" alt="Equalizer" zoomAllowed={false} />
                 <Paragraph>
                     This article continues my previous blog post, where I provided a walkthrough on
                     creating a digital guitar instrument. This instrument communicates through USB
@@ -96,7 +97,7 @@ export const SoundsWithHowler = ({ pageName, path }: SoundsWithHowlerProps) => {
                     here are in the context of the guitar project and may need your refactoring if
                     you want to use them in your application. If you missed my blog or need
                     references on how this guitar works, click{' '}
-                    <Link className="inline" to="/blog/riffmaster">
+                    <Link className="inline" to={Paths.Client.Portfolio.Article.RiffMaster}>
                         here
                     </Link>
                     .
@@ -109,8 +110,8 @@ export const SoundsWithHowler = ({ pageName, path }: SoundsWithHowlerProps) => {
                 <Figure
                     image={riffMasterHomeImg}
                     size="md"
-                    alt={'Guitar App'}
-                    caption={'RiffMaster Guitar App Home Page'}
+                    alt="Guitar App"
+                    caption="RiffMaster Guitar App Home Page"
                 />
             </Section>
             <Section>
@@ -156,8 +157,8 @@ export const SoundsWithHowler = ({ pageName, path }: SoundsWithHowlerProps) => {
                 <Figure
                     image={fretboardNotesImg}
                     size="lg"
-                    alt={'Fret Board Notes'}
-                    caption={'Fret Board Note Arrangement'}
+                    alt="Fret Board Notes"
+                    caption="Fret Board Note Arrangement"
                 />
                 <Paragraph>
                     You can create your own audio or download guitar sounds from
@@ -519,7 +520,7 @@ export const SoundsWithHowler = ({ pageName, path }: SoundsWithHowlerProps) => {
                 <Paragraph>You can copy the following CSS code to have the same result.</Paragraph>
                 <Code fileName="jam.css" language="css" content={SoundsWithHowlerCode.guitarCSS} />
                 <Paragraph>The result is this simple GUI for our guitar.</Paragraph>
-                <Figure image={fretBoardImg} size="lg" alt={'Fret Board'} caption={'Guitar GUI'} />
+                <Figure image={fretBoardImg} size="lg" alt="Fret Board" caption="Guitar GUI" />
                 <Paragraph>
                     Finally, we need to display the user interactions on the fretboard. Our
                     displayActionOnBoard function manages the visual highlighting of the fret and
@@ -541,8 +542,8 @@ export const SoundsWithHowler = ({ pageName, path }: SoundsWithHowlerProps) => {
                 <Figure
                     image={highlightImg}
                     size="lg"
-                    alt={'Fret Board Highlights'}
-                    caption={'Fret Board Highlights (D minor)'}
+                    alt="Fret Board Highlights"
+                    caption="Fret Board Highlights (D minor)"
                 />
                 <Paragraph>Feel free to share your thoughts on potential improvements.</Paragraph>
             </Section>

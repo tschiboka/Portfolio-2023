@@ -17,6 +17,7 @@ describe('Harness assertions', () => {
             Spec.Expect.unchecked.agree()
             Spec.Expect.absent.missing()
             Spec.Expect.text.heading('Title')
+            Spec.Expect.class.heading('heading')
             Spec.Expect.inputValue.name('Typed')
         })
 
@@ -31,6 +32,9 @@ describe('Harness assertions', () => {
 
         it('should fail text when the content differs', () =>
             expect(() => mount().Expect.text.heading('Other')).toThrow('to have text Other'))
+
+        it('should fail class when the element carries another one', () =>
+            expect(() => mount().Expect.class.heading('other')).toThrow('to carry class other'))
 
         it('should fail inputValue when the field shows another value', () =>
             expect(() => mount().Expect.inputValue.name('Other')).toThrow(

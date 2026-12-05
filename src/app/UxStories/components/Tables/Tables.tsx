@@ -27,7 +27,7 @@ type TablesProps = {
 
 export const Tables = ({ path }: TablesProps) => (
     <Screen
-        title={'tschiboka | Tables'}
+        title="tschiboka | Tables"
         path={path}
         variant="app"
         pageName="Projects"

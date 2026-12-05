@@ -214,6 +214,13 @@ export class Harness extends Accessor {
                             expect(element(entry, key, args)()).toHaveTextContent(value(args)),
                         ),
             ),
+            class: this.buildAll(
+                (entry, key) =>
+                    (...args: unknown[]) =>
+                        check('class', key, `the element to carry class ${value(args)}`, () =>
+                            expect(element(entry, key, args)()).toHaveClass(value(args)),
+                        ),
+            ),
             inputValue: this.buildAll(
                 (entry, key) =>
                     (...args: unknown[]) =>

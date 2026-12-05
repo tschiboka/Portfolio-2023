@@ -21,24 +21,27 @@ can be taken from the 0009 text.
 
 ## 1.1 Info
 
-| Status       | Planned          |
+| Status       | In progress      |
 | ------------ | ---------------- |
-| Last updated | 2026-11-21       |
+| Last updated | 2026-12-05       |
 | Created      | 2026-11-20       |
 | Scope        | `rules/`, `src/` |
 
 ## 2. Feature Dev Checklist
 
-- [ ] Step 1: Re-read [file-structure.md](references/file-structure.md) §1.3 and §2.5, and record the `YES` rows
-- [x] Step 2: Build `rules/matching-spec/`, scoping `include` to those rows and `exclude` the rest
-- [x] Step 3: Register as `severity: 'error'`, add `tests/MatchingSpec.spec.ts`, run `npm run build:rules`
-- [x] Step 4: Add the `harness` role to the registry, so `<Feature>.harness.ts` may export `{Stem}Harness`
-- [ ] Step 5: Prove it on one feature — its elements, its flows, and a sub-feature harness extending the feature's
-- [x] Step 6: State the harness in the `test` skill only once that example exists beside it, as the skill requires
-- [x] Step 7: Sweep `src/` for role files with no spec, recording each gap as `TODO: [0011] …`
-- [ ] Step 8: Drive every FE spec through its harness, so the spec body holds flows and nothing else
-- [x] Step 9: Hand the `common/` pass to [0012](./0012-matching-spec-common.md) and the `server/` pass to [0013](./0013-matching-spec-be.md)
-- [ ] Step 10: Confirm a green `tsc`, lint, and test run
+- [x] The rule — `rules/matching-spec/`, registered as an error, spec'd beside itself
+- [x] The `harness` role in the registry, so `Feature.harness.ts` may export `FeatureHarness`
+- [x] The harness stated in the `test` skill, with `Feature.harness.ts` beside it
+- [x] `src/` swept for role files with no spec — every gap carries a `TODO: [0011]`
+- [ ] The `YES` rows, re-read from `file-structure.md` §1.3 and §2.5
+- [x] Admin — harness, and a spec driven through it, BreakdownPreview included
+- [x] Register — harness, and a spec covering the payload contract, the autofill tokens, both reveals, the loading state, the cleared error and the 409
+- [x] Login — harness, and a spec covering the reveal, the settings-driven loading, the register button and the navigation it makes
+- [x] EmailVerification — harness, and a spec covering one call per token, no token, a changed token, both tones and the centred headings
+- [ ] Home — harness only; no `Home.spec.tsx`
+- [ ] Home WebsiteStats — a harness extending `HomeHarness`; no spec yet
+- [ ] Categories — its spec renders through `customRender`; it needs a harness
+- [ ] The `Visit` and `Like` query suites — also on `customRender`, if a shared hook counts as a feature
 
 ## 2.1. Task Details
 

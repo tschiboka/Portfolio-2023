@@ -1,7 +1,7 @@
 # 0006 — FE file structure sweep
 
 > **Status:** In progress
-> **Last updated:** 2026-12-04
+> **Last updated:** 2026-12-05
 > **Created:** 2026-08-29
 
 ---
@@ -24,7 +24,7 @@ The structural work this ticket started with is done: features sit under
 
 | Status       | In progress |
 | ------------ | ----------- |
-| Last updated | 2026-12-04  |
+| Last updated | 2026-12-05  |
 | Created      | 2026-08-29  |
 | Scope        | `src/`      |
 
@@ -54,8 +54,8 @@ The structural work this ticket started with is done: features sit under
 - [x]   3. Admin
 - [x]   4. Admin BreakdownPreview
 - [x]   5. Categories
-- [ ]   6. EmailVerification
-- [ ]   7. Events
+- [x]   6. EmailVerification
+- [x]   7. Events
 - [ ]   8. Home
     - [ ]   9. Home WebsiteStats
         - [ ]   10. WebsiteStats ActivityDetailsModal
@@ -205,6 +205,17 @@ ProgrammingBuddy, Welcome}`, `Typist/Editor/Character`,
   with cross-cutting code in `src/shared/`.
 - A role file exports `Feature<Role>`, mirroring the server's `FeatureSchema`.
 - A new role is documented in `ARCHITECTURE.md` before it is used.
+- Server specs run under the root Vitest project `server`, against
+  `mongodb-memory-server`; the root config already carries the aliases, so no
+  second config exists under `server/`.
+- `MockBuilder` lives in `common/mocks/MockBuilder`, framework-free, so API specs
+  use it without dragging MSW or React into a Node test.
+- A registration token carries `expires` in epoch seconds, and `confirm` refuses
+  one already past — the claim still burns it, keeping the single-use guarantee.
+- Mail identity is two values: sender and owner mailbox, as `RESEND_FROM` and
+  `OWNER_EMAIL` falling back to `server/App/Mail`. A feature owns only its subject.
+- A feature flag is read from a list with `isArray`, never assumed: a string in
+  that place would substring-match and grant access.
 
 ## 4. Open Questions
 

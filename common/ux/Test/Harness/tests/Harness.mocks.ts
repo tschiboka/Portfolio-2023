@@ -2,8 +2,12 @@ import type { ElementMap } from '../Harness.types'
 
 /** The markup every harness spec searches — one element per recipe kind, plus a list to filter. */
 const html = `
-    <button>Save</button>
-    <h2>Title</h2>
+    <button>
+        Save
+    </button>
+    <h2 class="heading">
+        Title
+    </h2>
     <label for="name">Name</label>
     <input id="name" placeholder="Type here" value="Typed" />
     <label for="note">Note</label>
@@ -11,7 +15,10 @@ const html = `
     <label for="file">File</label>
     <input id="file" type="file" multiple />
     <label for="color">Color</label>
-    <select id="color"><option>Red</option><option>Blue</option></select>
+    <select id="color">
+        <option>Red</option>
+        <option>Blue</option>
+    </select>
     <input id="agree" type="checkbox" />
     <label for="agree">Agree</label>
     <input id="checked" type="checkbox" checked />
@@ -20,13 +27,21 @@ const html = `
     <button disabled>Later</button>
     <p hidden>Hidden</p>
     <p>Vanish</p>
-    <ul><li>Apple red</li><li>Banana yellow</li><li>Apple green</li></ul>
+    <ul>
+        <li>Apple red</li>
+        <li>Banana yellow</li>
+        <li>Apple green</li>
+    </ul>
     <p>Copy text</p>
     <img alt="Logo" />
     <i title="Tip"></i>
     <span data-testid="badge">Badge</span>
     <span>Step 2</span>
-    <section aria-label="Panel"><button>Inner</button></section>
+    <section aria-label="Panel">
+        <button>
+            Inner
+        </button>
+    </section>
 `
 
 /** One key per recipe kind, and one per shape a lookup has a rule for. */

@@ -36,7 +36,7 @@ export const AccessGuards = ({ path }: AccessGuardsProps) => {
 
     return (
         <Screen
-            title={'tschiboka | Access Guards'}
+            title="tschiboka | Access Guards"
             path={path}
             variant="app"
             pageName="Projects"

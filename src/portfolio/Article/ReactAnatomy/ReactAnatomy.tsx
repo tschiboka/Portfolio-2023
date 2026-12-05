@@ -27,7 +27,7 @@ export const ReactAnatomy = ({ pageName, path }: ReactAnatomyProps) => {
                     image={ReactTitleImg}
                     size="md"
                     bgColor="white"
-                    alt={'React Screenshot'}
+                    alt="React Screenshot"
                     zoomAllowed={false}
                 />
                 <Paragraph>
@@ -94,7 +94,7 @@ export const ReactAnatomy = ({ pageName, path }: ReactAnatomyProps) => {
                     as an interface for the browser to enable interaction with JavaScript. The
                     document is the root node, and the child nodes form the subtree.
                 </Paragraph>
-                <Figure image={DOMImg} size="sm" bgColor="white" alt={'DOM'} zoomAllowed={true} />
+                <Figure image={DOMImg} size="sm" bgColor="white" alt="DOM" zoomAllowed={true} />
             </Section>
             <Section>
                 <Heading as="h2">Virtual DOM</Heading>
@@ -129,7 +129,7 @@ export const ReactAnatomy = ({ pageName, path }: ReactAnatomyProps) => {
                     image={VDOMImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Virtual DOM'}
+                    alt="Virtual DOM"
                     zoomAllowed={true}
                     caption="Virtual DOM"
                     reference={references[4]}
@@ -210,7 +210,7 @@ export const ReactAnatomy = ({ pageName, path }: ReactAnatomyProps) => {
                     image={StackReconciliationImg}
                     size="lg"
                     bgColor="white"
-                    alt={'Stack Reconciliation'}
+                    alt="Stack Reconciliation"
                     zoomAllowed={true}
                     caption="Stack Reconciliation"
                     reference={references[6]}
@@ -267,7 +267,7 @@ export const ReactAnatomy = ({ pageName, path }: ReactAnatomyProps) => {
                     image={FiberImg}
                     size="sm"
                     bgColor="white"
-                    alt={'Fiber Child and Sibling'}
+                    alt="Fiber Child and Sibling"
                     zoomAllowed={true}
                     caption="Fiber Child and Sibling"
                     reference={references[7]}

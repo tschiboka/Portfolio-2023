@@ -86,7 +86,7 @@ export const Overlays = ({ path }: OverlaysProps) => {
 
     return (
         <Screen
-            title={'tschiboka | Overlays'}
+            title="tschiboka | Overlays"
             path={path}
             variant="app"
             pageName="Projects"

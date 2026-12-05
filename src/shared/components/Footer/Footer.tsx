@@ -3,6 +3,7 @@ import { FaFacebookF } from 'react-icons/fa'
 import { TbBrandGithubFilled } from 'react-icons/tb'
 import { TfiLinkedin } from 'react-icons/tfi'
 import { MdCopyright } from 'react-icons/md'
+import { Paths } from '@common-utils'
 import { Link, Paragraph } from '@common-ux'
 import { Breadcrumb, VersionBadge } from './components'
 import type { FooterProps } from './Footer.types'
@@ -35,7 +36,7 @@ export const Footer = ({ path, visitsPreLoaded, visitCount, info }: FooterProps)
             <Paragraph className="copyright">
                 <MdCopyright className="copyright__icon" />
                 <time>
-                    <Link href="#/clock">{year}</Link>
+                    <Link to={Paths.Client.Portfolio.Clock}>{year}</Link>
                 </time>
                 <span className="copyright__pipe">|</span>
                 <VersionBadge />

@@ -18,7 +18,7 @@ type UxStoriesProps = {
 
 export const UxStories = ({ path }: UxStoriesProps) => (
     <Screen
-        title={'tschiboka | Ux Stories'}
+        title="tschiboka | Ux Stories"
         path={path}
         variant="app"
         pageName="UX Stories"

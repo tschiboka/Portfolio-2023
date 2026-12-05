@@ -1,6 +1,8 @@
 /* eslint-disable standards/matching-spec -- TODO [0013] check the convention */
 import { Resend } from 'resend'
 import { ApiMessage } from '@common-utils'
+import { MessageConstants } from './Message.constants'
+import { MailConstants } from '../Mail'
 import type { PostMessageRequest } from '@common-types'
 
 /** Builds the owner-notification email HTML for a contact message. */
@@ -34,10 +36,10 @@ const sendNotificationEmail = async (
     try {
         const resend = new Resend(resendApiKey)
         const { error } = await resend.emails.send({
-            from: 'noreply@tschiboka.com',
-            to: ['tibi.aki.tivadar@gmail.com'],
+            from: process.env.RESEND_FROM ?? MailConstants.from,
+            to: [process.env.OWNER_EMAIL ?? MailConstants.ownerAddress],
             replyTo: email,
-            subject: 'New Message | tschiboka.com',
+            subject: MessageConstants.mail.subject,
             html: notificationEmail(input),
         })
         if (error)

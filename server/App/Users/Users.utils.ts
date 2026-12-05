@@ -1,6 +1,8 @@
 /* eslint-disable standards/matching-spec -- TODO [0013] check the convention */
 import { Resend } from 'resend'
 import { ApiResponder } from '@common-utils'
+import { UsersConstants } from './Users.constants'
+import { MailConstants } from '../Mail'
 
 const appUrl = (): string =>
     process.env.NODE_ENV === 'development' ? 'http://localhost:5173' : 'https://tschiboka.com'
@@ -17,10 +19,10 @@ const confirmationEmail = (token: string): string => `
 const sendConfirmationEmail = async (to: string, token: string): Promise<void> => {
     const resend = new Resend(process.env.RESEND_API_KEY)
     const { error } = await resend.emails.send({
-        from: 'noreply@tschiboka.com',
+        from: process.env.RESEND_FROM ?? MailConstants.from,
         to: [to],
-        replyTo: 'tibi.aki.tivadar@gmail.com',
-        subject: 'Confirm Registration | tschiboka.com',
+        replyTo: process.env.OWNER_EMAIL ?? MailConstants.ownerAddress,
+        subject: UsersConstants.mail.subject,
         html: confirmationEmail(token),
     })
     if (error) throw ApiResponder.internalServerError('Could not send verification email')

@@ -1,4 +1,4 @@
-import { MockBuilder } from '../MockBuilder'
+import { MockBuilder } from '..'
 import type { MockItem } from './MockBuilder.spec.types'
 
 /** Base fixture every `MockBuilder` spec derives from. */

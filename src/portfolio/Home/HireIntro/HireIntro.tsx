@@ -3,6 +3,7 @@ import cv from '@portfolio/assets/home/Tivadar_Debnar_CV_2023.pdf'
 import { BiMessageDots } from 'react-icons/bi'
 import { FiDownload } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
+import { Paths } from '@common-utils'
 import { Button, Heading, Paragraph, Table, Stack } from '@common-ux'
 import type { TableColumns } from '@common-ux'
 import type { Skill } from './HireIntro.types'
@@ -79,7 +80,7 @@ export const HireIntro = () => (
         </Paragraph>
         <hr />
         <Stack.Vertical gap="16" className="button-wrapper" justify="center" align="center">
-            <Button as={Link} to="/contact">
+            <Button as={Link} to={Paths.Client.Portfolio.Contact}>
                 Contact Tivadar <BiMessageDots />
             </Button>
             <Button as="a" href={cv} download variant="secondary">

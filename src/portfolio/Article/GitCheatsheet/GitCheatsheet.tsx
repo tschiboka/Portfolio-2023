@@ -24,8 +24,8 @@ export const GitCheatsheet = ({ pageName, path }: GitCheatsheetProps) => {
                 <Heading as="h1">Git Cheat Sheet</Heading>
                 <Figure
                     image={TreeImg}
-                    className={'image--med bg--white'}
-                    alt={'Tree'}
+                    className="image--med bg--white"
+                    alt="Tree"
                     zoomAllowed={false}
                     caption="Cover - Black Withered Tree"
                     reference={references[0]}
@@ -68,8 +68,8 @@ export const GitCheatsheet = ({ pageName, path }: GitCheatsheetProps) => {
                 </Paragraph>
                 <Figure
                     image={centralisedVsDistributedImg}
-                    className={'image--lg bg--white'}
-                    alt={'Centralised versus Distributed Version Control'}
+                    className="image--lg bg--white"
+                    alt="Centralised versus Distributed Version Control"
                     zoomAllowed={true}
                     caption="Centralised versus Distributed Version Control"
                     reference={references[3]}
@@ -238,8 +238,8 @@ export const GitCheatsheet = ({ pageName, path }: GitCheatsheetProps) => {
                 </Paragraph>
                 <Figure
                     image={GitStorage1Img}
-                    className={'image--lg bg--white'}
-                    alt={'Git Storage 1'}
+                    className="image--lg bg--white"
+                    alt="Git Storage 1"
                     zoomAllowed={true}
                     caption="Git Storage 1"
                     reference={references[4]}
@@ -252,8 +252,8 @@ export const GitCheatsheet = ({ pageName, path }: GitCheatsheetProps) => {
                 </Paragraph>
                 <Figure
                     image={GitStorage2Img}
-                    className={'image--lg bg--white'}
-                    alt={'Git Storage 2'}
+                    className="image--lg bg--white"
+                    alt="Git Storage 2"
                     zoomAllowed={true}
                     caption="Git Storage 2"
                     reference={references[4]}
@@ -285,8 +285,8 @@ export const GitCheatsheet = ({ pageName, path }: GitCheatsheetProps) => {
                 </Paragraph>
                 <Figure
                     image={SnapshotVsDeltaImg}
-                    className={'image--lg bg--white'}
-                    alt={'Snapshot versus Deltas'}
+                    className="image--lg bg--white"
+                    alt="Snapshot versus Deltas"
                     zoomAllowed={true}
                     caption="Snapshot versus Deltas"
                     reference={references[5]}

@@ -14,4 +14,8 @@ export const UsersConstants = {
         /** Max length of a stored bcrypt hash (bcrypt output is always 60 chars). */
         hashLength: 60,
     },
+    /** Mail this feature sends — its own subject, over the app's shared identity. */
+    mail: {
+        subject: 'Confirm Registration | tschiboka.com',
+    },
 } as const

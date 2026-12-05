@@ -23,7 +23,7 @@ export const App = {
         /** Registers the `Joi.objectId()` extension once at bootstrap. */
         setupValidation: () => (Joi.objectId = joiObjectId(Joi)),
     },
-    /** Builds and wires the Express application: middleware, routes, and the error handler. */
+    /** Builds and wires the Express application: middleware and routes. */
     create: (): Application => {
         const app = express()
         app.use(express.json())
@@ -39,8 +39,6 @@ export const App = {
 
         App.Boot.setupValidation()
         AppMiddleware.prod(app)
-
-        app.use(AppMiddleware.error)
 
         return app
     },

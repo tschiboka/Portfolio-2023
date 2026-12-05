@@ -1,4 +1,5 @@
-import { Accessor } from '../Accessor'
+import { within } from '@testing-library/react'
+import { Accessor, TestError } from '../Accessor'
 
 export class InputAccessor extends Accessor {
     get Get() {
@@ -7,6 +8,7 @@ export class InputAccessor extends Accessor {
             value: () => (this.element as HTMLInputElement).value,
             isDisabled: () => (this.element as HTMLInputElement).disabled,
             type: () => (this.element as HTMLInputElement).type,
+            autoComplete: () => (this.element as HTMLInputElement).autocomplete,
             errorMsg: () => {
                 const wrapper = this.element.closest('.wrapped-component')
                 return wrapper?.querySelector('[role="alert"]') ?? null
@@ -29,6 +31,17 @@ export class InputAccessor extends Accessor {
                 await Accessor.user.clear(this.element)
                 await Accessor.user.type(this.element, text)
                 return this.element
+            },
+            toggleReveal: async () => {
+                const wrapper = this.element.parentElement
+
+                if (!wrapper) throw TestError.notFound(this.context, 'reveal button')
+
+                const reveal = within(wrapper).getByRole('button', {
+                    name: 'Toggle password visibility',
+                })
+
+                await Accessor.user.click(reveal)
             },
         }
     }

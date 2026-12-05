@@ -7,7 +7,7 @@ type UpdateRecordsProps = {
 
 export const UpdateRecords = ({ path }: UpdateRecordsProps) => (
     <Screen
-        title={'tschiboka | Update Records'}
+        title="tschiboka | Update Records"
         path={path}
         loginRequired
         variant="app"

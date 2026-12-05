@@ -6,4 +6,8 @@ export const MessageConstants = {
         phone: { min: 10, max: 16 },
         message: { min: 10, max: 1000 },
     },
+    /** Mail this feature sends — its own subject, over the app's shared identity. */
+    mail: {
+        subject: 'New Message | tschiboka.com',
+    },
 } as const

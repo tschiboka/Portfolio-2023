@@ -1,4 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
+import { Paths } from '@common-utils'
 import { Heading, Paragraph, Link, Stack, Main } from '@common-ux'
 import './RouteError.styles.scss'
 
@@ -11,7 +12,7 @@ export const RouteError = () => (
             <Paragraph align="center">
                 The page you are looking for does not exist or has moved.
             </Paragraph>
-            <Link to="/">Back to home</Link>
+            <Link to={Paths.Client.Portfolio.Home}>Back to home</Link>
         </Stack>
     </Main>
 )

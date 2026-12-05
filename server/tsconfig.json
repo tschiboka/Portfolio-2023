@@ -16,12 +16,16 @@
         "resolveJsonModule": true,
         "sourceMap": true,
         "paths": {
+            "@common-mocks": ["../common/mocks"],
+            "@common-mocks/*": ["../common/mocks/*"],
             "@common-types": ["../common/types"],
             "@common-types/*": ["../common/types/*"],
             "@common-ux": ["../common/ux"],
             "@common-ux/*": ["../common/ux/*"],
             "@common-utils": ["../common/utils"],
-            "@common-utils/*": ["../common/utils/*"]
+            "@common-utils/*": ["../common/utils/*"],
+            "@shared-context": ["../src/shared/context"],
+            "@shared-context/*": ["../src/shared/context/*"]
         }
     },
     "include": ["./**/*.ts"],

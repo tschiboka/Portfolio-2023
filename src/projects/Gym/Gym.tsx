@@ -13,7 +13,7 @@ export const Gym = ({ path }: GymProps) => {
     const { data: exercises } = GymQueries.Exercises.useGet()
 
     return (
-        <Screen title={'tschiboka | Gym'} path={path} loginRequired variant="app" pageName="Gym">
+        <Screen title="tschiboka | Gym" path={path} loginRequired variant="app" pageName="Gym">
             <Main>
                 <ExercisesSection exercises={exercises?.exercises || []} />
                 <Section title="Routines" expandable defaultOpen={false}>

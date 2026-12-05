@@ -1,4 +1,4 @@
-﻿import { ApiMessage, ApiResponder, hasLength, isEmpty, isValidObjectId } from '@common-utils'
+﻿import { ApiMessage, ApiResponder, DateTime, hasLength, isEmpty, isValidObjectId } from '@common-utils'
 import { UsersRepository } from './Users.repository'
 import { UsersSchema } from './Users.schema'
 import { UsersAuth } from './Users.auth'
@@ -81,10 +81,12 @@ export const UsersService = {
         const { error } = UsersSchema.validateToken({ token: input.token })
         if (error) throw ApiResponder.badRequest(error)
 
-        const token = await TokenModel.findOne({ token: input.token })
+        const token = await TokenModel.findOneAndDelete({ token: input.token })
         if (!token) throw ApiResponder.notFound('verification token')
 
         const decoded = UsersAuth.token.verify(token.token) as Dictionary
+        if ((decoded.expires as number) < DateTime.Units.Ms.toSec(Date.now()))
+            throw ApiResponder.badRequest(ApiMessage.expired('token'))
 
         const { _, __, ...userFields } = decoded
         const activeUser: Dictionary = { ...userFields, verified: true, active: true }

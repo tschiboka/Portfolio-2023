@@ -53,7 +53,7 @@ type LayoutsProps = { path: string }
 
 export const Layouts = ({ path }: LayoutsProps) => (
     <Screen
-        title={'tschiboka | Layouts'}
+        title="tschiboka | Layouts"
         path={path}
         variant="app"
         pageName="Projects"

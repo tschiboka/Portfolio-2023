@@ -42,7 +42,7 @@ const buildRegistration = (
         expiresMs < SettingsConstants.fieldLimits.registrationTokensExpireInMs.min
     )
         throw ApiResponder.badRequest(ApiMessage.invalid('expiration time'))
-    return { expires: iat + expiresMs, ...payload }
+    return { expires: iat + DateTime.Units.Ms.toSec(expiresMs), ...payload }
 }
 
 /** Resolves the full user document from the bearer token on the request. */

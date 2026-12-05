@@ -40,6 +40,7 @@ import saddleImg from '@portfolio/assets/blog/riffMaster/Saddle.jpg'
 import controllerCode from '@portfolio/assets/blog/files/riffmaster/controller.txt'
 import dissertation from '@portfolio/assets/blog/files/riffmaster/Dissertation_Online.pdf'
 import { FiDownload } from 'react-icons/fi'
+import { Paths } from '@common-utils'
 import { Button, Code, Heading, Link, List, Paragraph, Section } from '@common-ux'
 import { Figure } from '@shared-components/Figure'
 import { RiffMasterCode } from './RiffMaster.code'
@@ -790,7 +791,7 @@ export const RiffMaster = ({ pageName, path }: RiffMasterProps) => {
                     guitar application. You can read my article about how to build your own guitar
                     hero game prototype by clicking the link below.
                     <br />
-                    <Link className="inline" to="/blog/sounds-with-howler">
+                    <Link className="inline" to={Paths.Client.Portfolio.Article.SoundsWithHowler}>
                         How to build your guitar console application.
                     </Link>
                 </Paragraph>

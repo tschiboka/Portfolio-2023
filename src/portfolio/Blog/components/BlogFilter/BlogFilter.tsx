@@ -101,7 +101,7 @@ export const BlogFilter = ({
                     </Text>
                 </Overline>
                 {hasFilter && (
-                    <Inline gap={'12'} align="center">
+                    <Inline gap="12" align="center">
                         <Button variant="tertiary" size="sm" onClick={onClear}>
                             Clear
                         </Button>

@@ -622,25 +622,20 @@ form .error-message {
 }
 
 form .submit-error-message {
-    width: calc(100% - 2rem);
     padding: 0.5rem 2.5rem;
-    margin: 1rem;
+    margin: 1rem 2rem;
     text-align: center;
-    font-size: var(--font-lg);
+    font-size: var(--font-sm);
     font-family: monospace;
     font-variant: small-caps;
     background-color: var(--black-0a50);
-    border-radius: 10px;
-}
-
-@media (min-width: 768px) {
-    form .submit-error-message {
-        width: 500px;
-    }
+    border-radius: var(--panel-radius);
+    overflow-wrap: anywhere;
 }
 
 form .submit-error-message.error {
     color: var(--error);
+    background-color: var(--error-dark-5a20);
     border: 1px solid var(--error-dark-3);
 }
 
@@ -661,15 +656,23 @@ form .submit-error-message.warning {
 
 form .submit-success-message {
     padding: 0.5rem 2.5rem;
-    margin: 1rem;
+    margin: 1rem 2rem;
     text-align: center;
-    font-size: var(--font-lg);
+    font-size: var(--font-sm);
     font-family: monospace;
     font-variant: small-caps;
-    color: var(--accent-dark-2);
-    background-color: var(--black-0a50);
-    border: 1px solid var(--black-3);
-    border-radius: 10px;
+    color: var(--success-dark-1);
+    background-color: var(--success-dark-5a20);
+    border: 1px solid var(--success-dark-3);
+    border-radius: var(--panel-radius);
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    form .submit-error-message,
+    form .submit-success-message {
+        margin: 1rem 2.5rem;
+    }
 }
 
 /* Dark theme autofill */
@@ -772,7 +775,7 @@ form .submit-success-message {
     background-color: var(--black-x);
     border-left: var(--panel-border);
     border-right: var(--panel-border);
-    font-size: var(--font-3xs);
+    font-size: var(--font-xs);
     font-style: italic;
     font-variant: small-caps;
     color: var(--error-dark-1);

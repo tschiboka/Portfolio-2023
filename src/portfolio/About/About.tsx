@@ -4,6 +4,7 @@ import guitarAppImage from '@portfolio/assets/about/RiffMaster_App.png'
 import guitarAppImageSm from '@portfolio/assets/about/RiffMaster_App_Mobile.png'
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
+import { Paths } from '@common-utils'
 import { Heading, Paragraph, Link, Main, Figure, Stack, Spacer } from '@common-ux'
 import { AchievementList } from './components/AchievementList'
 import {
@@ -109,7 +110,7 @@ export const About = ({ pageName, path }: AboutProps) => (
                     size="md"
                 />
             </Stack>
-            <Link to="/blog/riffmaster">You can check out this guitar project in detail here.</Link>
+            <Link to={Paths.Client.Portfolio.Article.RiffMaster}>You can check out this guitar project in detail here.</Link>
             <Spacer size="32" />
             <Heading as="h2">Continued Self Development</Heading>
             <Paragraph>

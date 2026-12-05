@@ -13,10 +13,12 @@
 
     .submit-error-message {
         color: tokens.$error;
+        background-color: tokens.$error-dark-5a20;
+        border: 1px solid tokens.$error-dark-3;
     }
 
     .submit-success-message {
-        color: tokens.$accent;
+        color: tokens.$success-dark-1;
     }
 }
 

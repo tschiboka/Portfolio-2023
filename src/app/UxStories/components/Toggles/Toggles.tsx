@@ -12,7 +12,7 @@ type TogglesProps = { path: string }
 
 export const Toggles = ({ path }: TogglesProps) => (
     <Screen
-        title={'tschiboka | Toggles'}
+        title="tschiboka | Toggles"
         path={path}
         variant="app"
         pageName="Projects"

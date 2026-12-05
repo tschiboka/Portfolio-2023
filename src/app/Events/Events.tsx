@@ -7,7 +7,7 @@ type EventsProps = {
 }
 
 export const Events = ({ path }: EventsProps) => (
-    <Screen title={'tschiboka | Events'} path={path} loginRequired variant="app" pageName="Events">
+    <Screen title="tschiboka | Events" path={path} loginRequired variant="app" pageName="Events">
         <Heading as="h1">Events</Heading>
     </Screen>
 )

@@ -12,15 +12,22 @@ them. A router that delegates is expected to be exempt; a service that assembles
 
 ## 1.1 Info
 
-| Status       | Planned    |
-| ------------ | ---------- |
-| Last updated | 2026-11-21 |
-| Created      | 2026-11-20 |
-| Scope        | `server/`  |
+| Status       | In progress |
+| ------------ | ----------- |
+| Last updated | 2026-12-05  |
+| Created      | 2026-11-20  |
+| Scope        | `server/`   |
 
 ## 2. Feature Dev Checklist
 
-- [ ] Step 1: Decide which BE roles are testable, and record them as the rule's `YES` rows
-- [x] Step 2: Run the rule over `server/` and list every file it reports
-- [x] Step 3: Write the missing specs, or record each as `TODO: [0013] …` with the reason
-- [ ] Step 4: Confirm a green `tsc`, lint, and test run
+- [ ] The `YES` rows for BE roles, decided and recorded in `rules/matching-spec/MatchingSpec.constants.ts`
+- [x] The rule run over `server/`, with every file it reports listed
+- [x] A `server` Vitest project against `mongodb-memory-server`, with `ServerTest` holding the arrangement, the assertions and one-request HTTP
+- [x] `Users.service.ts` — registration and its three refusals; `confirm` creating the user, the consumed token, the concurrent claim, the taken name, a tampered and an expired token
+- [x] `Users.schema.ts` — an unknown key, every field limit either side of its band, the email rule, the login and token validators
+- [x] `Users.auth.ts` — the expiry floor, and the stamp it produces
+- [x] `Users.model.ts` — defaults, and the email and names normalised on construction
+- [x] `Settings.schema.ts` — both expiry bands, the feature-name length and its uniqueness
+- [x] `Settings.model.ts` — a default for every path on an empty document
+- [x] `App.middleware.ts` — an `ApiError`'s status and message, a plain error as 500, a rejecting log write, and a route that throws behind a router
+- [ ] Every other role file the rule names — a spec, or a `TODO: [0013]` carrying its reason

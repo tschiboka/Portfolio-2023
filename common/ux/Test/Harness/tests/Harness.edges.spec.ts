@@ -59,7 +59,7 @@ describe('Harness edges', () => {
 
     describe('a root naming its own within', () =>
         it('should ignore that within and search the document', () =>
-            expect(mountRootWithin().Get.inner().textContent).toBe('Inner')))
+            expect(mountRootWithin().Get.inner()).toHaveTextContent('Inner')))
 
     describe('a wait that never settles', () => {
         beforeAll(() => configure({ asyncUtilTimeout: shortTimeoutMs }))

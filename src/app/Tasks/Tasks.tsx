@@ -21,7 +21,7 @@ export const Tasks = ({ path }: TasksProps) => {
 
     return (
         <Screen
-            title={'tschiboka | Tasks'}
+            title="tschiboka | Tasks"
             path={path}
             loginRequired
             variant="app"

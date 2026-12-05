@@ -60,7 +60,7 @@ export type PostConfirmRequest = {
 
 // POST /api/user/confirm response
 export type PostConfirmResponse = {
-    token: { token: string; created: Date }
+    token: { token: string; created: string }
 }
 
 // HEALTH TYPES

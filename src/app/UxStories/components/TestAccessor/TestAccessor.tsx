@@ -23,7 +23,7 @@ type TestAccessorProps = { path: string }
 
 export const TestAccessor = ({ path }: TestAccessorProps) => (
     <Screen
-        title={'tschiboka | Test Accessor'}
+        title="tschiboka | Test Accessor"
         path={path}
         variant="app"
         pageName="Projects"

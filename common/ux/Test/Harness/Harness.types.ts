@@ -118,6 +118,7 @@ export type HarnessExpect<TSelf extends HarnessInstance> = {
     checked: { [TKey in keyof TSelf['Elements']]: VoidFunction }
     unchecked: { [TKey in keyof TSelf['Elements']]: VoidFunction }
     text: { [TKey in keyof TSelf['Elements']]: (content: string) => void }
+    class: { [TKey in keyof TSelf['Elements']]: (className: string) => void }
     inputValue: { [TKey in keyof TSelf['Elements']]: (value: string) => void }
 }
 

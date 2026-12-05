@@ -1,5 +1,6 @@
 import { AiFillHome } from 'react-icons/ai'
 import { FaEye } from 'react-icons/fa'
+import { Paths } from '@common-utils'
 import { VisitQueries } from '@shared-queries'
 import { Link } from '@common-ux'
 import './Breadcrumb.css'
@@ -21,7 +22,7 @@ export const Breadcrumb = ({ path, visitsPreLoaded, visitCount }: BreadcrumbProp
 
     return (
         <div className="Breadcrumb">
-            <Link to="/" className="Breadcrumb__icon" title="Home">
+            <Link to={Paths.Client.Portfolio.Home} className="Breadcrumb__icon" title="Home">
                 <AiFillHome className="Breadcrumb__icon--house" />
             </Link>
             <span>

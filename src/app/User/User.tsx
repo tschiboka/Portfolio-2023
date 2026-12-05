@@ -7,7 +7,7 @@ type UserProps = {
 }
 
 export const User = ({ path }: UserProps) => (
-    <Screen title={'tschiboka | User'} path={path} loginRequired variant="app" pageName="User">
+    <Screen title="tschiboka | User" path={path} loginRequired variant="app" pageName="User">
         <Heading as="h1">User</Heading>
     </Screen>
 )

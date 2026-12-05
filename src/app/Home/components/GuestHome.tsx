@@ -1,11 +1,12 @@
 import XmasTree from '@projects/assets/xmas/xmas_tree.png'
 import { useNavigate } from 'react-router-dom'
+import { Paths } from '@common-utils'
 import { Button, Heading, Paragraph } from '@common-ux'
 import '../Home.styles.scss'
 
 export const GuestHome = () => {
     const navigate = useNavigate()
-    const handleXmasClick = () => navigate('/projects/xmas2025')
+    const handleXmasClick = () => navigate(Paths.Client.Projects.Xmas)
 
     return (
         <div className="GuestHome">

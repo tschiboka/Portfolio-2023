@@ -1,4 +1,4 @@
-import { MockBuilder } from '@common-ux/Test'
+import { MockBuilder } from './MockBuilder'
 import { SettingsMocks } from './Settings.mocks'
 import { UserMocks } from './User.mocks'
 import { TestMocks } from './TestMocks'
