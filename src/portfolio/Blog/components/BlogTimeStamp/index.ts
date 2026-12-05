@@ -1,1 +1,1 @@
-export { BlogTimeStamp } from "./BlogTimeStamp"
+export { BlogTimeStamp } from './BlogTimeStamp'

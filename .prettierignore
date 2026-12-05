@@ -1,0 +1,19 @@
+# Vendored builds, shipped exactly as they were built.
+public
+dark
+
+node_modules
+server/node_modules
+dist
+server/dist
+rules/dist
+coverage
+
+# Generated from the token sources; the commit hook owns them.
+common/ux/tokens.generated.css
+common/ux/Const/Const.generated.ts
+src/shared/styles/tokens.generated.scss
+rules/tokens.generated.ts
+
+package-lock.json
+server/package-lock.json

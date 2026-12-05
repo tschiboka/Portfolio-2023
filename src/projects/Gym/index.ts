@@ -1,2 +1,2 @@
-export { GymQueries } from "./Gym.queries"
-export { Gym } from "./Gym"
+export { GymQueries } from './Gym.queries'
+export { Gym } from './Gym'

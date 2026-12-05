@@ -1,1 +1,1 @@
-export { Maybe } from "./Maybe"
+export { Maybe } from './Maybe'

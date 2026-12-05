@@ -18,7 +18,9 @@ const TokenSwitch = ({ token }: { token: string }) => {
 
     return (
         <Fragment>
-            <Button onClick={() => navigator.push(`${Paths.Client.App.EmailVerification}/${token}`)}>
+            <Button
+                onClick={() => navigator.push(`${Paths.Client.App.EmailVerification}/${token}`)}
+            >
                 {switchLabel}
             </Button>
             <Routes>

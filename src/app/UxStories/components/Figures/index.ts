@@ -1,1 +1,1 @@
-export { Figures } from "./Figures"
+export { Figures } from './Figures'

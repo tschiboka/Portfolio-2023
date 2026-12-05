@@ -1,1 +1,1 @@
-export { WordOptionList } from "./WordOptionList"
+export { WordOptionList } from './WordOptionList'

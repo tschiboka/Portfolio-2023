@@ -1,20 +1,8 @@
-@function dual-box-shadow(
-    $x,
-    $y,
-    $blur,
-    $dark: black,
-    $light: rgba(255, 255, 255, 0.01)
-) {
+@function dual-box-shadow($x, $y, $blur, $dark: black, $light: rgba(255, 255, 255, 0.01)) {
     @return #{#{$x} #{$y} #{$blur} #{$dark}, -#{$x} -#{$y} #{$blur} #{$light}};
 }
 
-@function quad-box-shadow(
-    $x,
-    $y,
-    $blur,
-    $dark: black,
-    $light: rgba(255, 255, 255, 0.02)
-) {
+@function quad-box-shadow($x, $y, $blur, $dark: black, $light: rgba(255, 255, 255, 0.02)) {
     $blurInset: $blur * 2;
     $insetX: $x * 2;
     $insetY: $y * 2;

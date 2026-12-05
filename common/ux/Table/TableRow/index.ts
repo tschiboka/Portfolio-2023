@@ -1,2 +1,2 @@
-export { ExpandedRow } from "./ExpandedRow"
-export { TableRow } from "./TableRow"
+export { ExpandedRow } from './ExpandedRow'
+export { TableRow } from './TableRow'

@@ -1,2 +1,2 @@
-export { Guards } from "./AccessGuards.data"
-export { AccessGuards } from "./AccessGuards"
+export { Guards } from './AccessGuards.data'
+export { AccessGuards } from './AccessGuards'

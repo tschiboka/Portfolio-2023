@@ -34,5 +34,3 @@ export type GetSettingsRes = TypedResponse<GetSettingsResponse>
 
 export type PostSettingsReq = TypedRequest<{ body: PostSettingsRequest }>
 export type PostSettingsRes = TypedResponse<PostSettingsResponse>
-
-

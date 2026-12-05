@@ -20,11 +20,7 @@ const renderBreadcrumb = (visitsPreLoaded?: boolean, visitCount?: number) =>
     Test.Screen.Do.render({
         path: pagePath,
         children: (
-            <Breadcrumb
-                path={pagePath}
-                visitsPreLoaded={visitsPreLoaded}
-                visitCount={visitCount}
-            />
+            <Breadcrumb path={pagePath} visitsPreLoaded={visitsPreLoaded} visitCount={visitCount} />
         ),
     })
 

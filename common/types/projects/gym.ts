@@ -133,14 +133,7 @@ export type MuscleGroupResource =
     | 'neck'
 
 export type MuscleRegion =
-    | 'chest'
-    | 'back'
-    | 'shoulders'
-    | 'arms'
-    | 'core'
-    | 'glutes'
-    | 'legs'
-    | 'neck'
+    'chest' | 'back' | 'shoulders' | 'arms' | 'core' | 'glutes' | 'legs' | 'neck'
 
 export type ExerciseType = (typeof EXERCISE_TYPES)[number]
 

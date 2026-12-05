@@ -1,1 +1,1 @@
-export { VisitQueries } from "./Visit.queries"
+export { VisitQueries } from './Visit.queries'

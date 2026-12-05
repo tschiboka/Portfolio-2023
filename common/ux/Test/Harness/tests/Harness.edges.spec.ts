@@ -36,8 +36,7 @@ describe('Harness edges', () => {
     })
 
     describe('hasText', () =>
-        it('should compare a number as text', () =>
-            expect(mount().GetAll.step2()).toHaveLength(1)))
+        it('should compare a number as text', () => expect(mount().GetAll.step2()).toHaveLength(1)))
 
     describe('Has', () =>
         it('should answer false when several match', () => expect(mount().Has.items()).toBe(false)))

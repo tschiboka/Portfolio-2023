@@ -1,1 +1,1 @@
-export { CyclicEmailScheduling } from "./CyclicEmailScheduling"
+export { CyclicEmailScheduling } from './CyclicEmailScheduling'

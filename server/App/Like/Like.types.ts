@@ -25,5 +25,3 @@ export type GetLikeRes = TypedResponse<GetLikeSummaryResponse | GetLikeResponse>
 
 export type PostLikeReq = TypedRequest<{ body: PostLikeRequest }>
 export type PostLikeRes = TypedResponse<PostLikeResponse>
-
-

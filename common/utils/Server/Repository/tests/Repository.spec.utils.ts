@@ -12,21 +12,17 @@ class FakeModel {
         FakeModel.findOne.mockClear()
         FakeModel.countDocuments.mockClear()
     }
-    static find = vi.fn(
-        (filter?: Dictionary): Promise<TestDoc[]> =>
-            Promise.resolve(
-                FakeModel.docs.filter((d) =>
-                    filter
-                        ? (Object.keys(filter) as (keyof TestDoc)[]).every(
-                              (k) => d[k] === filter[k],
-                          )
-                        : true,
-                ),
+    static find = vi.fn((filter?: Dictionary): Promise<TestDoc[]> =>
+        Promise.resolve(
+            FakeModel.docs.filter((d) =>
+                filter
+                    ? (Object.keys(filter) as (keyof TestDoc)[]).every((k) => d[k] === filter[k])
+                    : true,
             ),
+        ),
     )
-    static findById = vi.fn(
-        (id: string): Promise<Nullable<TestDoc>> =>
-            Promise.resolve(FakeModel.docs.find((d) => d._id === id) ?? null),
+    static findById = vi.fn((id: string): Promise<Nullable<TestDoc>> =>
+        Promise.resolve(FakeModel.docs.find((d) => d._id === id) ?? null),
     )
     static findOne = vi.fn(async (filter?: Dictionary): Promise<Nullable<TestDoc>> => {
         const all = await FakeModel.find(filter)

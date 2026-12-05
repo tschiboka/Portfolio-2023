@@ -31,7 +31,9 @@ export const EmailVerification = ({ path }: EmailVerificationProps) => {
         <Screen className="EmailVerification" title="tschiboka | Email Verification" path={path}>
             <LoadingIndicator show={isPending} />
             <Section>
-                <Heading as="h1" align="center">Verifying your email address</Heading>
+                <Heading as="h1" align="center">
+                    Verifying your email address
+                </Heading>
                 {message && (
                     <Heading as="h2" align="center" tone={isSuccess ? 'success' : 'error'}>
                         {message}

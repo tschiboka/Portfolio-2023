@@ -1,1 +1,1 @@
-export { GitCheatsheet } from "./GitCheatsheet"
+export { GitCheatsheet } from './GitCheatsheet'

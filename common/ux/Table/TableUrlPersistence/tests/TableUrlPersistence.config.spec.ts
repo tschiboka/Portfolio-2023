@@ -5,7 +5,10 @@ import type { FilterConfig } from '../../TableFilter'
 describe('buildCodec', () => {
     it('should resolve string codecs (text/search/date/option) to the same string behavior', () =>
         (['text', 'search', 'date', 'option'] as const).forEach((type) => {
-            const codec = TableUrlPersistenceConfig.buildCodec({ type, label: type } as FilterConfig)
+            const codec = TableUrlPersistenceConfig.buildCodec({
+                type,
+                label: type,
+            } as FilterConfig)
             expect(codec.encode('  hi  ')).toBe('hi')
             expect(codec.encode('')).toBeUndefined()
             expect(codec.decode(null)).toBeUndefined()

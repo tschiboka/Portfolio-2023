@@ -1,1 +1,1 @@
-export { JsSorting } from "./JsSorting"
+export { JsSorting } from './JsSorting'

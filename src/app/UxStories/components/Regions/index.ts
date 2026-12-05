@@ -1,1 +1,1 @@
-export { Regions } from "./Regions"
+export { Regions } from './Regions'

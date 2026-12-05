@@ -1,8 +1,4 @@
-﻿import type {
-    GetGymEquipmentOptionsResponse,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
+﻿import type { GetGymEquipmentOptionsResponse, TypedRequest, TypedResponse } from '@common-types'
 
 export type GetEquipmentOptionsRes = TypedResponse<GetGymEquipmentOptionsResponse>
 

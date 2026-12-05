@@ -1,1 +1,1 @@
-export { StoppingTestEntropy } from "./StoppingTestEntropy"
+export { StoppingTestEntropy } from './StoppingTestEntropy'

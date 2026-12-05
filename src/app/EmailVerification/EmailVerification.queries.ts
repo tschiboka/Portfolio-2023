@@ -9,11 +9,7 @@ const usePost = () => {
     const [message, setMessage] = useState('')
     const request = Query.FeatureQuery().path('ConfirmRegistration').build()
 
-    const result = useMutation<
-        PostConfirmResponse,
-        AxiosError<ErrorResponse>,
-        PostConfirmRequest
-    >({
+    const result = useMutation<PostConfirmResponse, AxiosError<ErrorResponse>, PostConfirmRequest>({
         mutationKey: QueryKey.ConfirmRegistration.build(),
         ...request.Post({
             onSuccess: () => setMessage(ClientMessage.Success.Verified('email')),

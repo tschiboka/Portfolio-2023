@@ -20,13 +20,7 @@ export const Tasks = ({ path }: TasksProps) => {
     })
 
     return (
-        <Screen
-            title="tschiboka | Tasks"
-            path={path}
-            loginRequired
-            variant="app"
-            pageName="Tasks"
-        >
+        <Screen title="tschiboka | Tasks" path={path} loginRequired variant="app" pageName="Tasks">
             <Main className="Tasks">
                 <Heading as="h1">Tasks</Heading>
                 <Paragraph>

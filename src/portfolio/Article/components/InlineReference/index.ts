@@ -1,1 +1,1 @@
-export { InlineReference } from "./InlineReference"
+export { InlineReference } from './InlineReference'

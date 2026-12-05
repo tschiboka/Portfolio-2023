@@ -25,5 +25,3 @@ export type GetVisitRes = TypedResponse<GetVisitSummaryResponse | GetVisitRespon
 
 export type PostVisitReq = TypedRequest<{ body: PostVisitRequest }>
 export type PostVisitRes = TypedResponse<PostVisitResponse>
-
-

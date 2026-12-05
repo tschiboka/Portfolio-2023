@@ -1,1 +1,1 @@
-export { ReactAnatomy } from "./ReactAnatomy"
+export { ReactAnatomy } from './ReactAnatomy'

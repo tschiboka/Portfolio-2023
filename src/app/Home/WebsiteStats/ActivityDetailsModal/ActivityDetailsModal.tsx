@@ -2,11 +2,7 @@
 import { Overlay, Code, Stack, Text, CodeText, Box } from '@common-ux'
 import type { ReactNode } from 'react'
 import type { Optional, VoidFunction } from '@common-utils'
-import type {
-    BreakdownRow,
-    ActivityMessageDetails,
-    ActivityErrorDetails,
-} from '../BreakdownTable'
+import type { BreakdownRow, ActivityMessageDetails, ActivityErrorDetails } from '../BreakdownTable'
 
 type FieldProps = {
     label: string

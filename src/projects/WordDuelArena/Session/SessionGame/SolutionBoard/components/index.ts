@@ -1,2 +1,2 @@
-export { SolvedSolutionWord } from "./SolvedSolutionWord"
-export { UnsolvedSolutionWord } from "./UnsolvedSolutionWord"
+export { SolvedSolutionWord } from './SolvedSolutionWord'
+export { UnsolvedSolutionWord } from './UnsolvedSolutionWord'

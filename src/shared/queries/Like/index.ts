@@ -1,1 +1,1 @@
-export { LikeQueries } from "./Like.queries"
+export { LikeQueries } from './Like.queries'

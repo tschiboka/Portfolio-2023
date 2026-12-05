@@ -37,19 +37,19 @@ The structural work this ticket started with is done: features sit under
 **APP — `src/app/`**
 
 - [x]   1. App root files / barrels
-    - [x] 1.1 Nested `Paths.Client` into `App` (32), `Portfolio` (20) and `Projects` (6) — 58 routes
-    - [x] 1.2 Added `DeepValueOf` to `Generics`; `ClientRoute` re-derived from it
-    - [x] 1.3 Rewrote the `Paths` spec to assert three areas and rooted leaves
-    - [x] 1.4 Moved the three route configs off path literals
-    - [x] 1.5 Renamed 18 `Paths.Client.*` call sites to `.App.*`
-    - [x] 1.6 Deleted `globals.d.ts`
-    - [x] 1.7 Deleted the unused `src/index.ts` barrel
-    - [x] 1.8 Removed `AppRouteConfig.fallback` and its dead branch
-    - [x] 1.9 Removed `AppRoute.name` from both types and 32 entries
-    - [x] 1.10 Fixed five hardcoded `path="…"` props; `Xmas` corrected to `/projects/xmas2025`
-    - [x] 1.11 Deleted the commented-out `*:focus` block
-    - [x] 1.12 Deleted the dead `React Router Future Flag Warning` filter
-    - [x] 1.13 Extracted the composition root to `src/app/App.tsx`; `main.tsx` mounts it
+    - [x]   1.1 Nested `Paths.Client` into `App` (32), `Portfolio` (20) and `Projects` (6) — 58 routes
+    - [x]   1.2 Added `DeepValueOf` to `Generics`; `ClientRoute` re-derived from it
+    - [x]   1.3 Rewrote the `Paths` spec to assert three areas and rooted leaves
+    - [x]   1.4 Moved the three route configs off path literals
+    - [x]   1.5 Renamed 18 `Paths.Client.*` call sites to `.App.*`
+    - [x]   1.6 Deleted `globals.d.ts`
+    - [x]   1.7 Deleted the unused `src/index.ts` barrel
+    - [x]   1.8 Removed `AppRouteConfig.fallback` and its dead branch
+    - [x]   1.9 Removed `AppRoute.name` from both types and 32 entries
+    - [x]   1.10 Fixed five hardcoded `path="…"` props; `Xmas` corrected to `/projects/xmas2025`
+    - [x]   1.11 Deleted the commented-out `*:focus` block
+    - [x]   1.12 Deleted the dead `React Router Future Flag Warning` filter
+    - [x]   1.13 Extracted the composition root to `src/app/App.tsx`; `main.tsx` mounts it
 - [x]   2. Activities
 - [x]   3. Admin
 - [x]   4. Admin BreakdownPreview
@@ -198,6 +198,21 @@ ProgrammingBuddy, Welcome}`, `Typist/Editor/Character`,
 - [x] FE `App.tsx` composition root; `main.tsx` becomes a mount call
 - [ ] WordDuelArena letter wheel — no mouse or pointer events
 - [ ] WordDuelArena Extra Words popup — see-through background
+
+## 2.1 Temporary — 8. Home
+
+- [ ]   8.1 Delete the `Padding-Test` block from `GuestHome` — a debug div with a padded child
+- [ ]   8.2 Quote the paths in `Home/components/index.ts` singly, as the rest of the tree does
+- [ ]   8.3 Recompose `GuestHome` on `Stack` and `Inline` instead of four raw `div`s
+- [ ]   8.4 Render the tree through `Figure size="full"`, dropping the inline `width`
+- [ ]   8.5 Delete the `Xmas edition - 2025` footer note from `Home.tsx`
+- [ ]   8.6 Extend `Home.harness.ts` — the guest heading, the `Xmas Corner` button, the admin region
+- [ ]   8.7 Write `Home.spec.tsx`: an admin sees the stats and a non-admin does not; the flag on shows the guest half and off does not; the button navigates to the Xmas project
+- [ ]   8.8 Drop the `matching-spec` disable from `Home.tsx` now that a spec exists
+- [ ]   8.9 Rename the `Xmass-welcome*` classes onto the feature's prefix
+
+Deferred, and not a box: `Home.styles.scss` migrating to `Home.styles.ts`, which is where the
+spacing literals could become `Const` values.
 
 ## 3. Decisions & Rationale
 

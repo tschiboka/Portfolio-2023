@@ -1,1 +1,1 @@
-export { LoadingIndicators } from "./LoadingIndicators"
+export { LoadingIndicators } from './LoadingIndicators'

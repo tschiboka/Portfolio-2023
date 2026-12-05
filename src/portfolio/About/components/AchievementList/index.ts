@@ -1,1 +1,1 @@
-export { AchievementList } from "./AchievementList"
+export { AchievementList } from './AchievementList'

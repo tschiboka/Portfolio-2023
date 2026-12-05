@@ -1,1 +1,1 @@
-export { TableActions } from "./TableActions"
+export { TableActions } from './TableActions'

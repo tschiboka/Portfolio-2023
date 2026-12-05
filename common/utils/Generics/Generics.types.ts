@@ -172,9 +172,7 @@ export type DeepMutable<T> = T extends (...args: never[]) => unknown
         : T
 
 /** Union of every leaf value in a nested object */
-export type DeepValueOf<T> = T extends object
-    ? { [K in keyof T]: DeepValueOf<T[K]> }[keyof T]
-    : T
+export type DeepValueOf<T> = T extends object ? { [K in keyof T]: DeepValueOf<T[K]> }[keyof T] : T
 
 /**
  * ============================================================================

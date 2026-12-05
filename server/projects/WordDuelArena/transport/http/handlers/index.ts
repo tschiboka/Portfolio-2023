@@ -1,2 +1,2 @@
-export { LevelController } from "./Level.controller"
-export { WordController } from "./Word.controller"
+export { LevelController } from './Level.controller'
+export { WordController } from './Word.controller'

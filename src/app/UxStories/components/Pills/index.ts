@@ -1,1 +1,1 @@
-export { Pills } from "./Pills"
+export { Pills } from './Pills'

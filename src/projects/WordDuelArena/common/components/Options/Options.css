@@ -4,7 +4,7 @@
     flex-direction: column;
     align-items: center;
     padding: var(--sp-lg);
-    border: var(--border-normal)
+    border: var(--border-normal);
 }
 
 .option-panel button {
@@ -18,7 +18,7 @@
     font-family: var(--font-main);
     font-size: var(--font-md);
     font-weight: var(--font-bold);
-    border : var(--border-normal);
+    border: var(--border-normal);
     cursor: pointer;
 }
 
@@ -29,5 +29,5 @@
 
 .option-panel button:disabled {
     color: var(--color-font-medium);
-    cursor: not-allowed
+    cursor: not-allowed;
 }

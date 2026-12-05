@@ -122,8 +122,10 @@ describe('ValidationMessage.Selection', () => {
             'at most',
             'Word list must be at most 30 words. Currently selected: ${value.length}',
         ],
-    ] as const)('should name the bound and the count for %s', (field, count, unit, mode, expected) =>
-        expect(ValidationMessage.Selection(field, count, unit, mode)).toBe(expected),
+    ] as const)(
+        'should name the bound and the count for %s',
+        (field, count, unit, mode, expected) =>
+            expect(ValidationMessage.Selection(field, count, unit, mode)).toBe(expected),
     )
 
     it('should leave the count for yup to print', () =>

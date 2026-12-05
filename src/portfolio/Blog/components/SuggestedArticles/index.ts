@@ -1,1 +1,1 @@
-export { SuggestedArticles } from "./SuggestedArticles"
+export { SuggestedArticles } from './SuggestedArticles'

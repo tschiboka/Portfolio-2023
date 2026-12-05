@@ -1,1 +1,1 @@
-export { GameControls } from "./GameControls"
+export { GameControls } from './GameControls'

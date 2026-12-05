@@ -1,1 +1,1 @@
-export { JsDateValidation } from "./JsDateValidation"
+export { JsDateValidation } from './JsDateValidation'

@@ -7,10 +7,7 @@ import { PageSideMenu } from '@shared-components/PageSideMenu'
 import { Paths } from '@common-utils'
 import { Heading, Paragraph, Link, Main, Figure, Stack, Spacer } from '@common-ux'
 import { AchievementList } from './components/AchievementList'
-import {
-    academicAchievements,
-    certificateAchievements,
-} from './components/AchievementListItem'
+import { academicAchievements, certificateAchievements } from './components/AchievementListItem'
 import './About.scss'
 
 type AboutProps = {
@@ -110,7 +107,9 @@ export const About = ({ pageName, path }: AboutProps) => (
                     size="md"
                 />
             </Stack>
-            <Link to={Paths.Client.Portfolio.Article.RiffMaster}>You can check out this guitar project in detail here.</Link>
+            <Link to={Paths.Client.Portfolio.Article.RiffMaster}>
+                You can check out this guitar project in detail here.
+            </Link>
             <Spacer size="32" />
             <Heading as="h2">Continued Self Development</Heading>
             <Paragraph>

@@ -15,14 +15,14 @@ try {
     const { version: release } = JSON.parse(
         fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'),
     )
-    
+
     const version = {
         version: release,
         sha,
         message,
-        date
+        date,
     }
-    
+
     const publicPath = path.join(__dirname, '..', 'public')
     const versionFile = path.join(publicPath, 'version.json')
 

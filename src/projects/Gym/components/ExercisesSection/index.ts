@@ -1,1 +1,1 @@
-export { ExercisesSection } from "./ExercisesSection"
+export { ExercisesSection } from './ExercisesSection'

@@ -28,5 +28,3 @@ export type MessageInput = {
 
 export type PostMessageReq = TypedRequest<{ body: PostMessageRequest }>
 export type PostMessageRes = TypedResponse<PostMessageResponse>
-
-

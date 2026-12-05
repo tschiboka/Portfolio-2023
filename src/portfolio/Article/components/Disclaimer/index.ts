@@ -1,1 +1,1 @@
-export { Disclaimer } from "./Disclaimer"
+export { Disclaimer } from './Disclaimer'

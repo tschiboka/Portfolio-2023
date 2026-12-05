@@ -1,5 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { Heading, Main, Paragraph } from '@common-ux'
+import { Heading, Main } from '@common-ux'
 import { Screen } from '@shared-components/Screen/Screen'
 import { AccessGuard } from '@shared-components/AccessGuard'
 import { AdminHome, GuestHome } from './components'
@@ -9,14 +9,7 @@ type HomeProps = {
 }
 
 export const Home = ({ path }: HomeProps) => (
-    <Screen
-        title="tschiboka | Home"
-        path={path}
-        loginRequired
-        variant="app"
-        pageName="Home"
-        footerProps={{ info: <Paragraph>Xmas edition - 2025</Paragraph> }}
-    >
+    <Screen title="tschiboka | Home" path={path} loginRequired variant="app" pageName="Home">
         <Main>
             <Heading as="h1">Home</Heading>
             <AccessGuard

@@ -134,9 +134,7 @@ describe('Button', () => {
 
     describe('as custom component', () => {
         it('should render using a custom component', () => {
-            const CustomLink = (props: Dictionary) => (
-                <a data-testid="custom" {...props} />
-            )
+            const CustomLink = (props: Dictionary) => <a data-testid="custom" {...props} />
             render(
                 <Button as={CustomLink} to="/page" ariaLabel="Custom">
                     Custom button

@@ -1,1 +1,1 @@
-export { SoundsWithHowler } from "./SoundsWithHowler"
+export { SoundsWithHowler } from './SoundsWithHowler'

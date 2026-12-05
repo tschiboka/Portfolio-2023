@@ -1,2 +1,2 @@
-export { Forms } from "./Forms"
-export type { DemoForm } from "./Forms.types"
+export { Forms } from './Forms'
+export type { DemoForm } from './Forms.types'

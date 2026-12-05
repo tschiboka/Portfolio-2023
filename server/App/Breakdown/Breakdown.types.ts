@@ -38,5 +38,3 @@ export type BreakdownBulkOperation = {
 
 export type PostBackfillReq = TypedRequest
 export type PostBackfillRes = TypedResponse<PostBackfillResponse>
-
-

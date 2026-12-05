@@ -20,6 +20,11 @@ if ! git diff --cached --quiet -- common/ux/tokens.generated.css \
     printf '\033[36m%s\033[0m\n' "[commit-tokens] mirrors regenerated and staged"
 fi
 
+# Saving formats through the editor. A commit that never went through the editor has to arrive in
+# the same shape, so the whole tree is rewritten and every tracked change re-staged before any
+# later gate reads the index.
+step "[commit-format]" node "$root/scripts/format-repo.js"
+
 # A commit carries only what is staged, so the worktree is settled before any gate edits a file.
 # The gate answers 2 when it needs a decision, and the question is read from the console device,
 # since git hands a hook a stdin that is not a terminal.

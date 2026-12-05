@@ -1,1 +1,1 @@
-export { TableSkeleton } from "./TableSkeleton"
+export { TableSkeleton } from './TableSkeleton'

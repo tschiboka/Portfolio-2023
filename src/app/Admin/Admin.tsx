@@ -30,13 +30,7 @@ export const Admin = ({ path }: AdminProps) => {
     })
 
     return (
-        <Screen
-            title="tschiboka | Admin"
-            path={path}
-            loginRequired
-            variant="app"
-            pageName="Admin"
-        >
+        <Screen title="tschiboka | Admin" path={path} loginRequired variant="app" pageName="Admin">
             <Main>
                 <Heading>Admin</Heading>
                 <Section title="Portfolio and API Daily Breakdown" expandable defaultOpen={false}>

@@ -1,1 +1,1 @@
-export { DailyAnalyticsEmail } from "./DailyAnalyticsEmail"
+export { DailyAnalyticsEmail } from './DailyAnalyticsEmail'

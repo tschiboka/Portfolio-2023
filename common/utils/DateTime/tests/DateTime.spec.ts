@@ -73,10 +73,13 @@ describe('DateTime', () => {
                     [0.5, 302_400_000],
                 ],
             ],
-        ])('should define Ms.%s', (fn, cases) =>
-            void it.each(cases)(`should return %d ms for ${fn}(%d)`, (input: number, expected: number) =>
-                expect(Units.Ms[fn](input)).toBe(expected),
-            ),
+        ])(
+            'should define Ms.%s',
+            (fn, cases) =>
+                void it.each(cases)(
+                    `should return %d ms for ${fn}(%d)`,
+                    (input: number, expected: number) => expect(Units.Ms[fn](input)).toBe(expected),
+                ),
         )
 
         describe('chaining consistency', () =>

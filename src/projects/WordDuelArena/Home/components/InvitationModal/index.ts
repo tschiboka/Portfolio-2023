@@ -1,1 +1,1 @@
-export { InvitationModal } from "./InvitationModal"
+export { InvitationModal } from './InvitationModal'

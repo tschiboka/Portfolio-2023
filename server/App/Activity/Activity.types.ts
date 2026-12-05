@@ -7,5 +7,3 @@
 
 export type GetActivityFeedReq = TypedRequest<{ query: GetActivityFeedQuery }>
 export type GetActivityFeedRes = TypedResponse<GetActivityFeedResponse>
-
-

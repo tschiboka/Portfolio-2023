@@ -1,1 +1,1 @@
-export { ActivityDetailsModal } from "./ActivityDetailsModal"
+export { ActivityDetailsModal } from './ActivityDetailsModal'

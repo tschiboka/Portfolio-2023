@@ -1,1 +1,1 @@
-export { LevelSchema } from "./Level.schema"
+export { LevelSchema } from './Level.schema'

@@ -29,9 +29,6 @@ export const GuestHome = () => {
             <Button className="button" onClick={handleXmasClick}>
                 Xmas Corner
             </Button>
-            <div className="Padding-Test">
-                <span>padded child</span>
-            </div>
         </div>
     )
 }

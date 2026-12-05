@@ -1,1 +1,1 @@
-export { GetToKnowMe } from "./GetToKnowMe"
+export { GetToKnowMe } from './GetToKnowMe'

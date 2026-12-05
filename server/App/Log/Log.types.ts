@@ -21,5 +21,3 @@ export type GetLogRes = TypedResponse<GetLogTableResponse | GetLogResponse>
 
 export type DeleteLogReq = TypedRequest<{ params: { ids: string } }>
 export type DeleteLogRes = TypedResponse<DeleteLogResponse>
-
-
