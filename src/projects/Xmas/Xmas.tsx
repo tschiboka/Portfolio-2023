@@ -2,7 +2,7 @@ import Reindeer from '@projects/assets/xmas/reindeer.png'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { Paths } from '@common-utils'
-import { Form, Heading, LoadingIndicator, Main, Paragraph } from '@common-ux'
+import { Form, Heading, LoadingIndicator, Main, Paragraph, Spacer } from '@common-ux'
 import { Session } from '@shared-context'
 import { Screen } from '@shared-components/Screen/Screen'
 import { CandlePanel, MessageWall, XmasFormCanvas, YourMessages } from './components'
@@ -101,6 +101,7 @@ export const Xmas = () => {
                         </div>
                     </Form>
                 </XmasFormCanvas>
+                <Spacer size="48" />
                 <Heading as="h2">Candles</Heading>
                 <CandlePanel />
                 <Paragraph>Click on a candle to mess up my candle settings.</Paragraph>

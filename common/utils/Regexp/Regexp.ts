@@ -58,4 +58,11 @@ export const Regexp = {
      * exactWord('a.b').test('axb')  // false
      */
     exactWord: (word: string) => new RegExp(`^${Regexp.escape(word)}$`, 'i'),
+    /** Builds a case-insensitive matcher for any value opening with `word`, treating every
+     * character as a literal (regex-special chars are escaped).
+     * @example
+     * prefixWord('Activity Feed').test('Activity Feed (3)')  // true
+     * prefixWord('Activity Feed').test('Recent Activity')    // false
+     */
+    prefixWord: (word: string) => new RegExp(`^${Regexp.escape(word)}`, 'i'),
 }

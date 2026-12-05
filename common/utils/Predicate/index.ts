@@ -28,6 +28,7 @@ export {
     isInstanceOf,
     hasProperty,
     isOneOf,
+    isKeyOf,
     hasValue,
     includesAll,
 } from './Predicate.js'

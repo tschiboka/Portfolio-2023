@@ -40,6 +40,11 @@ export type RequestBuilderResult<T extends JsonBodyType> = {
     updateResponse: (
         modifier: (builder: MockBuilderType<T>) => MockBuilderType<T>,
     ) => RequestBuilderResult<T>
+    /** The same endpoint, failing — derived where it is used rather than declared again. */
+    reject: <TReject extends JsonBodyType>(
+        status: number,
+        response: MockBuilderType<TReject> | TReject,
+    ) => Buildable
     release: VoidFunction
     /** How many calls have reached this handler. */
     callCount: () => number

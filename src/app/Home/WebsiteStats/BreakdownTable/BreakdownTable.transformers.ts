@@ -1,14 +1,19 @@
-/* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { ClientTransformers } from '@common-utils'
+import { ClientTransformers, isKeyOf } from '@common-utils'
 import type { ActivityFeedSortBy, GetActivityFeedQuery } from '@common-types'
 import type { BreakdownParamsInput } from './BreakdownTable.types'
+
+/** The columns the feed can sort by. Exhaustive: a new API key fails to compile until it is added. */
+const SORTABLE: Record<ActivityFeedSortBy, true> = { datetime: true, path: true, type: true }
+
+/** The column as the API names it, and nothing when the table sorts by something else. */
+const toSortBy = (column: string) => (isKeyOf(column, SORTABLE) ? column : undefined)
 
 const Get = (state: BreakdownParamsInput): GetActivityFeedQuery => ({
     path: state.filters.path,
     type: state.filters.type,
     dateFrom: state.filters.dateFrom,
     dateTo: state.filters.dateTo,
-    sortBy: state.sorting.column as ActivityFeedSortBy,
+    sortBy: toSortBy(state.sorting.column),
     asc: state.sorting.direction === 'asc' ? 'true' : undefined,
     pageNumber: String(state.pagination.pageNumber),
     pageSize: String(state.pagination.pageSize),

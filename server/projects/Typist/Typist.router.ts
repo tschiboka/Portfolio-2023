@@ -114,7 +114,7 @@ router.post('/round', [], async (req: PostRoundReq, res: PostRoundRes) => {
         const MAX_EXPECTED_UNIQUE = 75
         const varietyScore = Math.min(uniqueChars.size / MAX_EXPECTED_UNIQUE, 1)
 
-        // Factor 3: Derived from settings: words Ã— (avg word length + 1 for space separator)
+        // Factor 3: Derived from settings: words (avg word length + 1 for space separator)
         const MAX_TEXT_LENGTH = 100 * charsPerWord
         const textLength = keystrokes.filter((k: Keystroke) => k.correct).length
         const lengthScore = Math.min(textLength / MAX_TEXT_LENGTH, 1)

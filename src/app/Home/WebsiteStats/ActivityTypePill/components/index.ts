@@ -1,0 +1,1 @@
+export { ActivityTypeLegend } from './ActivityTypeLegend'

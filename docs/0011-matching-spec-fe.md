@@ -1,4 +1,4 @@
-# 0011 — A testable role file has a matching spec (FE)
+# 0011 - A testable role file has a matching spec (FE)
 
 ## 1. Description
 
@@ -15,7 +15,7 @@ owns `common/`, where most role files are pure utilities and the sweep is expect
 cases. [0013](./0013-matching-spec-be.md) owns `server/`, where which roles are testable is
 itself a decision.
 
-The scope has to be read from [file-structure.md](references/file-structure.md) §1.3 and §2.5
+The scope has to be read from [file-structure.md](references/file-structure.md) section 1.3 and section 2.5
 first: both tables changed while the step waited, so neither the `YES` rows nor the exemptions
 can be taken from the 0009 text.
 
@@ -29,30 +29,36 @@ can be taken from the 0009 text.
 
 ## 2. Feature Dev Checklist
 
-- [x] The rule — `rules/matching-spec/`, registered as an error, spec'd beside itself
+- [x] The rule - `rules/matching-spec/`, registered as an error, spec'd beside itself
 - [x] The `harness` role in the registry, so `Feature.harness.ts` may export `FeatureHarness`
 - [x] The harness stated in the `test` skill, with `Feature.harness.ts` beside it
-- [x] `src/` swept for role files with no spec — every gap carries a `TODO: [0011]`
-- [ ] The `YES` rows, re-read from `file-structure.md` §1.3 and §2.5
-- [x] Admin — harness, and a spec driven through it, BreakdownPreview included
-- [x] Register — harness, and a spec covering the payload contract, the autofill tokens, both reveals, the loading state, the cleared error and the 409
-- [x] Login — harness, and a spec covering the reveal, the settings-driven loading, the register button and the navigation it makes
-- [x] EmailVerification — harness, and a spec covering one call per token, no token, a changed token, both tones and the centred headings
-- [ ] Home — harness only; no `Home.spec.tsx`
-- [ ] Home WebsiteStats — a harness extending `HomeHarness`; no spec yet
-- [ ] Categories — its spec renders through `customRender`; it needs a harness
-- [ ] The `Visit` and `Like` query suites — also on `customRender`, if a shared hook counts as a feature
+- [x] `src/` swept for role files with no spec - every gap carries a `TODO: [0011]`
+- [ ] The `YES` rows, re-read from `file-structure.md` section 1.3 and section 2.5
+- [x] Admin - harness, and a spec driven through it, BreakdownPreview included
+- [x] Register - harness, and a spec covering the payload contract, the autofill tokens, both reveals, the loading state, the cleared error and the 409
+- [x] Login - harness, and a spec covering the reveal, the settings-driven loading, the register button and the navigation it makes
+- [x] EmailVerification - harness, and a spec covering one call per token, no token, a changed token, both tones and the centred headings
+- [x] Home - harness, and a spec covering both halves' guards and the Xmas Corner navigation
+- [x] Home WebsiteStats - a harness extending `HomeHarness`, and a spec covering the table, the rejected message, the empty feed and a refresh
+    - [x] `BreakdownTable` - a harness extending `WebsiteStatsHarness`, the row's pill and title, and the details its row opens
+    - [x] `BreakdownTable.transformers` - filters, sort column and direction, and the stringified page
+    - [x] `ActivityTypePill` - a case per type, and the legend with and without a summary
+    - [x] `ActivityDetailsModal` - the message payload, the error and its stack, and a row with nothing more
+    - [x] `ActivityDetailsModal.selectors` - the title and tone per type, and the fallback
+    - [x] `ActivityDetailsModal.utils` - which types carry details, the payload per type, and a payload that will not parse
+- [ ] Categories - its spec renders through `customRender`; it needs a harness
+- [ ] The `Visit` and `Like` query suites - also on `customRender`, if a shared hook counts as a feature
 
 ## 2.1. Task Details
 
-**The harness.** One per feature, in its `tests/` folder — `tests/Feature.harness.ts`, exporting
+**The harness.** One per feature, in its `tests/` folder - `tests/Feature.harness.ts`, exporting
 `FeatureHarness`. It lists the feature's elements once, its flows once, and owns the `Render` that mounts the
 feature, so a spec reads as flow and nothing else. A `Feature.spec.utils.ts` survives only for what the harness
 cannot know: the handler set a case replaces, and a label several cases assert.
 
 **The unit is the feature, not the route.** [App.config.ts](../../src/app/App.config.ts) gives every route exactly
 one `Component`, and sometimes that component lives in a `components/` folder, so there is no page-level file for a
-harness to sit beside — and no root-level harness to write. Chrome is no exception: navigation is its own feature
+harness to sit beside - and no root-level harness to write. Chrome is no exception: navigation is its own feature
 with its own harness, which a page harness reaches rather than reproduces.
 
 **A sub-harness extends its parent.** `class ExtrasHarness extends PageHarness`, adding to `super.Get` and
@@ -74,7 +80,7 @@ One map per harness, each entry a recipe. The kind decides the RTL query, so the
 
 | Recipe             | Resolves through       | When                                       |
 | ------------------ | ---------------------- | ------------------------------------------ |
-| `{ role, name? }`  | `getByRole`            | the default — a control, a heading, a cell |
+| `{ role, name? }`  | `getByRole`            | the default - a control, a heading, a cell |
 | `{ label }`        | `getByLabelText`       | a form field with a label                  |
 | `{ text }`         | `getByText`            | copy an article points at, not a control   |
 | `{ placeholder }`  | `getByPlaceholderText` | only where no label exists                 |
@@ -88,7 +94,7 @@ several matches, `0` by default).
 
 A ninth entry names no query at all: `{ via: () => Test.Table('Activity Feed Table') }` holds a component's
 existing accessor, so `Get.table()` returns that accessor and its contract is never restated. That kind has
-`Get` only — a plural, a query or a wait against a contract means nothing — and `Do.press` accepts element keys
+`Get` only - a plural, a query or a wait against a contract means nothing - and `Do.press` accepts element keys
 only, so the two kinds cannot be confused for one another.
 
 ### The surface
@@ -108,18 +114,18 @@ Every declared key `x` produces six queries, mirroring RTL, plus the actions the
 `clear(x)`, `check(x)`, `uncheck(x)`, `hoverOn(x)`. The names avoid the root-element actions `Accessor.Do` already
 defines, so a harness stays a valid `Accessor`.
 
-`Wait.x()` waits for a declared key, typed by `HarnessFind` — the same shape `Find` has, over a key rather than a
+`Wait.x()` waits for a declared key, typed by `HarnessFind` - the same shape `Find` has, over a key rather than a
 recipe. `Has.x()` comes free from `Accessor` as a proxy over `Get`.
 
 ### Flows
 
-A flow is a `Do` method on the harness that composes declarations and actions into one meaningful step —
+A flow is a `Do` method on the harness that composes declarations and actions into one meaningful step -
 `await stats.Do.refresh()` rather than two clicks and a wait. There is no second channel named `Flow`: one
 vocabulary, and the spec reads as the business step it performs.
 
 ### Assertions
 
-Two channels, one vocabulary, grouped by check and then by element — `Expect.text.heading('Admin')`. `Expect`
+Two channels, one vocabulary, grouped by check and then by element - `Expect.text.heading('Admin')`. `Expect`
 asserts now; `WaitFor` runs the same check inside `waitFor`. So a check moves from "it is" to "it becomes" by
 changing one word, and neither vocabulary has to be learned twice.
 
@@ -127,8 +133,8 @@ changing one word, and neither vocabulary has to be learned twice.
 `inputValue(value)`, each reading `Get` or `Query`. Presence needs neither channel: `Wait.x()` resolves when the
 element appears.
 
-Each failure states the call and the expectation, in the harness's own words — `Spec.Expect.visible.hidden:
-expected the element to be visible` — never a matcher library's dump.
+Each failure states the call and the expectation, in the harness's own words - `Spec.Expect.visible.hidden:
+expected the element to be visible` - never a matcher library's dump.
 
 ### Guards
 
@@ -137,7 +143,7 @@ declared key, a `within` chain that closes on itself, and a recipe setting both 
 finds several with no `index` throws rather than picking one.
 
 A flow composes through `Accessor.user`, not through the key-addressed actions: inside `get Do()` the key type is
-still unresolved on `this`, so `this.Do.click('save')` does not compile — the same limit that keeps parameterised
+still unresolved on `this`, so `this.Do.click('save')` does not compile - the same limit that keeps parameterised
 keys out of the surface.
 
 ### Typing
@@ -176,7 +182,7 @@ child can assert the page and the region in one breath.
 | ----------------------------------------- | ------------------------------------------------- |
 | `common/ux/Test/Harness/Harness.ts`       | the base class and the generated surface          |
 | `common/ux/Test/Harness/Harness.types.ts` | `ElementMap`, the recipe union, the surface types |
-| `common/ux/Test/Harness/Harness.utils.ts` | recipe → query, the getter and action builders    |
+| `common/ux/Test/Harness/Harness.utils.ts` | recipe -> query, the getter and action builders    |
 | `Feature/tests/Feature.harness.ts`        | one feature's map and its flows                   |
 
 An accessor is unchanged by all this: it still owns one component's contract, and a harness composes accessors
@@ -199,7 +205,7 @@ Four consequences, each of which is a defect when broken:
 
 - A shared component's contract is an accessor, never a harness.
 - A harness reaches a component that has an accessor through `via`, never a raw query.
-- A harness mounts through its own `Render` and asserts through `Expect`/`WaitFor`; a raw `screen.getBy…` or `expect(element)…` in a spec is a gap in the harness.
+- A harness mounts through its own `Render` and asserts through `Expect`/`WaitFor`; a raw `screen.getBy...` or `expect(element)...` in a spec is a gap in the harness.
 - An accessor never names a feature, a route or a flow.
 
 Both report through `TestError`, so a failure still names the chain that led to it.

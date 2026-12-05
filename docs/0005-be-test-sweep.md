@@ -1,4 +1,4 @@
-# 0005 — BE test sweep
+# 0005 - BE test sweep
 
 > **Status:** TBA
 > **Created:** 2026-08-29

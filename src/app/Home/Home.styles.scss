@@ -6,7 +6,8 @@
     h2 {
         margin-bottom: 0;
     }
-    .Xmass-welcome {
+
+    .GuestHome__welcome {
         width: 100%;
         min-width: 100%;
         display: flex;
@@ -19,12 +20,12 @@
             min-width: 100%;
         }
 
-        .Xmass-welcome-text {
+        .GuestHome__welcome-text {
             width: 100%;
             min-width: 50%;
         }
 
-        .Xmass-welcome-image {
+        .GuestHome__welcome-image {
             width: 50%;
             min-width: 50%;
         }
@@ -34,7 +35,7 @@
             flex-direction: row;
             margin-bottom: 3rem;
 
-            .Xmass-welcome-image {
+            .GuestHome__welcome-image {
                 max-width: 400px;
                 padding-left: 3rem;
             }

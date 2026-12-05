@@ -1,1 +1,2 @@
-export { ActivityTypePill, ActivityTypeLegend } from './ActivityTypePill'
+export { ActivityTypePill } from './ActivityTypePill'
+export { ActivityTypeLegend } from './components'

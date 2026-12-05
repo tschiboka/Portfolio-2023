@@ -9,6 +9,7 @@ import { LoginSchema } from './Login.schema'
 import { LoginQueries } from './Login.queries'
 import type { BaseSyntheticEvent } from 'react'
 import type { PostLoginRequest } from '@common-types'
+import './Login.styles.scss'
 
 type LoginProps = {
     path: string

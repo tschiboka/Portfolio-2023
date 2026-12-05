@@ -1,8 +1,8 @@
-/* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { useState } from 'react'
 import { Table } from '@common-ux'
-import { BreakdownTableColumns as defaultColumns } from './BreakdownTable.columns'
+import { BreakdownTableColumns } from './BreakdownTable.columns'
 import { BreakdownTableActions } from './BreakdownTable.actions'
+import { BreakdownTableConstants } from './BreakdownTable.constants'
 import { ActivityTypeLegend } from '../ActivityTypePill'
 import { ActivityDetailsModal } from '../ActivityDetailsModal'
 import type { TableControl } from '@common-ux'
@@ -34,15 +34,14 @@ export const BreakdownTable = ({
             <Table
                 data={data}
                 meta={meta}
-                columns={defaultColumns}
+                columns={BreakdownTableColumns}
                 controller={controller}
                 isLoading={isLoading}
                 onRefresh={onRefresh}
                 actions={BreakdownTableActions(setShowDetails)}
                 enableColumnResize
                 enableColumnReorder
-                ariaLabel="Activity Feed Table"
-                title={`Activity Feed (${meta?.totalItems ?? 0})`}
+                title={`${BreakdownTableConstants.name} (${meta?.totalItems ?? 0})`}
             >
                 <Table.Info text="Shows recent activity across the site: visits, likes, messages, and errors. Use the filters above to narrow results by path, type, or date range." />
                 <Table.Legend>

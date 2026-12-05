@@ -434,6 +434,23 @@ export const isOneOf = <T>(value: unknown, options: readonly T[]): value is T =>
     options.includes(value as T)
 
 /**
+ * Checks whether a string is a key of a map, narrowing it to that key's own type.
+ *
+ * @example
+ * const SORTABLE: Record<'date' | 'path', true> = { date: true, path: true }
+ * isKeyOf('path', SORTABLE)     // true, narrowed to 'date' | 'path'
+ * isKeyOf('details', SORTABLE)  // false
+ *
+ * @param value - The string to check.
+ * @param options - A closed map whose keys are the allowed values.
+ * @returns `true` if the value is a key of the map.
+ */
+export const isKeyOf = <T extends Dictionary>(
+    value: string,
+    options: T,
+): value is keyof T & string => Object.prototype.hasOwnProperty.call(options, value)
+
+/**
  * Returns `true` when every element of `required` is present in `available` (subset check).
  *
  * @example

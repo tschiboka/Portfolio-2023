@@ -1,7 +1,4 @@
 export { BreakdownTable } from './BreakdownTable'
+export { BreakdownTableConstants } from './BreakdownTable.constants'
 export { BreakdownTableController } from './BreakdownTable.controller'
-export type {
-    ActivityErrorDetails,
-    ActivityMessageDetails,
-    BreakdownRow,
-} from './BreakdownTable.types'
+export type { BreakdownRow } from './BreakdownTable.types'

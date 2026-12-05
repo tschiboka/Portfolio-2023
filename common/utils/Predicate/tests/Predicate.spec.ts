@@ -27,6 +27,7 @@ import {
     hasProperty,
     hasValue,
     isOneOf,
+    isKeyOf,
     includesAll,
     isShallowEqual,
     isEqual,
@@ -42,7 +43,7 @@ import {
 } from '../Predicate'
 import type { Dictionary, Nullish } from '../../Generics'
 
-const { objectIdHex: HEX, objectId, statuses } = PredicateTestUtils
+const { objectIdHex: HEX, objectId, statuses, statusMap } = PredicateTestUtils
 
 describe('isDefined', () => {
     it('should return true for non-null, non-undefined values', () => {
@@ -747,6 +748,19 @@ describe('isOneOf', () => {
         expect(isOneOf(1, [1, 2, 3])).toBe(true)
         expect(isOneOf(4, [1, 2, 3])).toBe(false)
     })
+})
+
+describe('isKeyOf', () => {
+    it('should return true for a key of the map', () => {
+        expect(isKeyOf('active', statusMap)).toBe(true)
+        expect(isKeyOf('inactive', statusMap)).toBe(true)
+    })
+
+    it('should return false for anything else', () =>
+        expect(isKeyOf('deleted', statusMap)).toBe(false))
+
+    it('should return false for a key the map inherits from Object', () =>
+        expect(isKeyOf('toString', statusMap)).toBe(false))
 })
 
 describe('isShallowEqual', () => {

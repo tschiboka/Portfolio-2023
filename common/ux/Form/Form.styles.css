@@ -621,7 +621,7 @@ form .error-message {
     color: var(--error);
 }
 
-form .submit-error-message {
+.submit-error-message {
     padding: 0.5rem 2.5rem;
     margin: 1rem 2rem;
     text-align: center;
@@ -633,28 +633,28 @@ form .submit-error-message {
     overflow-wrap: anywhere;
 }
 
-form .submit-error-message.error {
+.submit-error-message.error {
     color: var(--error);
     background-color: var(--error-dark-5a20);
     border: 1px solid var(--error-dark-3);
 }
 
-form .submit-error-message.success {
+.submit-error-message.success {
     color: var(--success-dark-1);
     border: 1px solid var(--success);
 }
 
-form .submit-error-message.info {
+.submit-error-message.info {
     color: var(--accent-dark-2);
     border: 1px solid var(--accent-dark-3);
 }
 
-form .submit-error-message.warning {
+.submit-error-message.warning {
     color: var(--warning-dark-1);
     border: 1px solid var(--warning);
 }
 
-form .submit-success-message {
+.submit-success-message {
     padding: 0.5rem 2.5rem;
     margin: 1rem 2rem;
     text-align: center;
@@ -669,8 +669,8 @@ form .submit-success-message {
 }
 
 @media (min-width: 768px) {
-    form .submit-error-message,
-    form .submit-success-message {
+    .submit-error-message,
+    .submit-success-message {
         margin: 1rem 2.5rem;
     }
 }

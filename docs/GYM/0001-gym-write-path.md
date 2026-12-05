@@ -1,9 +1,9 @@
-# GYM-0001 — Gym write path: the frontend half
+# GYM-0001 - Gym write path: the frontend half
 
 ## 1. Description
 
 Continuation of [0003](../0003-gym-exercises-routines.md): the server half landed, and the page still
-cannot write — there are no mutation hooks, and both submit paths are unwired. GYM carries the
+cannot write - there are no mutation hooks, and both submit paths are unwired. GYM carries the
 feature from here; composition UX, workout history and analytics come later, in this ticket or the
 one it opens.
 
@@ -17,7 +17,7 @@ one it opens.
 
 ## 2. Feature Dev Checklist
 
-- [ ] Step 1: Add mutation hooks to `Gym.queries.ts` — create, update and delete for exercises, and
+- [ ] Step 1: Add mutation hooks to `Gym.queries.ts` - create, update and delete for exercises, and
       the same for routines
 - [ ] Step 2: Wire the "Add Exercise" submit and the option `onSelect` handlers, canonical exercises
       taking the admin path

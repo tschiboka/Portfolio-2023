@@ -1,0 +1,12 @@
+@use '@shared-styles/breakpoints.scss' as bp;
+@use '@shared-styles/tokens' as tokens;
+
+.Login .button-group {
+    flex-direction: column-reverse;
+    gap: tokens.$space-12;
+
+    @include bp.sm {
+        flex-direction: row;
+        gap: tokens.$space-16;
+    }
+}

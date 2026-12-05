@@ -1,5 +1,6 @@
 /** Shared, API-agnostic test primitives — test-identity values only. */
 export const TestMocks = {
+    activityId: 'test-activity-id',
     userId: 'test-user-id',
     otherUserId: 'other-user-id',
     userName: 'testuser',

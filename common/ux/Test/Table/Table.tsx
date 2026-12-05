@@ -102,7 +102,7 @@ class TableAccessor extends Accessor {
 
 // Set is static (renders the component), Get/Do are instance-level (require a rendered element)
 export const Table = Object.assign(
-    (label: string): TableAccessor => {
+    (label: string | RegExp): TableAccessor => {
         const element = Accessor.screen.getByRole('region', { name: label })
         return new TableAccessor(element, `Table('${label}')`)
     },

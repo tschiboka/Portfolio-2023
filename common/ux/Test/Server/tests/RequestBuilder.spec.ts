@@ -142,4 +142,31 @@ describe('RequestBuilder', () => {
             expect(await (await run(original.build()))?.response?.json()).toEqual(answered.build())
         })
     })
+
+    describe('reject', () => {
+        it('should answer the given status with the given response', async () => {
+            const rejected = RequestBuilder({ path, method: HttpMethods.POST, response: answered })
+                .reject(HttpStatus.BAD_REQUEST, otherAnswered)
+                .build()
+
+            const result = await run(rejected)
+
+            expect(result?.response?.status).toBe(HttpStatus.BAD_REQUEST)
+            expect(await result?.response?.json()).toEqual(otherAnswered.build())
+        })
+
+        it('should leave the original answering its own response', async () => {
+            const original = RequestBuilder({
+                path,
+                method: HttpMethods.POST,
+                response: answered,
+            })
+            original.reject(HttpStatus.BAD_REQUEST, otherAnswered)
+
+            const result = await run(original.build())
+
+            expect(result?.response?.status).toBe(HttpStatus.OK)
+            expect(await result?.response?.json()).toEqual(answered.build())
+        })
+    })
 })

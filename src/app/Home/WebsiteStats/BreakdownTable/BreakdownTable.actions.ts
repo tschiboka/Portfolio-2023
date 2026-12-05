@@ -1,4 +1,5 @@
 import { TableAction } from '@common-ux'
+import { ActivityDetailsModalUtils } from '../ActivityDetailsModal'
 import type { Nullable } from '@common-utils'
 import type { BreakdownRow } from './BreakdownTable.types'
 
@@ -9,6 +10,6 @@ export const BreakdownTableActions = (
         id: 'details',
         label: 'Details',
         onClick: ({ row }) => setDetailRow(row),
-        filter: ({ row }) => row.type === 'message' || row.type === 'error',
+        filter: ({ row }) => ActivityDetailsModalUtils.hasDetails(row.type),
     },
 ]

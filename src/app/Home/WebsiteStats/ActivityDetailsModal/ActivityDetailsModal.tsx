@@ -1,102 +1,30 @@
-/* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { Overlay, Code, Stack, Text, CodeText, Box } from '@common-ux'
-import type { ReactNode } from 'react'
-import type { Optional, VoidFunction } from '@common-utils'
-import type { BreakdownRow, ActivityMessageDetails, ActivityErrorDetails } from '../BreakdownTable'
-
-type FieldProps = {
-    label: string
-    children: ReactNode
-}
-
-const Field = ({ label, children }: FieldProps) => (
-    <Stack.Horizontal gap="12" align="start">
-        <Box style={{ minWidth: 80, flexShrink: 0 }}>
-            <Text weight="semibold" tone="muted" truncate>
-                {label}
-            </Text>
-        </Box>
-        <Box style={{ flex: 1 }}>{children}</Box>
-    </Stack.Horizontal>
-)
-
-const MessageContent = ({ details }: { details: ActivityMessageDetails }) => (
-    <Stack.Vertical gap="8">
-        <Field label="Name">
-            <Text>{details.name}</Text>
-        </Field>
-        <Field label="Email">
-            <CodeText>{details.email}</CodeText>
-        </Field>
-        <Field label="Phone">
-            <Text>{details.phone ?? 'N/A'}</Text>
-        </Field>
-        <Field label="Read">
-            <Text>{details.isRead ? 'Yes' : 'No'}</Text>
-        </Field>
-        <Field label="Message">
-            <Box
-                padding="12"
-                background="surface"
-                borderRadius="md"
-                style={{ whiteSpace: 'pre-wrap' }}
-            >
-                <Text>{details.message}</Text>
-            </Box>
-        </Field>
-    </Stack.Vertical>
-)
-
-const ErrorContent = ({ details }: { details: ActivityErrorDetails }) => (
-    <Stack.Vertical gap="12">
-        <Field label="Error">
-            <CodeText>{details.name}</CodeText>
-        </Field>
-        <Field label="Message">
-            <Text>{details.message}</Text>
-        </Field>
-        {details.stack && (
-            <Stack.Vertical gap="4">
-                <Text weight="semibold" tone="muted" size="sm">
-                    Stack Trace
-                </Text>
-                <Box
-                    background="surface"
-                    borderRadius="md"
-                    padding="12"
-                    style={{ maxHeight: 300, overflow: 'auto' }}
-                >
-                    <Code language="javascript" content={details.stack} />
-                </Box>
-            </Stack.Vertical>
-        )}
-    </Stack.Vertical>
-)
+import { Overlay, Text } from '@common-ux'
+import { ErrorContent, MessageContent } from './components'
+import { ActivityDetailsModalSelectors } from './ActivityDetailsModal.selectors'
+import { ActivityDetailsModalUtils } from './ActivityDetailsModal.utils'
+import type { VoidFunction } from '@common-utils'
+import type { BreakdownRow } from '../BreakdownTable'
 
 type ActivityDetailsModalProps = {
     row: BreakdownRow
     onClose: VoidFunction
 }
 
+/** The detail dialogue: the payload a row carries, or the line saying it carries none. */
 export const ActivityDetailsModal = ({ row, onClose }: ActivityDetailsModalProps) => {
-    const isMessage = row.type === 'message'
-    const isError = row.type === 'error'
-
-    const msgDetails: Optional<ActivityMessageDetails> =
-        isMessage && row.details ? (JSON.parse(row.details) as ActivityMessageDetails) : undefined
-    const errDetails: Optional<ActivityErrorDetails> =
-        isError && row.details ? (JSON.parse(row.details) as ActivityErrorDetails) : undefined
+    const msgDetails = ActivityDetailsModalUtils.getMessageDetails(row)
+    const errDetails = ActivityDetailsModalUtils.getErrorDetails(row)
 
     return (
         <Overlay.Modal
-            title={isMessage ? 'Message Details' : 'Error Details'}
+            title={ActivityDetailsModalSelectors.getTitle(row.type)}
             size="lg"
-            mode={isError ? 'danger' : 'info'}
+            mode={ActivityDetailsModalSelectors.getMode(row.type)}
             onClose={onClose}
         >
-            {isMessage && msgDetails && <MessageContent details={msgDetails} />}
-            {isError && errDetails && <ErrorContent details={errDetails} />}
-            {!isMessage && !isError && (
+            {msgDetails && <MessageContent details={msgDetails} />}
+            {errDetails && <ErrorContent details={errDetails} />}
+            {!msgDetails && !errDetails && (
                 <Text tone="muted" align="center">
                     No additional details available for this event type.
                 </Text>

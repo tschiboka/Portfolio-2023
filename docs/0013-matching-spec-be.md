@@ -1,4 +1,4 @@
-# 0013 — Matching specs across `server/`
+# 0013 - Matching specs across `server/`
 
 ## 1. Description
 
@@ -23,11 +23,14 @@ them. A router that delegates is expected to be exempt; a service that assembles
 - [ ] The `YES` rows for BE roles, decided and recorded in `rules/matching-spec/MatchingSpec.constants.ts`
 - [x] The rule run over `server/`, with every file it reports listed
 - [x] A `server` Vitest project against `mongodb-memory-server`, with `ServerTest` holding the arrangement, the assertions and one-request HTTP
-- [x] `Users.service.ts` — registration and its three refusals; `confirm` creating the user, the consumed token, the concurrent claim, the taken name, a tampered and an expired token
-- [x] `Users.schema.ts` — an unknown key, every field limit either side of its band, the email rule, the login and token validators
-- [x] `Users.auth.ts` — the expiry floor, and the stamp it produces
-- [x] `Users.model.ts` — defaults, and the email and names normalised on construction
-- [x] `Settings.schema.ts` — both expiry bands, the feature-name length and its uniqueness
-- [x] `Settings.model.ts` — a default for every path on an empty document
-- [x] `App.middleware.ts` — an `ApiError`'s status and message, a plain error as 500, a rejecting log write, and a route that throws behind a router
-- [ ] Every other role file the rule names — a spec, or a `TODO: [0013]` carrying its reason
+- [x] `Users.service.ts` - registration and its three refusals; `confirm` creating the user, the consumed token, the concurrent claim, the taken name, a tampered and an expired token
+- [x] `Users.schema.ts` - an unknown key, every field limit either side of its band, the email rule, the login and token validators
+- [x] `Users.auth.ts` - the expiry floor, and the stamp it produces
+- [x] `Users.model.ts` - defaults, and the email and names normalised on construction
+- [x] `Settings.schema.ts` - both expiry bands, the feature-name length and its uniqueness
+- [x] `Settings.model.ts` - a default for every path on an empty document
+- [x] `App.middleware.ts` - an `ApiError`'s status and message, a plain error as 500, a rejecting log write, and a route that throws behind a router
+- [x] `Activity.service.ts` - the merged feed and its order, the context counts, the type and path filters, the date range and its boundary, both sorts, the page slice and both clamps
+- [x] `Activity.transformers.ts` - a row per collection, the message payload, the error and its stack, and an unnamed log
+- [x] `Activity.router.ts` - no token, a non-admin, and an admin answered over HTTP
+- [ ] Every other role file the rule names - a spec, or a `TODO: [0013]` carrying its reason

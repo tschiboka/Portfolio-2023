@@ -1,5 +1,4 @@
-/* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { Stack, Section } from '@common-ux'
+import { Form, Section, Stack } from '@common-ux'
 import { ClientMessage, errorMessage as getErrorMessage } from '@common-utils'
 import { WebsiteStatsQueries } from './WebsiteStats.queries'
 import { BreakdownTable, BreakdownTableController } from './BreakdownTable'
@@ -18,20 +17,7 @@ export const WebsiteStats = () => {
     return (
         <Section title="Website Stats">
             <Stack.Vertical gap="8">
-                {errorMessage && (
-                    <div
-                        role="alert"
-                        style={{
-                            padding: '12px',
-                            borderRadius: '4px',
-                            backgroundColor: 'var(--errora10)',
-                            border: '1px solid var(--error)',
-                            color: 'var(--error)',
-                        }}
-                    >
-                        {errorMessage}
-                    </div>
-                )}
+                <Form.SubmitErrorMessage text={errorMessage} />
                 <BreakdownTable
                     data={websiteStats?.data}
                     meta={websiteStats?.meta}

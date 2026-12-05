@@ -6,7 +6,7 @@ import { UsersRepository, UsersUtils } from '../App/Users'
 import type { AddressInfo } from 'node:net'
 import type { Application } from 'express'
 import type { ValidationResult } from 'joi'
-import type { HttpStatusCode } from '@common-utils'
+import type { Dictionary, HttpStatusCode } from '@common-utils'
 import type { IUser } from '../App/Users'
 import type { SettingsInput } from '../App/Settings'
 
@@ -48,12 +48,17 @@ export const ServerTest = {
          * Starts the app on a free port, performs one request, and closes it again, so a spec never
          * owns a server across cases.
          */
-        request: async (app: Application, path: string, method = 'GET') => {
+        request: async (
+            app: Application,
+            path: string,
+            method = 'GET',
+            headers: Dictionary<string> = {},
+        ) => {
             const server = app.listen()
             await once(server, 'listening')
 
             const { port } = server.address() as AddressInfo
-            const response = await fetch(`http://127.0.0.1:${port}${path}`, { method })
+            const response = await fetch(`http://127.0.0.1:${port}${path}`, { method, headers })
             const text = await response.text()
             const isJson = response.headers.get('content-type')?.includes('application/json')
             const body: unknown = isJson ? (JSON.parse(text) as unknown) : text

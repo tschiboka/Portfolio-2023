@@ -6,4 +6,6 @@ const objectId = (asString: string) => ({ toString: () => asString })
 
 const statuses = ['active', 'inactive'] as const
 
-export const PredicateTestUtils = { objectIdHex, objectId, statuses }
+const statusMap: Record<(typeof statuses)[number], true> = { active: true, inactive: true }
+
+export const PredicateTestUtils = { objectIdHex, objectId, statuses, statusMap }

@@ -75,3 +75,22 @@ describe('Objects.shallowEqual', () => {
     it('should be false for NaN values (NaN !== NaN)', () =>
         expect(Objects.shallowEqual({ a: NaN }, { a: NaN })).toBe(false))
 })
+
+describe('Objects.tryParse', () => {
+    it('should read the JSON it is given', () =>
+        expect(Objects.tryParse('{"a":1}')).toEqual({ a: 1 }))
+
+    it('should read the value as the shape the caller names', () => {
+        const parsed = Objects.tryParse<{ a: number }>('{"a":1}')
+        expect(parsed?.a).toBe(1)
+    })
+
+    it('should give nothing when there is no text', () =>
+        expect(Objects.tryParse(undefined)).toBeUndefined())
+
+    it('should give nothing for an empty string', () =>
+        expect(Objects.tryParse('')).toBeUndefined())
+
+    it('should give nothing rather than throwing on text that will not parse', () =>
+        expect(Objects.tryParse('not json')).toBeUndefined())
+})

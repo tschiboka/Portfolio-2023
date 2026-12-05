@@ -83,6 +83,23 @@ describe('Regexp.exactWord', () => {
     })
 })
 
+describe('Regexp.prefixWord', () => {
+    it('should match any value opening with the word', () => {
+        expect(Regexp.prefixWord('Activity Feed').test('Activity Feed')).toBe(true)
+        expect(Regexp.prefixWord('Activity Feed').test('Activity Feed (3)')).toBe(true)
+    })
+
+    it('should anchor to the start (no substring match)', () => {
+        expect(Regexp.prefixWord('Activity Feed').test('Recent Activity Feed')).toBe(false)
+        expect(Regexp.prefixWord('Activity Feed').test('activity feed (3)')).toBe(true)
+    })
+
+    it('should handle regex-special characters as literals within the word', () => {
+        expect(Regexp.prefixWord('a.b').test('a.b (2)')).toBe(true)
+        expect(Regexp.prefixWord('a.b').test('axb (2)')).toBe(false)
+    })
+})
+
 describe('Regexp.escape', () => {
     it('should escape regex-special characters', () => {
         expect(Regexp.escape('a.b')).toBe('a\\.b')

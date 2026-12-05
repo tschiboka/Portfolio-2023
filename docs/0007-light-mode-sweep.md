@@ -1,4 +1,4 @@
-# 0007 — Light mode sweep
+# 0007 - Light mode sweep
 
 > **Status:** Planned
 > **Last updated:** 2026-08-30
@@ -9,7 +9,7 @@
 ## 1. Description
 
 A full-app **light mode sweep**. While doing the `Region` light-theme audit
-(0006) a dark section was found on the Login page — `.region__content` and other
+(0006) a dark section was found on the Login page - `.region__content` and other
 region surfaces had no `.light` overrides and stayed dark in light mode. Those
 were fixed, but the exercise exposed that **light mode is not systematically
 verified** across the whole app. This ticket is a sweep to run through every
@@ -31,7 +31,7 @@ contrast / broken tokens, and fix them.
 
 **Out of scope / non-goals**
 
-- No dark-mode rework — only make light mode correct.
+- No dark-mode rework - only make light mode correct.
 - No new design system changes beyond what light mode needs.
 - No server work.
 
@@ -41,7 +41,7 @@ contrast / broken tokens, and fix them.
 2. Audit feature pages: Home, About, Projects, Blog, Contact, API pages, Misc
    (WordDuelArena, Typist, Gym, Xmas2025), articles.
 3. Audit shared chrome: Nav, SubNav, MobileMenu, Footer, PageSideMenu, Login form.
-4. Fix findings one area at a time (per AGENTS.md — one file at a time).
+4. Fix findings one area at a time (per AGENTS.md - one file at a time).
 5. Verify (tsc + spot-check in browser light mode).
 
 ## 6. Decisions & rationale

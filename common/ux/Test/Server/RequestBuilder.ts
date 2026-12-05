@@ -81,6 +81,17 @@ export const RequestBuilder = <T extends JsonBodyType>(
                 ...options,
                 response: modifier(MockBuilder(resolvedResponse)),
             }),
+        reject: (status, response) =>
+            RequestBuilder<JsonBodyType>({
+                path,
+                method,
+                status,
+                response,
+                request: options.request,
+                error: options.error,
+                once: options.once,
+                hold: options.hold,
+            }),
         release,
         callCount: () => callCount,
     }

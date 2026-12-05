@@ -1,10 +1,10 @@
-# 0003 — Gym Exercises & Routines: finalise page features
+# 0003 - Gym Exercises & Routines: finalise page features
 
 ## 1. Description
 
 Finalise the `#/projects/gym` page by closing the gap between its existing UI/types and a real
 write path. The page already has a full "Add Exercise" form, five GET-backed react-query hooks,
-static option lists, and rich shared types — but the models only persist `name`, there are no
+static option lists, and rich shared types - but the models only persist `name`, there are no
 POST/update/delete routes, and the form submit is not wired to anything. This feature makes
 exercises and routines actually read/write against the server and aligns models with types.
 
@@ -13,24 +13,24 @@ The server half landed here. The frontend half continues in
 
 ## 1.1 Info
 
-| Status       | Done — continued in [GYM-0001](./GYM/0001-gym-write-path.md) |
+| Status       | Done - continued in [GYM-0001](./GYM/0001-gym-write-path.md) |
 | ------------ | ------------------------------------------------------------ |
 | Last updated | 2026-11-08                                                   |
 | Created      | 2026-08-22                                                   |
 
 ## 2. Domain model: what is an Exercise vs a Routine
 
-Before any schema work, we must settle what these two entities are — the code current confuses
+Before any schema work, we must settle what these two entities are - the code current confuses
 them, and every downstream decision (ownership, fields, routes, composition) hangs on it.
 
-**Exercise — the atomic movement / catalog item.** An exercise is the **literal exercise
-definition**, including all information required to describe it — type, difficulty, muscle groups,
+**Exercise - the atomic movement / catalog item.** An exercise is the **literal exercise
+definition**, including all information required to describe it - type, difficulty, muscle groups,
 equipment (part of the definition, e.g. bench), instructions, notes, media URLs. Equipment and
 other requirements are **part of the exercise**, not external ownership-determining entities.
 
-**Routine — the user's structured program built from exercises.** A named, _ordered collection of
+**Routine - the user's structured program built from exercises.** A named, _ordered collection of
 exercises_ that a user actually follows (e.g. "Push Day"). A routine is meaningless without
-members; `{ name }` alone is not a routine — it is a label. Routines **reference canonical
+members; `{ name }` alone is not a routine - it is a label. Routines **reference canonical
 exercises**.
 
 ## 2.1 Resolved domain model
@@ -50,7 +50,7 @@ exercises**.
 - Currently **user-owned** and **not shareable**.
 - Routines **reference canonical exercises**.
 - The shape must leave room for future **system/default routines** (app-generated or
-  admin-defined) — but that capability is **not built now**.
+  admin-defined) - but that capability is **not built now**.
 
 **Scope discipline**
 
@@ -74,7 +74,7 @@ implementation stays focused; the schema just must not block those later capabil
 
 **Out of scope / non-goals**
 
-- Routine composition UX (adding exercises to a routine, ordering, sets/reps schema) — foundational
+- Routine composition UX (adding exercises to a routine, ordering, sets/reps schema) - foundational
   type/schema work may allocate the shape, but the full composition feature is separate.
 - Workout history/analytics.
 - Admin/role-based editing permissioning (beyond the existing `auth` guard).
@@ -82,7 +82,7 @@ implementation stays focused; the schema just must not block those later capabil
 
 ## 4. Plan
 
-1. **Types first.** Lock the resolved domain model (§ 2.1), then finalise `GymExerciseResource`
+1. **Types first.** Lock the resolved domain model (section  2.1), then finalise `GymExerciseResource`
    (canonical vs user-owned ownership) and a real `GymRoutineResource` (name + ordered canonical
    exercise references), esp. the `equipment` field. Lock these in `common/types/projects/gym.ts`.
 2. **Models & validators.** Expand the Mongoose schemas and Joi validators in
@@ -101,7 +101,7 @@ implementation stays focused; the schema just must not block those later capabil
 ## 5. Other solutions / options
 
 - **Keep models thin (status quo).** Trivial to maintain but the form and types already outgrow
-  it — data entered would be lost. Rejected.
+  it - data entered would be lost. Rejected.
 - **Two-phase (types+models first, UI last).** Reduces churn but the UI already exists, so wiring
   it is the natural finishing step rather than a separate milestone.
 - **Adopt the fuller controller/service/repository split** used elsewhere in the server. Heavier
@@ -123,7 +123,7 @@ implementation stays focused; the schema just must not block those later capabil
 ## 7. Decisions & rationale
 
 - **Align models with shared types (not the reverse)** because the shared types are already the
-  contract the FE consumes — model/schema should follow.
+  contract the FE consumes - model/schema should follow.
 - **Exercises: canonical (owner-less) + user-owned (private, owner-scoped).** Canonical is the
   default/admin source of truth; user exercises are private and superseded by canonical
   duplicates. Encoded as a discriminated `source: 'canonical' | 'user'` union (`GymCanonicalExercise`
@@ -131,14 +131,14 @@ implementation stays focused; the schema just must not block those later capabil
   `xmas`/`app.ts` Mongoose convention.
 - **Routines: user-owned, reference canonical exercises.** Not shareable now, but schema allows
   future system/default routines.
-- **Keep the implementable scope minimal** — no premium exercise system, dedup engine, routine
+- **Keep the implementable scope minimal** - no premium exercise system, dedup engine, routine
   sharing, or versioning in this pass; only shape the schema so those aren't blocked.
 - **Resolve `equipment` to the `EquipmentResource` enum** so the FE options, DB values, and types
-  stay in lockstep (currently ~40 type values vs 17 option entries — one source of truth needed).
+  stay in lockstep (currently ~40 type values vs 17 option entries - one source of truth needed).
 - **`EquipmentResource` is derived from a single `EQUIPMENT_OPTIONS` const** (`as const satisfies
 readonly SearchInputOption[]`). The const and derived type are intentionally **co-located in
   `common/types/projects/gym.ts`** (not a feature const/options file) because the type derives from
-  the const via `(typeof EQUIPMENT_OPTIONS)[number]['value']` — separating them would force either
+  the const via `(typeof EQUIPMENT_OPTIONS)[number]['value']` - separating them would force either
   two drifting lists or `common/types` importing from `server/` (backwards/layering violation).
   Precedent: `wda.ts` keeps `as const` data objects in `common/types` for the same reason. The
   server feature options file re-exports the const so importers stay unchanged.
@@ -159,26 +159,26 @@ readonly SearchInputOption[]`). The const and derived type are intentionally **c
 | File                                                                              | Role                                                                      |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `common/types/projects/gym.ts`                                                    | Lock final `GymExerciseResource` / `GymRoutineResource`, `equipment` enum |
-| `common/utils/Transformer/ApiTransformers.ts`                                     | `ApiTransformers.toApiResource` (doc → API resource, ObjectId → string)   |
+| `common/utils/Transformer/ApiTransformers.ts`                                     | `ApiTransformers.toApiResource` (doc -> API resource, ObjectId -> string)   |
 | `common/utils/Predicate/Predicate.ts` / `common/utils/Regexp/Regexp.ts`           | `isObjectId` predicate + `Regexp.ObjectId` (its 24-hex contract)          |
 | `server/projects/gym/Exercises/Exercises.routes.ts`                               | GET + POST/PATCH/DELETE exercise routes (on `ApiResponder`)               |
 | `server/projects/gym/Routines/Routines.routes.ts`                                 | GET (on `ApiResponder`); POST/PATCH/DELETE routine routes pending         |
-| `server/projects/gym/Exercises/{models,schema,types,constants}.ts` + `index.ts`   | Exercise feature files per AGENTS §3.2.1                                  |
-| `server/projects/gym/Routines/{models,schema,types}.ts` + `index.ts`              | Routine feature files per AGENTS §3.2.1                                   |
+| `server/projects/gym/Exercises/{models,schema,types,constants}.ts` + `index.ts`   | Exercise feature files per AGENTS section 3.2.1                                  |
+| `server/projects/gym/Routines/{models,schema,types}.ts` + `index.ts`              | Routine feature files per AGENTS section 3.2.1                                   |
 | `common/utils/Option/`                                                            | `Option<T>` + `getValues`/`getLabels`/`getLabelByValue`/`getValueByLabel` |
 | `common/utils/Predicate` / `common/utils/Regexp`                                  | `isValidObjectId` / `isObjectId` + `Regexp.ObjectId`                      |
 | `common/utils/Generics`                                                           | `WithoutId<T>` generic                                                    |
 | `src/components/pages/Misc/Gym/Gym.queries.ts`                                    | Add mutation hooks                                                        |
 | `src/components/pages/Misc/Gym/components/ExerciesesSection/ExercisesSection.tsx` | Wire submit + option `onSelect`                                           |
 
-- **Code / example** (to follow) — create-exercise route + mutation hook.
+- **Code / example** (to follow) - create-exercise route + mutation hook.
 
 ## 9. Open questions
 
 - **`equipment`:** single `EquipmentResource` or `EquipmentResource[]`? Type says `string[]`;
   options are single-select in the form. (Equipment is part of the exercise definition, but its
   cardinality is unresolved.)
-- **Routine member shape:** how are canonical-exercise references stored — ordered list of
+- **Routine member shape:** how are canonical-exercise references stored - ordered list of
   exercise IDs, or entries with per-exercise metadata (sets/reps)? Composition UX is out of scope,
   but the reference shape needs locking.
 - **Which server layering** (route-only vs controller/service split) for the new handlers?
@@ -188,73 +188,73 @@ readonly SearchInputOption[]`). The const and derived type are intentionally **c
 **Domain / types (step 1)**
 
 - [x] Add ownership to `GymExerciseResource`: canonical (owner-less) vs user-owned (`ownerId`)
-      — discriminated `source` union (canonical | user); `equipment?: string[]` left for its own item
+      - discriminated `source` union (canonical | user); `equipment?: string[]` left for its own item
 - [x] Model routine referencing **canonical exercises** (ordered exercise references)
 - [x] Define `GymRoutineResource` (name + ordered references) and align the response type
-      — `GymRoutineEntry { exerciseId, order }` + `GymRoutineResource = GymUserRoutine |
+      - `GymRoutineEntry { exerciseId, order }` + `GymRoutineResource = GymUserRoutine |
 GymSystemRoutine`; `GetGymUserRoutinesResponse` uses it
 - [x] Resolve `equipment` enum (single vs array) and unify option list with the type
-      — `equipment?: EquipmentResource[]`; `EquipmentResource` derived from a single
+      - `equipment?: EquipmentResource[]`; `EquipmentResource` derived from a single
       `EQUIPMENT_OPTIONS` const (34 values) via `as const satisfies`; server list re-exports it
 - [x] Ensure schema doesn't block future: premium user exercises, system/default routines, dedup
-      — verified: `GymUserExercise` (ownerId, private) covers premium; `GymSystemRoutine`
+      - verified: `GymUserExercise` (ownerId, private) covers premium; `GymSystemRoutine`
       (owner-less variant in the union) covers system routines; `source` discriminant doesn't
-      obstruct dedup. No code change needed — runtime permission logic is out of scope.
+      obstruct dedup. No code change needed - runtime permission logic is out of scope.
 
 **Server**
 
 - [x] Expand `GymExercise` schema + validator (canonical vs user-owned, owner scoping)
-      — single `IGymExercise` document (flattened union), `source` + optional `ownerId`
+      - single `IGymExercise` document (flattened union), `source` + optional `ownerId`
       (ObjectId, ref User); Joi enforces `ownerId` required iff `source: 'user'` via `Joi.when`
 - [x] Expand `GymRoutine` schema + validator (user-owned, references canonical exercises)
-      — `IGymRoutine` with `entries[]` ({ exerciseId ref GymExercise, order }) + `source`/`ownerId`
+      - `IGymRoutine` with `entries[]` ({ exerciseId ref GymExercise, order }) + `source`/`ownerId`
 - [x] Add POST/PATCH/DELETE exercise routes (admin for canonical; owner-scoped for user exercises)
-      — `POST /` admin-only (canonical), `PATCH/DELETE /:id` admin-for-canonical /
+      - `POST /` admin-only (canonical), `PATCH/DELETE /:id` admin-for-canonical /
       owner-for-user guard; added `PostGymExerciseRequest` / `PatchGymExerciseRequest`
 - [x] Serialise exercise/routine docs to API resources on GET via `ApiTransformers.toApiResource`
-      — converts `ObjectId` → `string` recursively (incl. nested `ownerId`/`entries`); removed the
+      - converts `ObjectId` -> `string` recursively (incl. nested `ownerId`/`entries`); removed the
       `as unknown as GymExerciseResource` cast in `exercises.ts` (was a type lie) and fixed the
-      `GymRoutine.find()` doc → `GymRoutineResource[]` mismatch in `routines.ts`. Both `tsc`-clean.
+      `GymRoutine.find()` doc -> `GymRoutineResource[]` mismatch in `routines.ts`. Both `tsc`-clean.
       Builds on the `isObjectId` predicate + `Regexp.ObjectId` (24-char lowercase hex contract).
-- [x] Decompose the gym server into feature folders per AGENTS §3.2.1
-      — `server/projects/gym/{Exercises,Routines,Difficulty,Equipment,MuscleGroup}/`, each with
+- [x] Decompose the gym server into feature folders per AGENTS section 3.2.1
+      - `server/projects/gym/{Exercises,Routines,Difficulty,Equipment,MuscleGroup}/`, each with
       `Feature.routes/models/schema/types/constants(+options)` + `index.ts` barrel; the gym root
       `index.ts` exports `gymRouter`. The old `models/` and `routes/` folders are gone. Routers use
       `ApiResponder` + `ApiTransformers` + `isValidObjectId` + `ApiMessage`, and all export the
       `<Feature>Router` name (`ExercisesRouter`/`RoutinesRouter`/`DifficultyRouter`/
       `EquipmentRouter`/`MuscleGroupRouter`). The option features (`Difficulty`/`Equipment`/
-      `MuscleGroup`) are static option-list GETs — no CRUD/ownership/persistence — so they are
+      `MuscleGroup`) are static option-list GETs - no CRUD/ownership/persistence - so they are
       **not** given the repository/permissions/service layering (nothing to layer); they return
       wrapped objects (`{ difficulties }`/`{ equipment }`/`{ muscleGroups }`) via `ApiResponder.ok`
-      (array-payload decision: wrap, don't widen `ok` — see 0004).
-- [x] **Exercises layering (repository/permissions/service)** — `Exercises.repository.ts`
+      (array-payload decision: wrap, don't widen `ok` - see 0004).
+- [x] **Exercises layering (repository/permissions/service)** - `Exercises.repository.ts`
       (`ExercisesRepository` via the duck-typed `Repository` util + `findVisibleTo`),
-      `Exercises.permissions.ts` (`ExercisesPermissions.requireUserCanModify` — admin-for-canonical /
-      owner-for-user), `Exercises.service.ts` (`ExercisesService` — `listVisibleTo`/`create`/
+      `Exercises.permissions.ts` (`ExercisesPermissions.requireUserCanModify` - admin-for-canonical /
+      owner-for-user), `Exercises.service.ts` (`ExercisesService` - `listVisibleTo`/`create`/
       `update`/`remove`), and thin `Exercises.routes.ts` delegating to the service; barrel exports
       all layers. Service spec deferred (no BE test framework; see 0004).
 - [x] Add POST/PATCH/DELETE routine routes (owner-scoped) + scope routine GETs
-      — `RoutineModel`, `RoutinesRepository` + `findVisibleTo` (own + system),
+      - `RoutineModel`, `RoutinesRepository` + `findVisibleTo` (own + system),
       `RoutinesPermissions.requireUserCanModify` (admin-for-system / owner-for-user),
       `RoutinesService` (`listVisibleTo`/`create`/`update`/`remove`; `create` is user-owned,
       sets `ownerId`), thin `RoutinesRoutes` (GET/POST/PATCH/DELETE). Service spec deferred.
       Ownership guards are **shared** via `common/utils/Server/Permissions` (`requireAdminManaged` +
-      `requireOwned`) — see 0004 cross-cutting note.
+      `requireOwned`) - see 0004 cross-cutting note.
 - [x] Scope exercise/routine GETs by ownership
-      — `ExercisesRepository.findVisibleTo` (canonical + own) and
+      - `ExercisesRepository.findVisibleTo` (canonical + own) and
       `RoutinesRepository.findVisibleTo` (own + system) are used by `listVisibleTo` in each service,
       replacing the unscoped `GymRoutine.find()`.
-- [x] Spec new validators/routes — **deferred**: no established BE test framework (schema/route/model
-      specs tracked for a future test-sweep ticket) — see 0004.
+- [x] Spec new validators/routes - **deferred**: no established BE test framework (schema/route/model
+      specs tracked for a future test-sweep ticket) - see 0004.
 
 **Frontend**
 
-- [-] The frontend half — mutation hooks, both submit paths, the `console.log` stubs and the
-      end-to-end check — continues in [GYM-0001](./GYM/0001-gym-write-path.md)
+- [-] The frontend half - mutation hooks, both submit paths, the `console.log` stubs and the
+      end-to-end check - continues in [GYM-0001](./GYM/0001-gym-write-path.md)
 
 ## 11. Related docs / links
 
-- [`0002-util-reuse-sweep.md`](./0002-util-reuse-sweep.md) — generic-type/util consolidation the
+- [`0002-util-reuse-sweep.md`](./0002-util-reuse-sweep.md) - generic-type/util consolidation the
   gym types should build on.
-- [`GYM/0001-gym-write-path.md`](./GYM/0001-gym-write-path.md) — the frontend half this ticket left
+- [`GYM/0001-gym-write-path.md`](./GYM/0001-gym-write-path.md) - the frontend half this ticket left
   open; GYM carries the feature from there.

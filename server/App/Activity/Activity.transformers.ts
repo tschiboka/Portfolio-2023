@@ -1,4 +1,3 @@
-/* eslint-disable standards/matching-spec -- TODO [0013] check the convention */
 import { DateTime } from '@common-utils'
 import type { ActivityEvent } from '@common-types'
 import type { IVisit } from '../Visit'
