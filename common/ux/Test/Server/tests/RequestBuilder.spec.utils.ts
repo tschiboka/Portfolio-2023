@@ -1,11 +1,11 @@
 import { RequestBuilderMocks } from './RequestBuilder.mocks'
-import { RequestBuilder, HttpMethods, getHandlerUrl } from '..'
+import { RequestBuilder, HttpMethods } from '..'
 import type { RequestHandler } from 'msw'
 import type { Dictionary } from '@common-utils'
 
 const { path, payload, answered } = RequestBuilderMocks
 
-const url = getHandlerUrl(path)
+const url = RequestBuilder.url(path)
 
 /** Executes a built handler against the body a caller sends, without a network. */
 const run = (handler: RequestHandler, body: Dictionary = payload.build()) =>

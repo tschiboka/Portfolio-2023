@@ -1,4 +1,4 @@
-﻿import { chunk } from '@common-utils'
+﻿import { Arrays } from '@common-utils'
 import { BreakdownRepository } from './Breakdown.repository'
 import { BreakdownConstants } from './Breakdown.constants'
 import { BreakdownUtils } from './Breakdown.utils'
@@ -21,7 +21,7 @@ export const BreakdownService = {
         )
         const operations = BreakdownUtils.BuildBreakdownOperations(breakdownCounts)
 
-        const batches = chunk(operations, BreakdownConstants.batchLimits.size)
+        const batches = Arrays.chunk(operations, BreakdownConstants.batchLimits.size)
         const totalUpserted = await batches.reduce(
             async (accumulator, batch) =>
                 (await accumulator) + (await BreakdownRepository.bulkUpsert(batch)),

@@ -251,10 +251,10 @@ export type Settings = {
     maxUsers: number
     enableMaintenanceMode: boolean
     enableUserRegistration: boolean
-    enableAutomaticLogoff: boolean
     enabledFeatures: string[]
     registrationTokensExpireInMs: number
     sessionTokensExpireInMs: number
+    sessionHeartbeatInMs: number
 }
 
 // GET /api/settings response
@@ -364,7 +364,7 @@ export type PostLoginRequest = {
 export type PostLoginResponse = {
     token: string
     user: User
-    settings: Settings[]
+    settings: Settings
 }
 
 // POST /api/login error (validation failure)
@@ -372,4 +372,12 @@ export type PostLoginError = {
     success: boolean
     message: string
     error?: unknown
+}
+
+// SANDBOX TYPES
+// GET /api/sandbox/:case response - a deliberate failure, for the story that shows the client's
+// failure handling
+export type GetSandboxResponse = {
+    case: string
+    answered: boolean
 }

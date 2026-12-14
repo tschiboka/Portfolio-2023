@@ -7,6 +7,13 @@ type HomeProps = {
     path: string
 }
 
+/**
+ * The signed-in home, which shows the admin or the guest dashboard by who is reading.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Home path="/home" />
+ */
 export const Home = ({ path }: HomeProps) => (
     <Screen title="tschiboka | Home" path={path} loginRequired variant="app" pageName="Home">
         <Main>

@@ -290,6 +290,12 @@ import { GoClockFill } from 'react-icons/go'
 import { ImCancelCircle } from 'react-icons/im'
 import { Icon } from '..'
 
+/**
+ * The category icons, each one drawn from its category's key.
+ *
+ * @example
+ * <Icons />
+ */
 export const Icons: Icon = {
     // Shapes
     circle: <BsCircle />,

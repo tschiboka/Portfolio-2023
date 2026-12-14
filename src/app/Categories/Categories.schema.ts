@@ -10,6 +10,13 @@ import type { CategoryFormData } from './Categories.types'
 
 const { name, description } = CategoriesConstants.fieldLimits
 
+/**
+ * What a category must be: a name, a description, an icon and a colour, under a parent the tree
+ * already holds.
+ *
+ * @param parentOptions - the categories a new one may sit under.
+ * @returns the schema the form is bound to.
+ */
 const schema = (parentOptions: string[]): ObjectSchema<CategoryFormData> =>
     yup.object({
         name: yup.string().required().max(name.max),

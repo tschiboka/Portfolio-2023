@@ -11,6 +11,12 @@ type GetColumnConfigProps = {
     containerHeight: number
 }
 
+/**
+ * How wide each column stands and how big its letters are drawn, measured against the board.
+ *
+ * @param props - the two columns, and the board's own width and height.
+ * @returns the width and letter size each column takes, shared between them where the height binds.
+ */
 const getColumnConfig = ({ columns, containerWidth, containerHeight }: GetColumnConfigProps) => {
     const { column1, column2 } = columns
     if (containerWidth === 0)

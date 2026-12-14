@@ -2,6 +2,12 @@ import type { RefObject } from 'react'
 import type { Nullable } from '@common-utils'
 import type { Canvas, Circle, Line, Point } from './Canvas.types'
 
+/**
+ * The canvas's own drawing surface.
+ *
+ * @param ref - the element the canvas is drawn on.
+ * @returns the size, the centre, and the two calls that draw a line and a circle.
+ */
 const useCanvas = (ref: RefObject<Nullable<HTMLCanvasElement>>): Canvas => {
     const createCanvas = () => {
         const canvas = ref.current
@@ -41,7 +47,7 @@ const useCanvas = (ref: RefObject<Nullable<HTMLCanvasElement>>): Canvas => {
     const radius = Math.min(width, height) / 2
     const centre = { x: width / 2, y: height / 2 }
 
-    const line = ({ start, end, config }: Line) => {
+    const drawLine = ({ start, end, config }: Line) => {
         if (!ctx) return
 
         const x1 = getPoint({ ...start?.x, direction: 'horizontal' })
@@ -57,7 +63,7 @@ const useCanvas = (ref: RefObject<Nullable<HTMLCanvasElement>>): Canvas => {
         ctx.stroke()
     }
 
-    const circle = ({ start, radius, config }: Circle) => {
+    const drawCircle = ({ start, radius, config }: Circle) => {
         if (ctx) {
             const x = getPoint({ ...start?.x, direction: 'horizontal' })
             const y = getPoint({ ...start?.y, direction: 'vertical' })
@@ -78,8 +84,8 @@ const useCanvas = (ref: RefObject<Nullable<HTMLCanvasElement>>): Canvas => {
         height,
         radius,
         centre,
-        circle,
-        line,
+        drawCircle,
+        drawLine,
     }
 }
 

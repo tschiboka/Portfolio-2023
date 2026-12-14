@@ -9,16 +9,23 @@ import {
 } from '../TableInputs'
 import type { TableFilteringInput } from '../Table.types'
 
-const asInputValue = (value: unknown): string =>
-    isString(value) || isNumber(value) ? String(value) : ''
-
 type FilterInputProps = {
     input: TableFilteringInput
     value: unknown
     onChange: (key: string, value: unknown) => void
 }
 
+/**
+ * The one control a filter is edited with, chosen by the filter type.
+ *
+ * @param props - the filter it edits, the value it holds, and what a change runs.
+ * @example
+ * <FilterInput input={input} value={value} onChange={pick} />
+ */
 export const FilterInput = ({ input, value, onChange }: FilterInputProps) => {
+    const toInputValue = (value: unknown): string =>
+        isString(value) || isNumber(value) ? String(value) : ''
+
     const id = `filter-${input.key}`
 
     switch (input.type) {
@@ -27,7 +34,7 @@ export const FilterInput = ({ input, value, onChange }: FilterInputProps) => {
                 <TableTextInput
                     id={id}
                     label={input.label}
-                    value={asInputValue(value)}
+                    value={toInputValue(value)}
                     placeholder={input.placeholder}
                     required={input.required}
                     onChange={(v) => onChange(input.key, v)}
@@ -51,7 +58,7 @@ export const FilterInput = ({ input, value, onChange }: FilterInputProps) => {
                 <TableSearchInput
                     id={id}
                     label={input.label}
-                    value={asInputValue(value)}
+                    value={toInputValue(value)}
                     placeholder={input.placeholder}
                     required={input.required}
                     onChange={(v) => onChange(input.key, v)}
@@ -62,7 +69,7 @@ export const FilterInput = ({ input, value, onChange }: FilterInputProps) => {
                 <TableDateInput
                     id={id}
                     label={input.label}
-                    value={asInputValue(value)}
+                    value={toInputValue(value)}
                     required={input.required}
                     min={input.min}
                     max={input.max}
@@ -74,7 +81,7 @@ export const FilterInput = ({ input, value, onChange }: FilterInputProps) => {
                 <TableSelectInput
                     id={id}
                     label={input.label}
-                    value={asInputValue(value)}
+                    value={toInputValue(value)}
                     options={input.options}
                     required={input.required}
                     onChange={(v) => onChange(input.key, v)}

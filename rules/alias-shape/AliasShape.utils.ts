@@ -13,16 +13,16 @@ const isUndefinedKeyword = (node: TypeLike): boolean => node.type === 'TSUndefin
 const isNullKeyword = (node: TypeLike): boolean => node.type === 'TSNullKeyword'
 
 /** The name a type reference writes — `Optional` for `Optional<T>`, `null` for anything else. */
-const referencedName = (node: TypeLike): Nullable<string> =>
+const getReferencedName = (node: TypeLike): Nullable<string> =>
     node.type === 'TSTypeReference' ? (node.typeName?.name ?? null) : null
 
 /** The members a union writes, or `[]` where the node is no union. */
-const unionMembersOf = (node: TypeLike): TypeLike[] =>
+const getUnionMembers = (node: TypeLike): TypeLike[] =>
     node.type === 'TSUnionType' ? (node.types ?? []) : []
 
 /** Answers whether a member is written as one of the aliases that already allow absence. */
 const isNullableAlias = (node: TypeLike): boolean => {
-    const name = referencedName(node)
+    const name = getReferencedName(node)
 
     return isString(name) && NullableAliases.includes(name)
 }
@@ -34,7 +34,7 @@ const isNullableAlias = (node: TypeLike): boolean => {
  * isNilOf(unionOf(null, undefined)) // true
  */
 export const isNilOf = (node: TypeLike, _text: TextOf): boolean => {
-    const members = unionMembersOf(node)
+    const members = getUnionMembers(node)
 
     return (
         members.length === 2 &&
@@ -51,7 +51,7 @@ export const isNilOf = (node: TypeLike, _text: TextOf): boolean => {
  * isOptionalOf(unionOf(name, undefined, null)) // false — that is `Nullish<T>`
  */
 export const isOptionalOf = (node: TypeLike, _text: TextOf): boolean => {
-    const members = unionMembersOf(node)
+    const members = getUnionMembers(node)
     const absent = members.filter(isUndefinedKeyword)
     const written = members.filter((member) => !isUndefinedKeyword(member))
     if (absent.length !== 1 || written.length !== 1) return false
@@ -71,7 +71,7 @@ export const isOptionalOf = (node: TypeLike, _text: TextOf): boolean => {
  * isNullableOf(unionOf(name, undefined)) // false — that is `Optional<T>`
  */
 export const isNullableOf = (node: TypeLike, _text: TextOf): boolean => {
-    const members = unionMembersOf(node)
+    const members = getUnionMembers(node)
     const absent = members.filter(isNullKeyword)
     const written = members.filter((member) => !isNullKeyword(member))
     if (absent.length !== 1 || written.length !== 1) return false
@@ -91,7 +91,7 @@ export const isNullableOf = (node: TypeLike, _text: TextOf): boolean => {
  * isNullishOf(unionOf(name, null))            // false — that is `Nullable<T>`
  */
 export const isNullishOf = (node: TypeLike, _text: TextOf): boolean => {
-    const members = unionMembersOf(node)
+    const members = getUnionMembers(node)
     const nulls = members.filter(isNullKeyword)
     const undefineds = members.filter(isUndefinedKeyword)
     const written = members.filter(
@@ -107,7 +107,7 @@ export const isNullishOf = (node: TypeLike, _text: TextOf): boolean => {
 }
 
 /** The members of a type of a given size, or `null` where it writes another size. */
-const membersOf = (node: TypeLike, size: number): Nullable<TypeLike[]> => {
+const getMembers = (node: TypeLike, size: number): Nullable<TypeLike[]> => {
     const members = node.types ?? []
 
     return members.length === size ? members : null
@@ -126,7 +126,7 @@ const isWrittenAs = (
 
 /** Answers whether a union writes exactly the given members, in any order. */
 const hasWrittenSet = (node: TypeLike, text: TextOf, wanted: string[]): boolean => {
-    const members = unionMembersOf(node)
+    const members = getUnionMembers(node)
     if (members.length !== wanted.length) return false
 
     const written = members.map(text).sort()
@@ -136,11 +136,11 @@ const hasWrittenSet = (node: TypeLike, text: TextOf, wanted: string[]): boolean 
 }
 
 /** The member that is a bare `T[]`, or `undefined` where the union writes none. */
-const bareArrayOf = (members: TypeLike[]): Optional<TypeLike> =>
+const getBareArray = (members: TypeLike[]): Optional<TypeLike> =>
     members.find((member) => member.type === 'TSArrayType')
 
 /** The member that is a `readonly T[]`, or `undefined` where the union writes none. */
-const readonlyArrayOf = (members: TypeLike[]): Optional<TypeLike> =>
+const getReadonlyArray = (members: TypeLike[]): Optional<TypeLike> =>
     members.find(
         (member) =>
             member.type === 'TSTypeOperator' &&
@@ -149,15 +149,15 @@ const readonlyArrayOf = (members: TypeLike[]): Optional<TypeLike> =>
     )
 
 /** The `T` a `Promise<T>` member writes, or `undefined` where the member is no promise. */
-const promiseArgumentOf = (node: TypeLike): Optional<TypeLike> =>
-    referencedName(node) === 'Promise' ? node.typeArguments?.params?.[0] : undefined
+const getPromiseArgument = (node: TypeLike): Optional<TypeLike> =>
+    getReferencedName(node) === 'Promise' ? node.typeArguments?.params?.[0] : undefined
 
 /** Answers whether a union is `T | T[]`. */
 export const isArrayableOf = (node: TypeLike, text: TextOf): boolean => {
-    const members = membersOf(node, 2)
+    const members = getMembers(node, 2)
     if (isNull(members)) return false
 
-    const array = bareArrayOf(members)
+    const array = getBareArray(members)
     if (isUndefined(array)) return false
 
     return isWrittenAs(
@@ -169,10 +169,10 @@ export const isArrayableOf = (node: TypeLike, text: TextOf): boolean => {
 
 /** Answers whether a union is `T | readonly T[]`. */
 export const isReadonlyArrayableOf = (node: TypeLike, text: TextOf): boolean => {
-    const members = membersOf(node, 2)
+    const members = getMembers(node, 2)
     if (isNull(members)) return false
 
-    const array = readonlyArrayOf(members)
+    const array = getReadonlyArray(members)
     if (isUndefined(array)) return false
 
     return isWrittenAs(
@@ -184,14 +184,14 @@ export const isReadonlyArrayableOf = (node: TypeLike, text: TextOf): boolean => 
 
 /** Answers whether a union is `T | Promise<T>`. */
 export const isAwaitableOf = (node: TypeLike, text: TextOf): boolean => {
-    const members = membersOf(node, 2)
+    const members = getMembers(node, 2)
     if (isNull(members)) return false
 
-    const promised = members.find((member) => isDefined(promiseArgumentOf(member)))
+    const promised = members.find((member) => isDefined(getPromiseArgument(member)))
     if (isUndefined(promised)) return false
 
     return isWrittenAs(
-        promiseArgumentOf(promised),
+        getPromiseArgument(promised),
         members.find((member) => member !== promised),
         text,
     )
@@ -213,8 +213,8 @@ export const isFalsyOf = (node: TypeLike, text: TextOf): boolean =>
     hasWrittenSet(node, text, ['false', '0', "''", 'null', 'undefined'])
 
 /** The type arguments a reference writes, or `null` where it names another type. */
-const referenceArgsOf = (node: TypeLike, name: string): Nullable<TypeLike[]> =>
-    referencedName(node) === name ? (node.typeArguments?.params ?? []) : null
+const getReferenceArgs = (node: TypeLike, name: string): Nullable<TypeLike[]> =>
+    getReferencedName(node) === name ? (node.typeArguments?.params ?? []) : null
 
 /** Answers whether the given members are written exactly as the given texts, in order. */
 const areWrittenAs = (nodes: TypeLike[], wanted: string[], text: TextOf): boolean =>
@@ -230,7 +230,7 @@ const isFalsyWrittenAs = (node: TypeLike, text: TextOf): boolean =>
 
 /** Answers whether a reference is `Record<string, T>`. */
 export const isDictionaryOf = (node: TypeLike, text: TextOf): boolean => {
-    const args = referenceArgsOf(node, 'Record')
+    const args = getReferenceArgs(node, 'Record')
     if (isNull(args) || args.length !== 2) return false
 
     return text(args[0]) === 'string'
@@ -238,21 +238,21 @@ export const isDictionaryOf = (node: TypeLike, text: TextOf): boolean => {
 
 /** Answers whether a reference is `Record<PropertyKey, unknown>`. */
 export const isAnyObjectOf = (node: TypeLike, text: TextOf): boolean => {
-    const args = referenceArgsOf(node, 'Record')
+    const args = getReferenceArgs(node, 'Record')
 
     return isNull(args) ? false : areWrittenAs(args, ['PropertyKey', 'unknown'], text)
 }
 
 /** Answers whether a reference is `Record<never, never>`. */
 export const isEmptyObjectOf = (node: TypeLike, text: TextOf): boolean => {
-    const args = referenceArgsOf(node, 'Record')
+    const args = getReferenceArgs(node, 'Record')
 
     return isNull(args) ? false : areWrittenAs(args, ['never', 'never'], text)
 }
 
 /** Answers whether a reference is `Extract<keyof T, string>`. */
 export const isKeyOf = (node: TypeLike, text: TextOf): boolean => {
-    const args = referenceArgsOf(node, 'Extract')
+    const args = getReferenceArgs(node, 'Extract')
     if (isNull(args) || args.length !== 2) return false
 
     const [keys, keyType] = args
@@ -262,10 +262,10 @@ export const isKeyOf = (node: TypeLike, text: TextOf): boolean => {
 
 /** Answers whether a reference is `Exclude<T, Nil>` or `NonNullable<T>`. */
 export const isDefinedOf = (node: TypeLike, text: TextOf): boolean => {
-    if (referencedName(node) === 'NonNullable')
+    if (getReferencedName(node) === 'NonNullable')
         return (node.typeArguments?.params ?? []).length === 1
 
-    const args = referenceArgsOf(node, 'Exclude')
+    const args = getReferenceArgs(node, 'Exclude')
     if (isNull(args) || args.length !== 2) return false
 
     return isNilWrittenAs(args[1], text)
@@ -273,17 +273,17 @@ export const isDefinedOf = (node: TypeLike, text: TextOf): boolean => {
 
 /** Answers whether a reference is `Exclude<T, Falsy>`. */
 export const isTruthyOf = (node: TypeLike, text: TextOf): boolean => {
-    const args = referenceArgsOf(node, 'Exclude')
+    const args = getReferenceArgs(node, 'Exclude')
     if (isNull(args) || args.length !== 2) return false
 
     return isFalsyWrittenAs(args[1], text)
 }
 
 /** The source of a node with every run of whitespace removed, so a written shape compares literally. */
-const squeezed = (node: TypeLike, text: TextOf): string => text(node).replace(/\s+/g, '')
+const removeWhitespace = (node: TypeLike, text: TextOf): string => text(node).replace(/\s+/g, '')
 
 /** The type a function type returns, unwrapped from the annotation that carries it. */
-const returnedTypeOf = (node: TypeLike): Optional<TypeLike> => {
+const getReturnedType = (node: TypeLike): Optional<TypeLike> => {
     if (node.type !== 'TSFunctionType') return undefined
 
     const { returnType } = node
@@ -294,7 +294,7 @@ const returnedTypeOf = (node: TypeLike): Optional<TypeLike> => {
 
 /** Answers whether a function type is `() => void`. */
 export const isVoidFunctionOf = (node: TypeLike, text: TextOf): boolean => {
-    const returned = returnedTypeOf(node)
+    const returned = getReturnedType(node)
     if (isUndefined(returned) || (node.params ?? []).length !== 0) return false
 
     return text(returned) === 'void'
@@ -302,15 +302,16 @@ export const isVoidFunctionOf = (node: TypeLike, text: TextOf): boolean => {
 
 /** Answers whether a function type is `(...args: any[]) => any`. */
 export const isAnyFunctionOf = (node: TypeLike, text: TextOf): boolean =>
-    node.type === 'TSFunctionType' && squeezed(node, text) === '(...args:any[])=>any'
+    node.type === 'TSFunctionType' && removeWhitespace(node, text) === '(...args:any[])=>any'
 
 /** Answers whether a function type is `(...args: any[]) => Promise<any>`. */
 export const isAsyncFunctionOf = (node: TypeLike, text: TextOf): boolean =>
-    node.type === 'TSFunctionType' && squeezed(node, text) === '(...args:any[])=>Promise<any>'
+    node.type === 'TSFunctionType' &&
+    removeWhitespace(node, text) === '(...args:any[])=>Promise<any>'
 
 /** Answers whether a function type is `(value: T) => boolean`. */
 export const isPredicateOf = (node: TypeLike, _text: TextOf): boolean => {
-    const returned = returnedTypeOf(node)
+    const returned = getReturnedType(node)
     const params = node.params ?? []
     if (isUndefined(returned) || params.length !== 1) return false
     if (params[0].type !== 'Identifier') return false
@@ -320,22 +321,22 @@ export const isPredicateOf = (node: TypeLike, _text: TextOf): boolean => {
 
 /** Answers whether a function type is `(value: T) => value is S`. */
 export const isTypeGuardOf = (node: TypeLike, _text: TextOf): boolean => {
-    const returned = returnedTypeOf(node)
+    const returned = getReturnedType(node)
     if (isUndefined(returned) || (node.params ?? []).length !== 1) return false
 
     return returned.type === 'TSTypePredicate'
 }
 
 /** The two members an intersection writes, or `null` where the node is no intersection of two. */
-const intersectionMembersOf = (node: TypeLike): Nullable<TypeLike[]> =>
-    node.type === 'TSIntersectionType' ? membersOf(node, 2) : null
+const getIntersectionMembers = (node: TypeLike): Nullable<TypeLike[]> =>
+    node.type === 'TSIntersectionType' ? getMembers(node, 2) : null
 
 /** Answers whether an intersection is `Omit<A, keyof B> & B`. */
 export const isMergeOf = (node: TypeLike, text: TextOf): boolean => {
-    const members = intersectionMembersOf(node)
+    const members = getIntersectionMembers(node)
     if (isNull(members)) return false
 
-    const args = referenceArgsOf(members[0], 'Omit')
+    const args = getReferenceArgs(members[0], 'Omit')
     if (isNull(args) || args.length !== 2 || args[1].operator !== 'keyof') return false
     if (isUndefined(args[1].typeAnnotation)) return false
 
@@ -344,16 +345,16 @@ export const isMergeOf = (node: TypeLike, text: TextOf): boolean => {
 
 /** Answers whether an intersection is `Omit<T, K> & Partial<Pick<T, K>>`, or with `Required`. */
 const isModifierBy = (node: TypeLike, text: TextOf, modifier: string): boolean => {
-    const members = intersectionMembersOf(node)
+    const members = getIntersectionMembers(node)
     if (isNull(members)) return false
 
-    const args = referenceArgsOf(members[0], 'Omit')
+    const args = getReferenceArgs(members[0], 'Omit')
     if (isNull(args) || args.length !== 2) return false
 
-    const [picked] = referenceArgsOf(members[1], modifier) ?? []
+    const [picked] = getReferenceArgs(members[1], modifier) ?? []
     if (isUndefined(picked)) return false
 
-    const pickArgs = referenceArgsOf(picked, 'Pick')
+    const pickArgs = getReferenceArgs(picked, 'Pick')
     if (isNull(pickArgs) || pickArgs.length !== 2) return false
 
     return text(pickArgs[0]) === text(args[0]) && text(pickArgs[1]) === text(args[1])
@@ -399,10 +400,10 @@ export const isEmptiableOf = (node: TypeLike, text: TextOf): boolean =>
 
 /** Answers whether a reference is `Omit<T, '_id'>`. */
 export const isWithoutIdOf = (node: TypeLike, text: TextOf): boolean => {
-    const args = referenceArgsOf(node, 'Omit')
+    const args = getReferenceArgs(node, 'Omit')
     if (isNull(args) || args.length !== 2) return false
 
-    return ["'_id'", '"_id"'].includes(squeezed(args[1], text))
+    return ["'_id'", '"_id"'].includes(removeWhitespace(args[1], text))
 }
 
 /** The member of an intersection that brands a type, once its whitespace is gone. */
@@ -410,18 +411,18 @@ const BrandMember = /^\{readonly__brand:.+\}$/
 
 /** Answers whether an intersection is `T & { readonly __brand: Name }`. */
 export const isBrandOf = (node: TypeLike, text: TextOf): boolean => {
-    const members = intersectionMembersOf(node)
+    const members = getIntersectionMembers(node)
     if (isNull(members)) return false
 
-    return members.some((member) => BrandMember.test(squeezed(member, text)))
+    return members.some((member) => BrandMember.test(removeWhitespace(member, text)))
 }
 
 /** Answers whether an intersection is `Partial<T> & { [K in keyof T]: Pick<T, K> }[keyof T]`. */
 export const isAtLeastOneOf = (node: TypeLike, _text: TextOf): boolean => {
-    const members = intersectionMembersOf(node)
+    const members = getIntersectionMembers(node)
     if (isNull(members)) return false
 
-    const partial = referenceArgsOf(members[0], 'Partial')
+    const partial = getReferenceArgs(members[0], 'Partial')
     if (isNull(partial) || partial.length !== 1) return false
 
     const [indexed] = members.slice(1)
@@ -432,7 +433,7 @@ export const isAtLeastOneOf = (node: TypeLike, _text: TextOf): boolean => {
 
     const picked = indexed.objectType.typeAnnotation
 
-    return isUndefined(picked) ? false : referencedName(picked) === 'Pick'
+    return isUndefined(picked) ? false : getReferencedName(picked) === 'Pick'
 }
 
 /** Answers whether a reference is a `keyof` over the mapped `unknown` that `OptionalKeys` writes. */
@@ -450,10 +451,10 @@ export const isOptionalKeysOf = (node: TypeLike, text: TextOf): boolean => {
 
 /** Answers whether a reference is `Exclude<keyof T, OptionalKeys<T>>`. */
 export const isRequiredKeysOf = (node: TypeLike, _text: TextOf): boolean => {
-    const args = referenceArgsOf(node, 'Exclude')
+    const args = getReferenceArgs(node, 'Exclude')
     if (isNull(args) || args.length !== 2) return false
 
-    return referencedName(args[1]) === 'OptionalKeys'
+    return getReferencedName(args[1]) === 'OptionalKeys'
 }
 
 /** Answers whether an indexed access is the mapped conditional that `KeysOfType` writes. */

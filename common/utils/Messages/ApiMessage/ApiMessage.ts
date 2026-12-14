@@ -1,6 +1,6 @@
 import { Strings } from '../../Strings'
 
-/* Canonical, generic API message wording. */
+/** Canonical, generic API message wording. */
 export const ApiMessage = {
     ok: (message = 'OK') => message,
     created: (resource: string) => `${Strings.capitalise(resource)} created`,

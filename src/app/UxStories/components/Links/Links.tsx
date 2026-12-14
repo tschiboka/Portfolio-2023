@@ -7,6 +7,13 @@ import { StoryNav } from '../StoryNav'
 
 type LinksProps = { path: string }
 
+/**
+ * The link story: internal links, external links and buttons that behave as one.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Links path={path} />
+ */
 export const Links = ({ path }: LinksProps) => (
     <Screen
         title="tschiboka | Links"

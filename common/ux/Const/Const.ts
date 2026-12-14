@@ -1,25 +1,20 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
 import { ColorSign } from './ColorSign'
+import { ConstConstants } from './Const.constants'
 import { Breakpoint, Color, Spacing, ZIndex } from './Const.generated'
 
-export { Breakpoint, Color, Spacing, ZIndex }
-
-/** The em scale — no generated map yet, since font sizes are still moving to `var(--font-*)`. */
-export const Font = {
-    '2xs': '0.7em',
-    xs: '0.8em',
-    sm: '1em',
-    md: '1.2em',
-    lg: '1.6em',
-    xl: '2.2em',
-    '2xl': '3em',
-} as const
-
+/**
+ * Every visual value the app is built from: breakpoints, colours, the em scale, spacing, the
+ * z-index each layer sits at, and the swatch a colour name is shown by.
+ *
+ * @example
+ * style={{ zIndex: Const.ZIndex.sticky, color: Const.Color.accent }}
+ */
 export const Const = {
     Breakpoint,
     Color,
     ColorSign,
-    Font,
+    Font: ConstConstants.font,
     Spacing,
     ZIndex,
 }

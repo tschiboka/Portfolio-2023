@@ -1,17 +1,17 @@
 ﻿import express from 'express'
-import { ApiResponder } from '@common-utils'
+import { Server } from '@common-utils'
 import { ActivityService } from './Activity.service'
-import { UsersMiddleware } from '../Users'
+import { AuthMiddleware } from '../Auth'
 import type { GetActivityFeedReq, GetActivityFeedRes } from './Activity.types'
 
-const { auth, admin } = UsersMiddleware
-
-const router = express.Router()
-
-// GET /api/activity/admin - the paginated, filterable cross-collection activity feed.
-router.get('/admin', [auth, admin], async (req: GetActivityFeedReq, res: GetActivityFeedRes) => {
-    const data = await ActivityService.feed(req.query)
-    ApiResponder.ok(res, data)
-})
-
-export { router as ActivityRouter }
+export const ActivityRouter = express
+    .Router()
+    // The paginated, filterable cross-collection feed.
+    .get(
+        '/admin',
+        [AuthMiddleware.authenticate, AuthMiddleware.authorise],
+        async (req: GetActivityFeedReq, res: GetActivityFeedRes) => {
+            const data = await ActivityService.feed(req.query)
+            Server.ApiResponder.ok(res, data)
+        },
+    )

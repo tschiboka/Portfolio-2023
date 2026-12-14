@@ -21,6 +21,13 @@ import { StoryNav } from '../StoryNav'
 
 type TypographyProps = { path: string }
 
+/**
+ * The typography story: every heading, paragraph and text variant the library offers.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Typography path="/ux-stories/typography" />
+ */
 export const Typography = ({ path }: TypographyProps) => (
     <Screen
         title="tschiboka | Typography"

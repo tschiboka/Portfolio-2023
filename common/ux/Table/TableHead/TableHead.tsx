@@ -1,5 +1,6 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
 import { useCallback, useRef } from 'react'
+import { TableHeadConstants } from './TableHead.constants'
 import { TableHeadUtils } from './TableHead.utils'
 import { TableCheckboxHeader } from '../TableCheckbox'
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react'
@@ -7,8 +8,15 @@ import type { Dictionary, Nullable } from '@common-utils'
 import type { ResizeState, TableHeadProps } from './TableHead.types'
 import './TableHead.styles.css'
 
-const MIN_COL_WIDTH = 60
-
+/**
+ * The header row a table draws: its column labels, its sort controls, and the grip each column resizes by.
+ *
+ * @template TData - the type each row holds.
+ * @template TContext - what a cell is given besides the row.
+ * @param props - the columns, the sort state, and what a resize or reorder runs.
+ * @example
+ * <TableHead columns={columns} hasBreakpoints={false} hasActions={false} sorting={sorting} data={rows} />
+ */
 export const TableHead = <TData extends Dictionary<ReactNode>, TContext>({
     columns,
     hasBreakpoints,
@@ -74,13 +82,16 @@ export const TableHead = <TData extends Dictionary<ReactNode>, TContext>({
                 const diff = ev.clientX - rc.startX
 
                 const maxCol = Math.max(
-                    MIN_COL_WIDTH,
-                    rc.tableWidth - rc.otherColsWidth - MIN_COL_WIDTH,
+                    TableHeadConstants.minColWidth,
+                    rc.tableWidth - rc.otherColsWidth - TableHeadConstants.minColWidth,
                 )
-                const newLeft = Math.min(maxCol, Math.max(MIN_COL_WIDTH, rc.leftStartWidth + diff))
+                const newLeft = Math.min(
+                    maxCol,
+                    Math.max(TableHeadConstants.minColWidth, rc.leftStartWidth + diff),
+                )
                 const newRight = Math.min(
                     maxCol,
-                    Math.max(MIN_COL_WIDTH, rc.rightStartWidth - diff),
+                    Math.max(TableHeadConstants.minColWidth, rc.rightStartWidth - diff),
                 )
 
                 rc.leftTh.style.width = `${newLeft}px`
@@ -91,8 +102,14 @@ export const TableHead = <TData extends Dictionary<ReactNode>, TContext>({
 
             const onMouseUp = () => {
                 if (resizing.current) {
-                    const finalLeft = Math.max(MIN_COL_WIDTH, resizing.current.leftTh.offsetWidth)
-                    const finalRight = Math.max(MIN_COL_WIDTH, resizing.current.rightTh.offsetWidth)
+                    const finalLeft = Math.max(
+                        TableHeadConstants.minColWidth,
+                        resizing.current.leftTh.offsetWidth,
+                    )
+                    const finalRight = Math.max(
+                        TableHeadConstants.minColWidth,
+                        resizing.current.rightTh.offsetWidth,
+                    )
                     onColumnResize?.(resizing.current.leftIndex, finalLeft)
                     onColumnResize?.(resizing.current.rightIndex, finalRight)
                 }

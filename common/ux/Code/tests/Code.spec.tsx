@@ -3,7 +3,7 @@ import { Browser } from '@common-utils'
 import { Test } from '@common-ux/Test'
 import { CodeTestUtils } from './Code.spec.utils'
 
-const { LABEL, codeBlock, clickCopyIcon, mockCopyToClipboard } = CodeTestUtils
+const { LABEL, getCodeBlock, clickCopyIcon, mockCopyToClipboard } = CodeTestUtils
 
 describe('Code', () => {
     beforeEach(() => {
@@ -20,7 +20,7 @@ describe('Code', () => {
     describe('rendering', () => {
         it('should render the root .Code container', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'const x = 1' })
-            expect(codeBlock().Get.className()).toBe('Code')
+            expect(getCodeBlock().Get.className()).toBe('Code')
         })
 
         it('should render the file name when provided', () => {
@@ -30,12 +30,12 @@ describe('Code', () => {
                 language: 'javascript',
                 content: 'const x = 1',
             })
-            expect(codeBlock().Get.byText('index.js')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('index.js')).toBeInTheDocument()
         })
 
         it('should render the file name span as empty when fileName is omitted', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'const x = 1' })
-            const fileNameSpan = codeBlock().Get.fileName()
+            const fileNameSpan = getCodeBlock().Get.fileName()
             expect(fileNameSpan).toBeInTheDocument()
             expect(fileNameSpan).toHaveTextContent('')
         })
@@ -46,12 +46,12 @@ describe('Code', () => {
                 language: 'typescript',
                 content: 'const x: number = 1',
             })
-            expect(codeBlock().Get.byText('[typescript]')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('[typescript]')).toBeInTheDocument()
         })
 
         it('should render the language span with correct class', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'python', content: 'x = 1' })
-            const langSpan = codeBlock().Get.language()
+            const langSpan = getCodeBlock().Get.language()
             expect(langSpan).toBeInTheDocument()
             expect(langSpan).toHaveTextContent('[python]')
         })
@@ -59,27 +59,27 @@ describe('Code', () => {
         it('should pass content to SyntaxHighlighter', () => {
             const content = 'function hello() { return "world" }'
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content })
-            expect(codeBlock().Get.highlighter()).toHaveTextContent(content)
+            expect(getCodeBlock().Get.highlighter()).toHaveTextContent(content)
         })
 
         it('should pass language to SyntaxHighlighter', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'ruby', content: "puts 'hi'" })
-            expect(codeBlock().Get.highlighterCode()).toHaveClass('language-ruby')
+            expect(getCodeBlock().Get.highlighterCode()).toHaveClass('language-ruby')
         })
 
         it('should render the copy icon', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-            expect(codeBlock().Get.copyIcon()).toBeInTheDocument()
+            expect(getCodeBlock().Get.copyIcon()).toBeInTheDocument()
         })
 
         it('should render the copy icon with correct class', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-            expect(codeBlock().Get.copyIcon()).toHaveClass('Code__copy-icon')
+            expect(getCodeBlock().Get.copyIcon()).toHaveClass('Code__copy-icon')
         })
 
         it('should not show copy message initially', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-            expect(codeBlock().Has.copyMessage()).toBe(false)
+            expect(getCodeBlock().Has.copyMessage()).toBe(false)
         })
     })
 
@@ -106,7 +106,7 @@ describe('Code', () => {
 
             await clickCopyIcon()
 
-            expect(codeBlock().Get.byText('Copied')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
         })
 
         it('should render the copy message with correct class', async () => {
@@ -114,7 +114,7 @@ describe('Code', () => {
 
             await clickCopyIcon()
 
-            const msg = codeBlock().Get.copyMessage()
+            const msg = getCodeBlock().Get.copyMessage()
             expect(msg).toBeInTheDocument()
             expect(msg).toHaveTextContent('Copied')
         })
@@ -123,11 +123,11 @@ describe('Code', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
 
             await clickCopyIcon()
-            expect(codeBlock().Get.byText('Copied')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
 
             vi.advanceTimersByTime(2000)
 
-            await waitFor(() => expect(codeBlock().Has.copyMessage()).toBe(false))
+            await waitFor(() => expect(getCodeBlock().Has.copyMessage()).toBe(false))
         })
 
         it('should still show "Copied" message before 2 seconds elapse', async () => {
@@ -137,19 +137,19 @@ describe('Code', () => {
 
             vi.advanceTimersByTime(1900)
 
-            expect(codeBlock().Get.byText('Copied')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
         })
 
         it('should handle multiple clicks — each click resets the message', async () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
 
             await clickCopyIcon()
-            expect(codeBlock().Get.byText('Copied')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
 
             vi.advanceTimersByTime(1000)
 
             await clickCopyIcon()
-            expect(codeBlock().Get.byText('Copied')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
 
             expect(mockCopyToClipboard).toHaveBeenCalledTimes(2)
         })
@@ -172,7 +172,7 @@ describe('Code', () => {
                 language: 'typescript',
                 content: 'x',
             })
-            expect(codeBlock().Get.header()).toBeInTheDocument()
+            expect(getCodeBlock().Get.header()).toBeInTheDocument()
         })
 
         it('should render fileName before language in the header', () => {
@@ -182,7 +182,7 @@ describe('Code', () => {
                 language: 'typescript',
                 content: 'x',
             })
-            const header = codeBlock().Get.header()
+            const header = getCodeBlock().Get.header()
             const children = header?.children
             expect(children?.[0]).toHaveClass('Code__file-name')
             expect(children?.[1]).toHaveClass('Code__language')
@@ -192,8 +192,8 @@ describe('Code', () => {
     describe('with various languages and content', () => {
         it('should render with HTML language', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'html', content: '<div>Hello</div>' })
-            expect(codeBlock().Get.byText('[html]')).toBeInTheDocument()
-            expect(codeBlock().Get.highlighterCode()).toHaveClass('language-html')
+            expect(getCodeBlock().Get.byText('[html]')).toBeInTheDocument()
+            expect(getCodeBlock().Get.highlighterCode()).toHaveClass('language-html')
         })
 
         it('should render with CSS language', () => {
@@ -202,18 +202,18 @@ describe('Code', () => {
                 language: 'css',
                 content: '.class { color: red }',
             })
-            expect(codeBlock().Get.byText('[css]')).toBeInTheDocument()
+            expect(getCodeBlock().Get.byText('[css]')).toBeInTheDocument()
         })
 
         it('should render empty content', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: '' })
-            expect(codeBlock().Get.highlighter()).toHaveTextContent('')
+            expect(getCodeBlock().Get.highlighter()).toHaveTextContent('')
         })
 
         it('should render content with special characters', () => {
             const content = 'const x = a < b && c > d'
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content })
-            expect(codeBlock().Get.highlighter()).toHaveTextContent(content)
+            expect(getCodeBlock().Get.highlighter()).toHaveTextContent(content)
         })
     })
 })

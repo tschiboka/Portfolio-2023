@@ -17,3 +17,9 @@ export type AppContextValues = {
     setOverlayVisible: (visible: boolean) => void
     setOverlayContent: (content: ReactNode) => void
 }
+
+/** What `AppProvider` wraps, with the state a test or a story may start from. */
+export type AppProviderProps = {
+    children: ReactNode
+    initialState?: Partial<AppContextValues>
+}

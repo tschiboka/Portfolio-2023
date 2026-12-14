@@ -12,6 +12,13 @@ import type { KeyboardEvent } from 'react'
 import type { MobileMenuProps } from './MobileMenu.types'
 import './MobileMenu.styles.css'
 
+/**
+ * The phone menu: walks the item tree a level at a time, with the theme toggle in its footer.
+ *
+ * @param props - the items, the page name, and the extras the menu renders.
+ * @example
+ * <MobileMenu items={items} pageName="Home" />
+ */
 export const MobileMenu = ({
     items,
     pageName,

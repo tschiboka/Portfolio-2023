@@ -1,6 +1,6 @@
 import { waitFor } from '@testing-library/react'
-import { Paths } from '@common-utils'
-import { SettingsMocks, UserMocks } from '@common-mocks'
+import { ApiMessage, ClientMessage, Paths, ValidationMessage } from '@common-utils'
+import { SettingsMocks } from '@common-mocks'
 import { Test } from '@shared-components/Screen/tests'
 import { LoginMocks } from './Login.mocks'
 import { LoginMockHandlers } from './Login.mockHandlers'
@@ -68,7 +68,10 @@ describe('Login', () => {
             const Login = LoginHarness.Render()
 
             await Login.Do.click('loginButton')
-            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
+
+            await Login.Wait.emailError()
+            Login.Expect.text.emailError(ValidationMessage.Required(fields.email))
+            Login.Expect.text.passwordError(ValidationMessage.Required(fields.password))
         })
 
         it('should report an error when the email is too short', async () => {
@@ -77,7 +80,7 @@ describe('Login', () => {
             await Login.Do.fill('email', 'ab@c.co')
             await Login.Do.click('loginButton')
 
-            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
+            await Login.Wait.emailError()
         })
 
         it('should report an error when the password is missing', async () => {
@@ -86,7 +89,7 @@ describe('Login', () => {
             await Login.Do.fill('email', LoginMocks.credentials.build().email)
             await Login.Do.click('loginButton')
 
-            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
+            await Login.Wait.passwordError()
         })
 
         it('should report an error when the password is too short', async () => {
@@ -96,14 +99,14 @@ describe('Login', () => {
             await Login.Do.fill('password', 'short')
             await Login.Do.click('loginButton')
 
-            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
+            await Login.Wait.passwordError()
         })
 
         it('should not sign in while the form is invalid', async () => {
             const Login = LoginHarness.Render()
 
             await Login.Do.click('loginButton')
-            await waitFor(() => expect(Test.Form(formLabel).Has.errorMsgs()).toBe(true))
+            await Login.Wait.emailError()
 
             expect(setSession).not.toHaveBeenCalled()
             expect(Test.Screen.Has.navigated()).toBe(false)
@@ -117,11 +120,7 @@ describe('Login', () => {
             await Login.Flow.signIn()
 
             await waitFor(() =>
-                expect(setSession).toHaveBeenCalledWith({
-                    token: LoginMocks.loginSuccess.token,
-                    user: UserMocks.build(),
-                    settings: SettingsMocks.build(),
-                }),
+                expect(setSession).toHaveBeenCalledWith(LoginMocks.loginSuccess.build()),
             )
         })
 
@@ -138,7 +137,23 @@ describe('Login', () => {
             })
 
             await Login.Flow.signIn()
-            await Login.Wait.errorMessage()
+            await Login.Wait.submitError()
+
+            Login.Expect.text.submitError(ApiMessage.invalidCredentials())
+        })
+
+        it('should fall back to its own message when the rejection carries none', async () => {
+            const Login = LoginHarness.Render({
+                handlers: [
+                    LoginMockHandlers.Settings.Get,
+                    LoginMockHandlers.Login.PostRejectedNoMessage,
+                ],
+            })
+
+            await Login.Flow.signIn()
+            await Login.Wait.submitError()
+
+            Login.Expect.text.submitError(ClientMessage.Failure.Login())
         })
 
         it('should not sign in or navigate when the credentials are rejected', async () => {
@@ -147,7 +162,7 @@ describe('Login', () => {
             })
 
             await Login.Flow.signIn()
-            await Login.Wait.errorMessage()
+            await Login.Wait.submitError()
 
             expect(setSession).not.toHaveBeenCalled()
             expect(Test.Screen.Has.navigated()).toBe(false)
@@ -162,15 +177,15 @@ describe('Login', () => {
 
         it('should reveal the password when the toggle is pressed', async () => {
             const Login = LoginHarness.Render()
-            await Login.Flow.revealPassword()
+            await Login.Do.click('passwordReveal')
             expect(Test.Form(formLabel).Input(fields.password).Get.type()).toBe('text')
         })
 
         it('should hide the password again on a second press', async () => {
             const Login = LoginHarness.Render()
 
-            await Login.Flow.revealPassword()
-            await Login.Flow.revealPassword()
+            await Login.Do.click('passwordReveal')
+            await Login.Do.click('passwordReveal')
 
             expect(Test.Form(formLabel).Input(fields.password).Get.type()).toBe('password')
         })

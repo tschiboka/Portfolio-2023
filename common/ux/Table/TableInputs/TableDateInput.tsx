@@ -10,6 +10,13 @@ type TableDateInputProps = {
     onChange: (value: string) => void
 }
 
+/**
+ * A date field drawn as a table input, bounded where the column asks it to be.
+ *
+ * @param props - the field it belongs to, and the date it holds.
+ * @example
+ * <TableDateInput id="from" label="From" value={value} onChange={pick} />
+ */
 export const TableDateInput = ({
     id,
     label,

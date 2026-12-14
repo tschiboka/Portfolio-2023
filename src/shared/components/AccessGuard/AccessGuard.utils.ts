@@ -5,7 +5,10 @@ import type { Nullable } from '@common-utils'
 
 /**
  * Evaluates a single condition against the current access map.
- * Returns `true` if access is **denied** (guard should activate).
+ *
+ * @param condition - the capability, feature or predicate the guard names.
+ * @param access - what the session grants.
+ * @returns `true` where access is denied, so the guard activates.
  */
 const isConditionDenied = (condition: GuardCondition, access: AccessMap): boolean => {
     switch (condition.type) {
@@ -24,8 +27,11 @@ const isConditionDenied = (condition: GuardCondition, access: AccessMap): boolea
 }
 
 /**
- * Evaluates a guard's `when` clause.
- * If `when` is an array, any denied condition activates the guard (OR — first fail triggers).
+ * Evaluates a guard's `when` clause, or its `unless` clause read the other way round.
+ *
+ * @param guard - the guard whose clause is read.
+ * @param access - what the session grants.
+ * @returns `true` where the guard activates.
  */
 const isGuardActive = (guard: Guard, access: AccessMap): boolean => {
     if (guard.unless) return !isConditionDenied(guard.unless, access)
@@ -33,8 +39,11 @@ const isGuardActive = (guard: Guard, access: AccessMap): boolean => {
 }
 
 /**
- * Walk through guards in priority order.
- * Returns the first matching ModeConfig, or null if all guards pass (access granted).
+ * Walks the guards in the order given, and answers the first one that activates.
+ *
+ * @param guards - the guards to read, most specific first.
+ * @param access - what the session grants.
+ * @returns the mode the first active guard asks for, or `null` where every guard passes.
  */
 const resolveGuards = (guards: Guard[], access: AccessMap): Nullable<ModeConfig> => {
     const active = guards.find((guard) => isGuardActive(guard, access))

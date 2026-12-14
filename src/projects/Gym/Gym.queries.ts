@@ -7,9 +7,14 @@ import {
     GetGymMuscleGroupOptionsResponse,
     GetGymUserRoutinesResponse,
 } from '@common-types'
-import { ErrorResponse, Query, QueryKey } from '@common-utils'
+import { ErrorResponse, Query } from '@common-utils'
 import { Session } from '@shared-context'
 
+/**
+ * The routines the reader has built.
+ *
+ * @returns the query that fetches them.
+ */
 const useGetGymUserRoutines = () => {
     const token = Session.useContext().session?.token
     const request = new Query.RequestBuilder('Gym', 'Projects')
@@ -18,11 +23,16 @@ const useGetGymUserRoutines = () => {
         .build()
 
     return useQuery<GetGymUserRoutinesResponse, AxiosError<ErrorResponse>>({
-        queryKey: QueryKey.GymRoutines.build(),
+        queryKey: Query.QueryKey.GymRoutines.build(),
         queryFn: async () => request.get<GetGymUserRoutinesResponse>().then(Query.extractAxiosData),
     })
 }
 
+/**
+ * Every exercise a routine can be built from.
+ *
+ * @returns the query that fetches them.
+ */
 const useGetGymExercises = () => {
     const token = Session.useContext().session?.token
 
@@ -32,36 +42,51 @@ const useGetGymExercises = () => {
         .build()
 
     return useQuery<GetGymExercisesResponse, AxiosError<ErrorResponse>>({
-        queryKey: QueryKey.GymExercises.build(),
+        queryKey: Query.QueryKey.GymExercises.build(),
         queryFn: async () => request.get<GetGymExercisesResponse>().then(Query.extractAxiosData),
     })
 }
 
+/**
+ * The difficulty levels an exercise can be given.
+ *
+ * @returns the query that fetches them.
+ */
 const useGetGymDifficultyOptions = () => {
     const request = new Query.RequestBuilder('Gym', 'Projects').setSubpath('/difficulty').build()
 
     return useQuery<GetGymDifficultyOptionsResponse, AxiosError<ErrorResponse>>({
-        queryKey: QueryKey.GymOptions.feature('difficulty').build(),
+        queryKey: Query.QueryKey.GymOptions.feature('difficulty').build(),
         queryFn: async () =>
             request.get<GetGymDifficultyOptionsResponse>().then(Query.extractAxiosData),
     })
 }
 
+/**
+ * The equipment an exercise can be done with.
+ *
+ * @returns the query that fetches it.
+ */
 const useGetGymEquipmentOptions = () => {
     const request = new Query.RequestBuilder('Gym', 'Projects').setSubpath('/equipment').build()
 
     return useQuery<GetGymEquipmentOptionsResponse, AxiosError<ErrorResponse>>({
-        queryKey: QueryKey.GymOptions.feature('equipment').build(),
+        queryKey: Query.QueryKey.GymOptions.feature('equipment').build(),
         queryFn: async () =>
             request.get<GetGymEquipmentOptionsResponse>().then(Query.extractAxiosData),
     })
 }
 
+/**
+ * The muscle groups an exercise can be filed under.
+ *
+ * @returns the query that fetches them.
+ */
 const useGetGymMuscleGroupOptions = () => {
     const request = new Query.RequestBuilder('Gym', 'Projects').setSubpath('/muscle-group').build()
 
     return useQuery<GetGymMuscleGroupOptionsResponse, AxiosError<ErrorResponse>>({
-        queryKey: QueryKey.GymOptions.feature('muscle-group').build(),
+        queryKey: Query.QueryKey.GymOptions.feature('muscle-group').build(),
         queryFn: async () =>
             request.get<GetGymMuscleGroupOptionsResponse>().then(Query.extractAxiosData),
     })

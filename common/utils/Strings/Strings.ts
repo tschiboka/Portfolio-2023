@@ -1,5 +1,5 @@
-// `.js` is required: this file is compiled into the Node ESM rules build.
-import { toUndefined, trim } from './optional/index.js'
+import { toUndefined } from './optional/toUndefined.js'
+import { trim } from './optional/trim.js' // `.js` is required: this file is compiled into the Node ESM rules build.
 import { isString, isEmpty } from '../Predicate/index.js'
 import type { Nullish } from '../Generics/index.js'
 
@@ -8,15 +8,14 @@ import type { Nullish } from '../Generics/index.js'
  * equalIgnoreCase('Hello', 'hello') // true
  * equalIgnoreCase('Hello', 'world') // false
  */
-export const equalIgnoreCase = (a: string, b: string): boolean =>
-    a.toLowerCase() === b.toLowerCase()
+const equalIgnoreCase = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase()
 
 /** Case-insensitive substring check: `true` when `text` contains `search` after lowercasing.
  * @example
  * includesIgnoreCase('Hello World', 'WORLD') // true
  * includesIgnoreCase('Hello World', 'planet') // false
  */
-export const includesIgnoreCase = (text: string, search: string): boolean =>
+const includesIgnoreCase = (text: string, search: string): boolean =>
     text.toLowerCase().includes(search.toLowerCase())
 
 /** Uppercases the first character, leaving the rest unchanged.
@@ -28,11 +27,17 @@ export const includesIgnoreCase = (text: string, search: string): boolean =>
  * capitalise(null) // ''
  * capitalise(undefined) // ''
  */
-export const capitalise = (text: Nullish<string>): string => {
+const capitalise = (text: Nullish<string>): string => {
     if (!isString(text) || isEmpty(text)) return ''
     return text[0].toUpperCase() + text.slice(1)
 }
 
+/**
+ * Text read and written: the comparisons that ignore case, and the words the app shows.
+ *
+ * @example
+ * Strings.equalIgnoreCase('Hello', 'hello') // true
+ */
 export const Strings = {
     Optional: {
         trim,

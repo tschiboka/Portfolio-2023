@@ -1,6 +1,13 @@
 import type { OverlineProps } from './Typography.types'
 import './Typography.styles.css'
 
+/**
+ * The small label set above a heading.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <Overline />
+ */
 export const Overline = ({
     weight = 'semibold',
     align,

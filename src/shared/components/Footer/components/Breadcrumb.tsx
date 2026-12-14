@@ -3,10 +3,8 @@ import { FaEye } from 'react-icons/fa'
 import { Paths } from '@common-utils'
 import { VisitQueries } from '@shared-queries'
 import { Link } from '@common-ux'
+import { BreadcrumbUtils } from './Breadcrumb.utils'
 import './Breadcrumb.css'
-
-const getBreadCrumbPath = (breadcrumbs: string[], index: number) =>
-    '/' + breadcrumbs.filter((_, i) => i <= index).join('/')
 
 type BreadcrumbProps = {
     path: string
@@ -14,6 +12,13 @@ type BreadcrumbProps = {
     visitCount?: number
 }
 
+/**
+ * The route read as steps, each one a link, with the page's visit count beside it.
+ *
+ * @param props - the route to split, and the count to show before the first fetch settles.
+ * @example
+ * <Breadcrumb path="/blog/2023" visitCount={12} />
+ */
 export const Breadcrumb = ({ path, visitsPreLoaded, visitCount }: BreadcrumbProps) => {
     const { data: visitsData } = VisitQueries.useGet(path)
     const visits = visitsPreLoaded ? (visitCount ?? 0) : (visitsData?.visits ?? 0)
@@ -28,7 +33,7 @@ export const Breadcrumb = ({ path, visitsPreLoaded, visitCount }: BreadcrumbProp
             <span>
                 {breadcrumbPaths.map((breadcrumb, index) => (
                     <Link
-                        to={getBreadCrumbPath(breadcrumbPaths, index)}
+                        to={BreadcrumbUtils.getBreadCrumbPath(breadcrumbPaths, index)}
                         key={breadcrumb}
                         className="Breadcrumb__path"
                     >

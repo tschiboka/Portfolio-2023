@@ -5,13 +5,13 @@ import { ruleTester } from '../../config'
 
 const fileName = '/a/Feature/index.ts'
 const typed = { languageOptions: { parser } }
-const source = (...lines: string[]) => lines.join('\n')
+const buildSource = (...lines: string[]) => lines.join('\n')
 
 ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
     valid: [
         {
             name: 'should not throw for the standard worked example',
-            code: source(
+            code: buildSource(
                 "export * as utils from './utils'",
                 "export * from './helpers'",
                 'export default Component',
@@ -27,13 +27,13 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should not throw when a namespace re-export precedes a star re-export',
-            code: source("export * as utils from './utils'", "export * from './helpers'"),
+            code: buildSource("export * as utils from './utils'", "export * from './helpers'"),
             filename: fileName,
             ...typed,
         },
         {
             name: 'should not throw when a star precedes a default declaration',
-            code: source(
+            code: buildSource(
                 "export * from './helpers'",
                 'export default Component',
                 'const Component = 1',
@@ -43,7 +43,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should not throw when a declaration precedes the re-export of its kind',
-            code: source(
+            code: buildSource(
                 'export default Component',
                 "export { default } from './Component'",
                 'const Component = 1',
@@ -53,7 +53,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should not throw when a named re-export precedes a named declaration',
-            code: source(
+            code: buildSource(
                 "export { Button } from './Button'",
                 'export const isDefined = (value: unknown) => value != null',
             ),
@@ -62,7 +62,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should not throw when a named declaration precedes a type-only export',
-            code: source(
+            code: buildSource(
                 'export const isDefined = (value: unknown) => value != null',
                 "export type { User } from './types'",
             ),
@@ -71,13 +71,16 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should not throw for two exports of one style and one path in any order',
-            code: source("export { Button } from './Button'", "export { Heading } from './Button'"),
+            code: buildSource(
+                "export { Button } from './Button'",
+                "export { Heading } from './Button'",
+            ),
             filename: fileName,
             ...typed,
         },
         {
             name: 'should not throw when paths rise from package to parent-relative at one style',
-            code: source(
+            code: buildSource(
                 "export { A } from 'react'",
                 "export { B } from '@tanstack/react-query'",
                 "export { C } from '@common-utils'",
@@ -89,19 +92,19 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should not throw for two local declarations, which carry no path',
-            code: source('export const first = 1', 'export const second = 2'),
+            code: buildSource('export const first = 1', 'export const second = 2'),
             filename: fileName,
             ...typed,
         },
         {
             name: 'should not throw when a type-only star sits below every value export',
-            code: source('export const value = 1', "export type * from './types'"),
+            code: buildSource('export const value = 1', "export type * from './types'"),
             filename: fileName,
             ...typed,
         },
         {
             name: 'should not order imports, only exports',
-            code: source(
+            code: buildSource(
                 "import { Button } from './Button'",
                 "export type { ButtonProps } from './Button'",
             ),
@@ -122,7 +125,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should rank a renamed default as a named re-export',
-            code: source(
+            code: buildSource(
                 "export { default } from './Component'",
                 "export { default as Button } from './Component'",
             ),
@@ -133,14 +136,14 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
     invalid: [
         {
             name: 'should throw when a namespace re-export follows a star re-export',
-            code: source("export * from './helpers'", "export * as utils from './utils'"),
+            code: buildSource("export * from './helpers'", "export * as utils from './utils'"),
             filename: fileName,
             ...typed,
             errors: [{ message: ErrorMessage }],
         },
         {
             name: 'should throw when a default declaration precedes a star re-export',
-            code: source(
+            code: buildSource(
                 'export default Component',
                 "export * from './helpers'",
                 'const Component = 1',
@@ -151,7 +154,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when a named re-export precedes a default declaration',
-            code: source(
+            code: buildSource(
                 "export { Button } from './Button'",
                 'export default Component',
                 'const Component = 1',
@@ -162,7 +165,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when a named declaration precedes a default re-export',
-            code: source(
+            code: buildSource(
                 'export const isDefined = (value: unknown) => value != null',
                 "export { default } from './Component'",
             ),
@@ -172,7 +175,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when a type-only export precedes a named declaration',
-            code: source(
+            code: buildSource(
                 "export type { User } from './types'",
                 'export const isDefined = (value: unknown) => value != null',
             ),
@@ -182,35 +185,38 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when an interface precedes a named declaration',
-            code: source('export interface UserConfig {}', 'export const value = 1'),
+            code: buildSource('export interface UserConfig {}', 'export const value = 1'),
             filename: fileName,
             ...typed,
             errors: [{ message: ErrorMessage }],
         },
         {
             name: 'should throw when a same-directory re-export precedes a package one',
-            code: source("export { A } from './Button'", "export { B } from 'react'"),
+            code: buildSource("export { A } from './Button'", "export { B } from 'react'"),
             filename: fileName,
             ...typed,
             errors: [{ message: ErrorMessage }],
         },
         {
             name: 'should throw when a scoped package precedes a bare one',
-            code: source("export { A } from '@tanstack/react-query'", "export { B } from 'react'"),
+            code: buildSource(
+                "export { A } from '@tanstack/react-query'",
+                "export { B } from 'react'",
+            ),
             filename: fileName,
             ...typed,
             errors: [{ message: ErrorMessage }],
         },
         {
             name: 'should throw when a parent-relative re-export precedes a same-directory one',
-            code: source("export { A } from '../Overlay'", "export { B } from './Button'"),
+            code: buildSource("export { A } from '../Overlay'", "export { B } from './Button'"),
             filename: fileName,
             ...typed,
             errors: [{ message: ErrorMessage }],
         },
         {
             name: 'should throw only once when two pairs are inverted',
-            code: source(
+            code: buildSource(
                 "export { A } from './Button'",
                 "export { B } from 'react'",
                 'export const value = 1',
@@ -223,7 +229,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when a default re-export precedes a default declaration',
-            code: source(
+            code: buildSource(
                 "export { default } from './Component'",
                 'export default Component',
                 'const Component = 1',
@@ -234,7 +240,7 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when a named re-export precedes a default re-export',
-            code: source(
+            code: buildSource(
                 "export { Button } from './Button'",
                 "export { default } from './Component'",
             ),
@@ -244,14 +250,14 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when a named declaration precedes a named re-export',
-            code: source('export const value = 1', "export { Button } from './Button'"),
+            code: buildSource('export const value = 1', "export { Button } from './Button'"),
             filename: fileName,
             ...typed,
             errors: [{ message: ErrorMessage }],
         },
         {
             name: 'should throw when an alias precedes a scoped package',
-            code: source(
+            code: buildSource(
                 "export { A } from '@common-utils'",
                 "export { B } from '@tanstack/react-query'",
             ),
@@ -261,14 +267,14 @@ ruleTester.run('export-order', Rules.Eslint.ExportOrder9, {
         },
         {
             name: 'should throw when a deeper parent-relative export precedes a shallower one',
-            code: source("export { A } from '../../Card'", "export { B } from '../Overlay'"),
+            code: buildSource("export { A } from '../../Card'", "export { B } from '../Overlay'"),
             filename: fileName,
             ...typed,
             errors: [{ message: ErrorMessage }],
         },
         {
             name: 'should throw when an inline type re-export follows a type-only one',
-            code: source(
+            code: buildSource(
                 "export type { User } from './types'",
                 "export { type ButtonProps } from './Button'",
             ),

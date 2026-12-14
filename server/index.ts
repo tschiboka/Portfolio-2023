@@ -4,6 +4,15 @@ import { App, AppConstants, AppMiddleware, AppRoutes } from './App'
 import { initWebSocket } from './projects/WordDuelArena/transport/ws'
 import { ProjectsRoutes } from './projects'
 
+// Registered at startup, not per request inside the middleware.
+process.on('uncaughtException', (ex) => {
+    throw ex
+})
+
+process.on('unhandledRejection', (ex) => {
+    throw ex
+})
+
 void (async () => {
     const app = await App.start()
     AppRoutes.register(app)

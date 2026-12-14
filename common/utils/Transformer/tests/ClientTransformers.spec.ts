@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { ClientTransformers } from '..'
+import { Transformer } from '..'
 
 describe('ClientTransformers', () => {
     it('should return every verb, whatever the caller supplied', () => {
-        const transformer = ClientTransformers({ Get: () => 'get' })
+        const transformer = Transformer.Client({ Get: () => 'get' })
 
         expect(Object.keys(transformer).sort()).toEqual(['Delete', 'Get', 'Patch', 'Post', 'Put'])
     })
@@ -15,7 +15,7 @@ describe('ClientTransformers', () => {
         ['Patch', 'patch:x'],
         ['Delete', 'delete:x'],
     ] as const)('should use the supplied %s verb', (verb, expected) => {
-        const transformer = ClientTransformers({
+        const transformer = Transformer.Client({
             [verb]: (input: string) => `${verb.toLowerCase()}:${input}`,
         })
 
@@ -25,21 +25,21 @@ describe('ClientTransformers', () => {
     it.each(['Get', 'Post', 'Put', 'Patch', 'Delete'] as const)(
         'should throw from an unsupplied %s verb, naming it',
         (verb) => {
-            const transformer = ClientTransformers({})
+            const transformer = Transformer.Client({})
 
             expect(() => transformer[verb]('x')).toThrow(`${verb} is not implemented`)
         },
     )
 
     it('should keep a supplied verb even when others are missing', () => {
-        const transformer = ClientTransformers({ Post: () => 'post' })
+        const transformer = Transformer.Client({ Post: () => 'post' })
 
         expect(transformer.Post('x')).toBe('post')
         expect(() => transformer.Get('x')).toThrow('Get is not implemented')
     })
 
     it('should throw from every verb when given no verbs at all', () => {
-        const transformer = ClientTransformers({})
+        const transformer = Transformer.Client({})
 
         expect(() => transformer.Get('x')).toThrow('Get is not implemented')
         expect(() => transformer.Post('x')).toThrow('Post is not implemented')
@@ -49,13 +49,13 @@ describe('ClientTransformers', () => {
     })
 
     it('should pass the input through to the verb unchanged', () => {
-        const transformer = ClientTransformers({ Get: (input: number) => `get:${input}` })
+        const transformer = Transformer.Client({ Get: (input: number) => `get:${input}` })
 
         expect(transformer.Get(42)).toBe('get:42')
     })
 
     it('should map an object input through a field the verb reads', () => {
-        const transformer = ClientTransformers({
+        const transformer = Transformer.Client({
             Get: (input: { id: string }) => `get:${input.id}`,
         })
 
@@ -63,7 +63,7 @@ describe('ClientTransformers', () => {
     })
 
     it('should carry an optional second argument through to the verb', () => {
-        const transformer = ClientTransformers<{ name: string }, string, { userId: string }>({
+        const transformer = Transformer.Client<{ name: string }, string, { userId: string }>({
             Post: (input, context) => `post:${input.name}:${context?.userId ?? 'anonymous'}`,
         })
 
@@ -71,7 +71,7 @@ describe('ClientTransformers', () => {
     })
 
     it('should call a context-taking verb with no context at all', () => {
-        const transformer = ClientTransformers<{ name: string }, string, { userId: string }>({
+        const transformer = Transformer.Client<{ name: string }, string, { userId: string }>({
             Post: (input, context) => `post:${input.name}:${context?.userId ?? 'anonymous'}`,
         })
 
@@ -79,7 +79,7 @@ describe('ClientTransformers', () => {
     })
 
     it('should keep each verb independent of the others', () => {
-        const transformer = ClientTransformers({
+        const transformer = Transformer.Client({
             Get: () => 'from-get',
             Post: () => 'from-post',
         })

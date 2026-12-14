@@ -1,5 +1,5 @@
 import { isDefined, isRegExp, isString, isUndefined } from '@common-utils'
-import { TestError } from '../Accessor'
+import { Accessor } from '../Accessor'
 import type { Matcher } from '@testing-library/react'
 import type { Dictionary, Nullable } from '@common-utils'
 import type { ElementRecipe } from './Harness.types'
@@ -17,26 +17,60 @@ const QueryFamilies: Dictionary<string> = {
     testId: 'AllByTestId',
 }
 
+/**
+ * The recipe's options with the unset ones dropped, so a query reads only what was asked.
+ *
+ * @param options - the recipe's options, set and unset alike.
+ * @returns the ones that were set.
+ */
 const getOptions = (options: Dictionary<unknown>): Dictionary<unknown> =>
     Object.fromEntries(Object.entries(options).filter(([, value]) => isDefined(value)))
 
-/** The kind a recipe names — its only member that belongs to `QueryFamilies`. */
+/**
+ * The kind a recipe names, which is its only member belonging to `QueryFamilies`.
+ *
+ * @param recipe - the recipe an element was declared by.
+ * @param context - what the harness was asking for, named in the error.
+ * @returns the query family the recipe names.
+ * @throws when the recipe names no kind at all.
+ */
 const getFamily = (recipe: ElementRecipe, context: string): string => {
     const family = Object.keys(QueryFamilies).find((candidate) => candidate in recipe)
-    if (!family) throw TestError.notFound(context, 'a recipe kind')
+    if (!family) throw Accessor.Errors.notFound(context, 'a recipe kind')
     return family
 }
 
+/**
+ * The arguments the RTL query takes, built from the recipe.
+ *
+ * @param recipe - the recipe an element was declared by.
+ * @param family - the query family the recipe names.
+ * @returns the arguments the family is called with.
+ */
 const getArguments = (recipe: ElementRecipe, family: string): unknown[] =>
     'role' in recipe
         ? [recipe.role, getOptions({ name: recipe.name })]
         : [(recipe as unknown as Dictionary<unknown>)[family]]
 
+/**
+ * How a recipe reads in a report.
+ *
+ * @param recipe - the recipe an element was declared by.
+ * @returns one `key=value` per member it names.
+ */
 const describeRecipe = (recipe: ElementRecipe): string =>
     Object.entries(recipe)
         .map(([key, value]) => `${key}=${String(value)}`)
         .join(' ')
 
+/**
+ * The matches RTL answers for one recipe in one mode.
+ *
+ * @param scope - what the query is run against.
+ * @param recipe - the recipe an element was declared by.
+ * @param mode - which family to ask, so `get` throws and `query` does not.
+ * @returns whatever the family answered, unread.
+ */
 const getMatches = (
     scope: Scope,
     recipe: ElementRecipe,
@@ -48,36 +82,50 @@ const getMatches = (
     return run?.(...getArguments(recipe, family))
 }
 
-/** `index` picks the match, so a recipe naming the second row reads the same as one naming the first. */
+/**
+ * One match out of several, chosen by the index the recipe names.
+ *
+ * @param matches - what the query answered.
+ * @param recipe - the recipe an element was declared by.
+ * @param context - what the harness was asking for, named in the error.
+ * @returns the match, or `null` where none was made.
+ * @throws when the recipe names no index and more than one match stands.
+ */
 const pick = (
     matches: HTMLElement[],
     recipe: ElementRecipe,
     context: string,
 ): Nullable<HTMLElement> => {
     if (isUndefined(recipe.index) && matches.length > 1)
-        throw TestError.multiple(context, describeRecipe(recipe))
+        throw Accessor.Errors.multiple(context, describeRecipe(recipe))
     return matches[recipe.index ?? 0] ?? null
 }
 
-/** A match passes when its text contains the string, or matches the expression. */
+/**
+ * Whether a match carries the text the recipe asks for.
+ *
+ * @param element - the matched element.
+ * @param hasText - the string or expression the recipe narrows by.
+ * @returns whether its text answers.
+ */
 const matchesText = (element: HTMLElement, hasText: Matcher): boolean => {
     const content = element.textContent ?? ''
     if (isString(hasText)) return content.includes(hasText)
     return isRegExp(hasText) ? hasText.test(content) : content.includes(String(hasText))
 }
 
-/** `hasText` narrows every kind alike, and does so before `index` picks one. */
+/**
+ * The matches whose text answers, narrowed before the index picks one.
+ *
+ * @param matches - what the query answered.
+ * @param recipe - the recipe an element was declared by.
+ * @returns the matches that answer, or all of them where none was asked for.
+ */
 const keepMatching = (matches: HTMLElement[], recipe: ElementRecipe): HTMLElement[] => {
     const { hasText } = recipe
     return isDefined(hasText) ? matches.filter((element) => matchesText(element, hasText)) : matches
 }
 
-/**
- * The bridge between a recipe and the RTL query it names.
- *
- * Every method mirrors one RTL family, applies `hasText` and then `index`, so a harness declares
- * what an element is and never how to find it.
- */
 export const HarnessUtils = {
     query: (
         scope: Scope,
@@ -90,7 +138,7 @@ export const HarnessUtils = {
         const match = pick(matches, recipe, context)
         if (match) return match
         if (mode === 'query') return null
-        throw TestError.notFound(context, describeRecipe(recipe))
+        throw Accessor.Errors.notFound(context, describeRecipe(recipe))
     },
     queryAll: (scope: Scope, recipe: ElementRecipe): HTMLElement[] =>
         keepMatching(getMatches(scope, recipe, 'query') as HTMLElement[], recipe),
@@ -103,7 +151,7 @@ export const HarnessUtils = {
         }
         const match = pick(keepMatching(found, recipe), recipe, context)
         if (match) return match
-        throw TestError.notFound(context, describeRecipe(recipe))
+        throw Accessor.Errors.notFound(context, describeRecipe(recipe))
     },
     findAll: async (scope: Scope, recipe: ElementRecipe): Promise<HTMLElement[]> =>
         keepMatching((await getMatches(scope, recipe, 'find')) as HTMLElement[], recipe),

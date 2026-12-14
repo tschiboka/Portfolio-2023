@@ -1,4 +1,4 @@
-import { noop } from '@common-utils'
+import { Functions } from '@common-utils'
 import { PredicateTestUtils } from './Predicate.spec.utils'
 import {
     isDefined,
@@ -43,7 +43,7 @@ import {
 } from '../Predicate'
 import type { Dictionary, Nullish } from '../../Generics'
 
-const { objectIdHex: HEX, objectId, statuses, statusMap } = PredicateTestUtils
+const { objectIdHex: HEX, buildObjectId, statuses, statusMap } = PredicateTestUtils
 
 describe('isDefined', () => {
     it('should return true for non-null, non-undefined values', () => {
@@ -277,17 +277,17 @@ describe('isPrimitive', () => {
     it('should return false for non-primitives', () => {
         expect(isPrimitive({})).toBe(false)
         expect(isPrimitive([])).toBe(false)
-        expect(isPrimitive(noop)).toBe(false)
+        expect(isPrimitive(Functions.noop)).toBe(false)
         expect(isPrimitive(new Date())).toBe(false)
     })
 })
 
 describe('isFunction', () => {
     it('should return true for functions', () => {
-        expect(isFunction(noop)).toBe(true)
+        expect(isFunction(Functions.noop)).toBe(true)
         expect(
             isFunction(function named() {
-                noop()
+                Functions.noop()
             }),
         ).toBe(true)
         expect(isFunction(Math.max)).toBe(true)
@@ -359,7 +359,7 @@ describe('isObject', () => {
 
 describe('isObjectId', () => {
     it('should return true for an object whose String() form is 24-char lowercase hex', () =>
-        expect(isObjectId(objectId(HEX))).toBe(true))
+        expect(isObjectId(buildObjectId(HEX))).toBe(true))
 
     it('should return false for a primitive 24-char hex string (it is the representation, not the object)', () =>
         expect(isObjectId(HEX)).toBe(false))
@@ -393,50 +393,50 @@ describe('isObjectId', () => {
     it('should return false for arrays and functions', () => {
         expect(isObjectId([])).toBe(false)
         expect(isObjectId(['64b000000000000000000000'])).toBe(false)
-        expect(isObjectId(noop)).toBe(false)
+        expect(isObjectId(Functions.noop)).toBe(false)
     })
 
     describe('hex-format boundaries', () => {
         it('should return true for exactly 24 chars', () =>
-            expect(isObjectId(objectId(HEX))).toBe(true))
+            expect(isObjectId(buildObjectId(HEX))).toBe(true))
 
         it.each([
-            ['shorter than 24', objectId('64b00000000000000000')],
-            ['longer than 24', objectId(`${HEX}0`)],
-            ['empty', objectId('')],
-            ['non-hex char', objectId('64b00000000000000000000g')],
-            ['space', objectId('64b0000000000000000 00000')],
-            ['tab', objectId('64b0000000000000000\t00000')],
-            ['newline', objectId('64b0000000000000000\n00000')],
-            ['leading whitespace', objectId(` ${HEX}`)],
-            ['trailing whitespace', objectId(`${HEX} `)],
-            ['leading/trailing whitespace', objectId(` ${HEX} `)],
-            ['leading 0x prefix', objectId(`0x${HEX}`)],
-            ['hyphenated', objectId('64b00000-0000-0000-0000-000000000000')],
-            ['uuid-shaped', objectId('64b00000-0000-4000-8000-000000000000')],
+            ['shorter than 24', buildObjectId('64b00000000000000000')],
+            ['longer than 24', buildObjectId(`${HEX}0`)],
+            ['empty', buildObjectId('')],
+            ['non-hex char', buildObjectId('64b00000000000000000000g')],
+            ['space', buildObjectId('64b0000000000000000 00000')],
+            ['tab', buildObjectId('64b0000000000000000\t00000')],
+            ['newline', buildObjectId('64b0000000000000000\n00000')],
+            ['leading whitespace', buildObjectId(` ${HEX}`)],
+            ['trailing whitespace', buildObjectId(`${HEX} `)],
+            ['leading/trailing whitespace', buildObjectId(` ${HEX} `)],
+            ['leading 0x prefix', buildObjectId(`0x${HEX}`)],
+            ['hyphenated', buildObjectId('64b00000-0000-0000-0000-000000000000')],
+            ['uuid-shaped', buildObjectId('64b00000-0000-4000-8000-000000000000')],
         ])('should return false when %s', (_label, value) => expect(isObjectId(value)).toBe(false))
     })
 
     describe('hexadecimal alphabet (case-sensitive, lowercase-only)', () => {
         it('should return true for 0-9 and a-f', () => {
-            expect(isObjectId(objectId('000000000000000000000000'))).toBe(true)
-            expect(isObjectId(objectId('ffffffffffffffffffffffff'))).toBe(true)
-            expect(isObjectId(objectId('64b000000000000000000000'))).toBe(true)
+            expect(isObjectId(buildObjectId('000000000000000000000000'))).toBe(true)
+            expect(isObjectId(buildObjectId('ffffffffffffffffffffffff'))).toBe(true)
+            expect(isObjectId(buildObjectId('64b000000000000000000000'))).toBe(true)
         })
 
         it('should reject uppercase A-F', () => {
-            expect(isObjectId(objectId('64B000000000000000000000'))).toBe(false)
-            expect(isObjectId(objectId('64b0000000000000000000FF'))).toBe(false)
-            expect(isObjectId(objectId('64b0000000000000000000A0'))).toBe(false)
+            expect(isObjectId(buildObjectId('64B000000000000000000000'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b0000000000000000000FF'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b0000000000000000000A0'))).toBe(false)
         })
 
         it('should reject invalid alphabetic characters and punctuation', () => {
-            expect(isObjectId(objectId('64b00000000000000000000g'))).toBe(false)
-            expect(isObjectId(objectId('64b00000000000000000000Z'))).toBe(false)
-            expect(isObjectId(objectId('64b00000000000000000000_'))).toBe(false)
-            expect(isObjectId(objectId('64b00000000000000000000-'))).toBe(false)
-            expect(isObjectId(objectId('64b00000000000000000000/'))).toBe(false)
-            expect(isObjectId(objectId('64b00000000000000000000\\'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b00000000000000000000g'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b00000000000000000000Z'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b00000000000000000000_'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b00000000000000000000-'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b00000000000000000000/'))).toBe(false)
+            expect(isObjectId(buildObjectId('64b00000000000000000000\\'))).toBe(false)
         })
     })
 
@@ -468,7 +468,7 @@ describe('isObjectId', () => {
 
     describe('custom toString() / coercion', () => {
         it('should return true for an object with an own custom toString() returning a valid ObjectId', () =>
-            expect(isObjectId(objectId(HEX))).toBe(true))
+            expect(isObjectId(buildObjectId(HEX))).toBe(true))
 
         it('should return true for an object inheriting a custom toString() returning a valid ObjectId', () => {
             const proto = Object.create({ toString: () => HEX }) as { toString(): string }
@@ -917,11 +917,11 @@ describe('isRegExp', () => {
 describe('isPromise', () => {
     it('should return true for native Promises', () => {
         expect(isPromise(Promise.resolve(1))).toBe(true)
-        expect(isPromise(new Promise(noop))).toBe(true)
+        expect(isPromise(new Promise(Functions.noop))).toBe(true)
     })
 
     it('should return false for thenables that are not Promises', () =>
-        expect(isPromise({ then: noop })).toBe(false))
+        expect(isPromise({ then: Functions.noop })).toBe(false))
 
     it('should return false for non-promises', () => {
         expect(isPromise(42)).toBe(false)
@@ -934,7 +934,7 @@ describe('isThenable', () => {
     it('should return true for Promises', () => expect(isThenable(Promise.resolve(1))).toBe(true))
 
     it('should return true for custom thenables', () =>
-        expect(isThenable({ then: noop })).toBe(true))
+        expect(isThenable({ then: Functions.noop })).toBe(true))
 
     it('should return false when then is not a function', () =>
         expect(isThenable({ then: 'not a function' })).toBe(false))

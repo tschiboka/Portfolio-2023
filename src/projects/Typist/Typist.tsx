@@ -6,6 +6,13 @@ import { TypistProvider } from './Typist.provider'
 import { HeadsUpDisplay } from './HeadsUpDisplay'
 import type { ScreenProps } from '@shared-components/Screen'
 
+/**
+ * The Typist screen: the heads-up display above the editor that feeds it.
+ *
+ * @param props - the page's name and path, which the screen shell takes.
+ * @example
+ * <Typist pageName="Typist" path="/typist" />
+ */
 export const Typist = ({ pageName, path }: Pick<ScreenProps, 'pageName' | 'path'>) => (
     <TypistProvider>
         <Screen

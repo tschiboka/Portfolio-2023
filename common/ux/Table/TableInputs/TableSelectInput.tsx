@@ -11,6 +11,13 @@ type TableSelectInputProps = {
     onChange: (value: DropdownOption['value']) => void
 }
 
+/**
+ * A select drawn as a table input, its choices supplied as options.
+ *
+ * @param props - the field, the choices, and the one it shows.
+ * @example
+ * <TableSelectInput id="kind" label="Kind" value={value} options={options} onChange={pick} />
+ */
 export const TableSelectInput = ({
     id,
     label,

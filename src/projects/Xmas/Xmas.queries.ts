@@ -8,20 +8,31 @@ import {
     PutXmasCandlesRequest,
     PutXmasCandlesResponse,
 } from '@common-types'
-import { isTruthy, QueryKey, Query } from '@common-utils'
+import { isTruthy, Query } from '@common-utils'
 import { Session } from '@shared-context'
 import type { VoidFunction } from '@common-utils'
 
+/**
+ * Pings the advent endpoints, so a cold server is awake before the form is used.
+ *
+ * @returns the query carrying the ping.
+ */
 const useGetPagePingData = () => {
     const request = new Query.RequestBuilder('Xmas', 'Projects').build()
 
     return useQuery({
-        queryKey: QueryKey.XmasPagePing.build(),
+        queryKey: Query.QueryKey.XmasPagePing.build(),
         queryFn: async () => await request.get<GetXmasPingResponse>(),
     })
 }
 
 type UsePostMessageProps = { onSuccess: VoidFunction }
+/**
+ * Posts one message to the wall.
+ *
+ * @param props - what to run once the message has landed.
+ * @returns the mutation that posts it.
+ */
 const usePostMessage = ({ onSuccess }: UsePostMessageProps) => {
     const token = Session.useContext().session?.token
 
@@ -31,7 +42,7 @@ const usePostMessage = ({ onSuccess }: UsePostMessageProps) => {
         .build()
 
     return useMutation({
-        mutationKey: QueryKey.XmasMessage.build(),
+        mutationKey: Query.QueryKey.XmasMessage.build(),
         mutationFn: async (payload: PostXmasMessageRequest) =>
             await request.post<PostXmasMessageResponse>(payload),
         onSuccess,
@@ -39,6 +50,12 @@ const usePostMessage = ({ onSuccess }: UsePostMessageProps) => {
 }
 
 type UseGetMessagesProps = { userId?: string }
+/**
+ * Reads the messages one reader left, or every message when no reader is named.
+ *
+ * @param props - the reader whose messages are read.
+ * @returns the query carrying them.
+ */
 const useGetMessages = ({ userId }: UseGetMessagesProps) => {
     const token = Session.useContext().session?.token
     const request = new Query.RequestBuilder('Xmas', 'Projects')
@@ -48,12 +65,17 @@ const useGetMessages = ({ userId }: UseGetMessagesProps) => {
         .build()
 
     return useQuery({
-        queryKey: QueryKey.XmasMessage.build(),
+        queryKey: Query.QueryKey.XmasMessage.build(),
         queryFn: async () => await request.get<GetXmasMessagesResponse>(),
         enabled: isTruthy(userId),
     })
 }
 
+/**
+ * Reads which candles are lit.
+ *
+ * @returns the query carrying the four candles.
+ */
 const useGetCandles = () => {
     const token = Session.useContext().session?.token
     const request = new Query.RequestBuilder('Xmas', 'Projects')
@@ -62,12 +84,17 @@ const useGetCandles = () => {
         .build()
 
     return useQuery({
-        queryKey: QueryKey.XmasCandles.build(),
+        queryKey: Query.QueryKey.XmasCandles.build(),
         queryFn: async () => await request.get<GetXmasCandlesResponse>(),
         enabled: isTruthy(request),
     })
 }
 
+/**
+ * Writes which candles are lit.
+ *
+ * @returns the mutation that writes them.
+ */
 const usePutCandles = () => {
     const token = Session.useContext().session?.token
     const request = new Query.RequestBuilder('Xmas', 'Projects')
@@ -76,7 +103,7 @@ const usePutCandles = () => {
         .build()
 
     return useMutation({
-        mutationKey: QueryKey.XmasCandles.build(),
+        mutationKey: Query.QueryKey.XmasCandles.build(),
         mutationFn: async (payload: PutXmasCandlesRequest) =>
             await request.put<PutXmasCandlesResponse>(payload),
     })

@@ -11,6 +11,13 @@ type TableNumberInputProps = {
     onChange: (value: number | '') => void
 }
 
+/**
+ * A number field drawn as a table input, bounded where the column asks it to be.
+ *
+ * @param props - the field it belongs to, and the number it holds.
+ * @example
+ * <TableNumberInput id="min" label="Minimum" value={value} onChange={pick} />
+ */
 export const TableNumberInput = ({
     id,
     label,

@@ -5,14 +5,21 @@ import type { Dictionary } from '@common-utils'
 import type { TableSelection } from '../Table.types'
 import './TableCheckbox.styles.css'
 
-const { getAllSelected, getSelectableIds } = TableCheckboxSelectors
-
 type TableCheckboxHeaderProps<TData extends Dictionary<ReactNode>, TContext> = {
     data: TData[]
     selection: TableSelection<TData, TContext>
     context?: TContext
 }
 
+/**
+ * The checkbox row is selected by, which selects or clears every row at once.
+ *
+ * @template TData - the type each row holds.
+ * @template TContext - what a cell is given besides the row.
+ * @param props - the rows it covers, and the selection they share.
+ * @example
+ * <TableCheckboxHeader data={rows} selection={selection} />
+ */
 export const TableCheckboxHeader = <TData extends Dictionary<ReactNode>, TContext>({
     data,
     selection,
@@ -21,8 +28,8 @@ export const TableCheckboxHeader = <TData extends Dictionary<ReactNode>, TContex
     const { mode = 'multiple', selectedRowIds, onChange } = selection
     const ctx = { data, selection, context }
 
-    const selectableIds = getSelectableIds(ctx)
-    const allSelected = getAllSelected(ctx)
+    const selectableIds = TableCheckboxSelectors.getSelectableIds(ctx)
+    const allSelected = TableCheckboxSelectors.getAllSelected(ctx)
 
     if (mode === 'single') return <th className="select-col" scope="col" aria-label="Select" />
 

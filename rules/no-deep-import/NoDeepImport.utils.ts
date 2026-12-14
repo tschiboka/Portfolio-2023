@@ -17,7 +17,7 @@ const isRelative = (source: string): boolean => source.startsWith('./') || sourc
 /** The extension a Node ESM build needs, taken from the specifier the author already wrote. */
 const EmittedExtensions = /\.([cm]?js|jsx)$/
 
-const extensionOf = (source: string): Optional<string> => {
+const getExtension = (source: string): Optional<string> => {
     const match = EmittedExtensions.exec(source)
 
     return isDefined(match?.[1]) ? match[1] : undefined
@@ -44,20 +44,20 @@ export const getBarrelSpecifier = (source: string, filename: string): Optional<s
 
     const ascent = parts.slice(0, ascentCount)
     const names = parts.slice(ascentCount)
-    const folderAt = (depth: number): string =>
+    const getFolderAt = (depth: number): string =>
         resolve(dirname(filename), ...ascent, ...names.slice(0, depth))
 
-    if (hasBarrel(folderAt(names.length))) return undefined
+    if (hasBarrel(getFolderAt(names.length))) return undefined
 
     const depth = names
         .slice(1)
         .map((_, index) => names.length - index - 1)
-        .find((candidate) => hasBarrel(folderAt(candidate)))
+        .find((candidate) => hasBarrel(getFolderAt(candidate)))
 
     if (isUndefined(depth)) return undefined
 
     const barrel = [...ascent, ...names.slice(0, depth)]
-    const extension = extensionOf(source)
+    const extension = getExtension(source)
     const specifier = (isDefined(extension) ? [...barrel, `index.${extension}`] : barrel).join('/')
 
     return specifier === source ? undefined : specifier

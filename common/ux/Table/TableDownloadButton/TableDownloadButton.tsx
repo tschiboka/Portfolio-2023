@@ -7,14 +7,23 @@ import type { TableDownloadButtonProps } from './TableDownloadButton.types'
 import type { TableDownload } from '../Table.types'
 import './TableDownloadButton.styles.css'
 
-const isSingleDownload = <TData extends Dictionary<ReactNode>>(
-    download: TableDownload<TData>,
-): download is { onDownload: (data: TData[]) => void; label?: string } => !('options' in download)
-
+/**
+ * The control that hands the rows to the caller: one download for the table, or a choice of them.
+ *
+ * @template TData - the type each row holds.
+ * @param props - the download it offers, and the rows it would take.
+ * @example
+ * <TableDownloadButton download={download} data={rows} />
+ */
 export const TableDownloadButton = <TData extends Dictionary<ReactNode>>({
     download,
     data,
 }: TableDownloadButtonProps<TData>) => {
+    const isSingleDownload = <TData extends Dictionary<ReactNode>>(
+        download: TableDownload<TData>,
+    ): download is { onDownload: (data: TData[]) => void; label?: string } =>
+        !('options' in download)
+
     if (isSingleDownload(download))
         return (
             <button

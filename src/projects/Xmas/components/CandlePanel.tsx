@@ -3,6 +3,12 @@ import CandleBlown from '@projects/assets/xmas/candle_blown.png'
 import { useEffect, useState } from 'react'
 import { XmasQueries } from '../Xmas.queries'
 
+/**
+ * The four candles, each one kept lit for the reader who lit it.
+ *
+ * @example
+ * <CandlePanel />
+ */
 export const CandlePanel = () => {
     const { data: candlesData, ...getCandlesResponse } = XmasQueries.Candles.useGet()
     const { mutate: setCandleData, ...putCandlesResponse } = XmasQueries.Candles.usePut()

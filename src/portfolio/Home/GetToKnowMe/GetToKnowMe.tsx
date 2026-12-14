@@ -1,6 +1,12 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { Paragraph } from '@common-ux'
 
+/**
+ * The home page's short introduction to Tivadar.
+ *
+ * @example
+ * <GetToKnowMe />
+ */
 export const GetToKnowMe = () => (
     <>
         <Paragraph>

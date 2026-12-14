@@ -8,28 +8,9 @@ import { FaEye, FaCode } from 'react-icons/fa'
 import { BlogArticle } from '@portfolio/Article'
 import { LikeQueries } from '@shared-queries'
 import { Card, Pill, Heading, Paragraph, Stack, Inline, Box, Text } from '@common-ux'
-import { ProjectsSelectors } from '../../../Projects'
+import { BlogCardSelectors } from './BlogCard.selectors'
 import type { MouseEvent } from 'react'
-import type { Dictionary } from '@common-utils'
 import './BlogCard.scss'
-
-const pillColorMap: Dictionary<
-    'accent' | 'error' | 'success' | 'warning' | 'orange' | 'purple' | 'gray'
-> = {
-    yellow: 'warning',
-    orange: 'orange',
-    purple: 'purple',
-    pink: 'error',
-    'light-green': 'success',
-    'light-blue': 'accent',
-    white: 'gray',
-    accent: 'accent',
-    success: 'success',
-    error: 'error',
-}
-
-const toPillColor = (badge: string) =>
-    pillColorMap[ProjectsSelectors.getColourName(badge)] ?? 'gray'
 
 type BlogCardProps = {
     blogArticle: BlogArticle
@@ -42,6 +23,13 @@ type BlogCardProps = {
     newest: boolean
 }
 
+/**
+ * One article's card: its badges, its figures, and the way into it.
+ *
+ * @param props - the article, its counts, and how it is marked.
+ * @example
+ * <BlogCard blogArticle={article} visits={12} likes={3} path={path} newest />
+ */
 export const BlogCard = ({
     blogArticle,
     visits,
@@ -83,7 +71,7 @@ export const BlogCard = ({
                                 <Pill
                                     key={`${badge}-${index}`}
                                     label={badge}
-                                    color={toPillColor(badge)}
+                                    color={BlogCardSelectors.getPillColor(badge)}
                                     variant="solid"
                                 />
                             ))}

@@ -5,12 +5,10 @@ import { DifficultyRouter } from './Difficulty'
 import { EquipmentRouter } from './Equipment'
 import { MuscleGroupRouter } from './MuscleGroup'
 
-const router = express.Router()
-
-router.use('/routines', RoutinesRouter)
-router.use('/exercises', ExercisesRouter)
-router.use('/difficulty', DifficultyRouter)
-router.use('/equipment', EquipmentRouter)
-router.use('/muscle-group', MuscleGroupRouter)
-
-export { router as GymRouter }
+export const GymRouter = express
+    .Router()
+    .use('/routines', RoutinesRouter)
+    .use('/exercises', ExercisesRouter)
+    .use('/difficulty', DifficultyRouter)
+    .use('/equipment', EquipmentRouter)
+    .use('/muscle-group', MuscleGroupRouter)

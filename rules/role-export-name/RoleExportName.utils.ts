@@ -14,14 +14,14 @@ import type {
 import type { Nullable } from '../../common/utils/Generics/Generics.types.js'
 
 /** The message a report carries, naming the file, its role, what it must export and what it does. */
-export const messageFor = (fileName: string, role: string, expected: string, found: string[]) =>
+export const getMessageFor = (fileName: string, role: string, expected: string, found: string[]) =>
     [
         `The file ${fileName} with the role ${role} must export ${expected}.`,
         isNonEmpty(found) ? `Got ${found.join(', ')}.` : 'Got no exports.',
     ].join('\n')
 
 /** The name a default export carries, or `null` when it is anonymous. */
-export const defaultNameOf = (declaration: DefaultExportDeclaration): Nullable<string> => {
+export const getDefaultName = (declaration: DefaultExportDeclaration): Nullable<string> => {
     if (declaration.type === 'Identifier')
         return isString(declaration.name) ? declaration.name : null
     if (!hasProperty(declaration.id, 'name')) return null
@@ -30,7 +30,7 @@ export const defaultNameOf = (declaration: DefaultExportDeclaration): Nullable<s
 }
 
 /** A specifier's exported name — an identifier for `export { x }`, a literal for `export { x as 'y' }`. */
-export const exportedName = (exported: ExportedName): Nullable<string> => {
+export const getExportedName = (exported: ExportedName): Nullable<string> => {
     if (exported.type === 'Identifier') return exported.name ?? null
 
     return isString(exported.value) ? exported.value : null
@@ -40,7 +40,7 @@ export const exportedName = (exported: ExportedName): Nullable<string> => {
 export const isFeatureName = (stem: string): boolean => /^[A-Z]/.test(stem)
 
 /** The tokens a role chain contributes, or `null` when a role is unmapped. */
-const tokensFor = (roles: string[]): Nullable<string> => {
+const getTokensFor = (roles: string[]): Nullable<string> => {
     const tokens = roles.map((role) => RoleExportTokenMap[role])
     if (tokens.some((token) => !isDefined(token))) return null
 
@@ -53,13 +53,13 @@ const tokensFor = (roles: string[]): Nullable<string> => {
  * nothing, and neither does one carrying a role the map does not carry.
  *
  * @example
- * expectationFor('Blog.utils.ts')              // { role: 'utils', expected: 'BlogUtils' }
- * expectationFor('Blog.tsx')                   // { role: 'Blog', expected: 'Blog' }
- * expectationFor('Blog.queries.spec.utils.ts') // BlogQueriesTestUtils
- * expectationFor('main.tsx')                   // null
- * expectationFor('router.routes.tsx')          // null
+ * getExpectationFor('Blog.utils.ts')              // { role: 'utils', expected: 'BlogUtils' }
+ * getExpectationFor('Blog.tsx')                   // { role: 'Blog', expected: 'Blog' }
+ * getExpectationFor('Blog.queries.spec.utils.ts') // BlogQueriesTestUtils
+ * getExpectationFor('main.tsx')                   // null
+ * getExpectationFor('router.routes.tsx')          // null
  */
-export const expectationFor = (fileName: string): Nullable<RoleExpectation> => {
+export const getExpectationFor = (fileName: string): Nullable<RoleExpectation> => {
     const segments = fileName.split('.')
     const stem = segments[0]
     if (!isFeatureName(stem)) return null
@@ -70,7 +70,7 @@ export const expectationFor = (fileName: string): Nullable<RoleExpectation> => {
     const lastRole = roles[roles.length - 1]
     if (lastRole === 'spec') return null
 
-    const tokens = tokensFor(roles)
+    const tokens = getTokensFor(roles)
     if (!isDefined(tokens)) return null
 
     return { role: roles.join('.'), expected: `${stem}${tokens}` }

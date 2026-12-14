@@ -5,6 +5,13 @@ import { YourMessagesColumns } from './YourMessages.columns'
 import { XmasTransformers } from '../Xmas.transformers'
 import type { YourMessagesProps } from './YourMessages.types'
 
+/**
+ * The messages the signed-in reader left, shown to everyone but an admin.
+ *
+ * @param props - the messages to list.
+ * @example
+ * <YourMessages messages={messages} />
+ */
 export const YourMessages = ({ messages }: YourMessagesProps) =>
     messages ? (
         <AccessGuard

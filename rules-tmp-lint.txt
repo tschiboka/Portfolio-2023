@@ -1,0 +1,123 @@
+﻿
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\AccessGuard\AccessGuard.hooks.ts
+  5:1  error  `useAccess` carries no comment. A jsdoc comment above it must say what each hook wraps  standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\AccessGuard\AccessGuard.tsx
+  8:1  error  `AccessGuard` carries no comment. A jsdoc comment above it must say what the screen or component is for  standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\AccessGuard\AccessGuard.utils.ts
+  10:1  error  `isConditionDenied` takes `condition`, so its jsdoc must carry `@param condition - what it is`  standards/role-comment
+  10:1  error  `isConditionDenied` takes `access`, so its jsdoc must carry `@param access - what it is`        standards/role-comment
+  10:1  error  `isConditionDenied` gives a value back, so its jsdoc must carry `@returns`                      standards/role-comment
+  30:1  error  `isGuardActive` takes `guard`, so its jsdoc must carry `@param guard - what it is`              standards/role-comment
+  30:1  error  `isGuardActive` takes `access`, so its jsdoc must carry `@param access - what it is`            standards/role-comment
+  30:1  error  `isGuardActive` gives a value back, so its jsdoc must carry `@returns`                          standards/role-comment
+  39:1  error  `resolveGuards` takes `guards`, so its jsdoc must carry `@param guards - what it is`            standards/role-comment
+  39:1  error  `resolveGuards` takes `access`, so its jsdoc must carry `@param access - what it is`            standards/role-comment
+  39:1  error  `resolveGuards` gives a value back, so its jsdoc must carry `@returns`                          standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\AccessGuard\utils\DisabledRenderer.tsx
+  10:1  error  `DisabledRenderer` takes `props`, so its jsdoc must carry `@param props - what it is`  standards/role-comment
+  10:1  error  `DisabledRenderer` is a component, so its jsdoc must carry an `@example` line          standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\AccessGuard\utils\HiddenRenderer.tsx
+  2:1  error  `HiddenRenderer` is a component, so its jsdoc must carry an `@example` line  standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\AccessGuard\utils\SoftDisabledRenderer.tsx
+  18:1  error  `SoftDisabledRenderer` takes `props`, so its jsdoc must carry `@param props - what it is`  standards/role-comment
+  18:1  error  `SoftDisabledRenderer` is a component, so its jsdoc must carry an `@example` line          standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\AccessGuard\utils\TooltipRenderer.tsx
+  10:1  error  `TooltipRenderer` takes `props`, so its jsdoc must carry `@param props - what it is`  standards/role-comment
+  10:1  error  `TooltipRenderer` is a component, so its jsdoc must carry an `@example` line          standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Figure\Figure.tsx
+  24:1  error  `Figure` takes `props`, so its jsdoc must carry `@param props - what it is`  standards/role-comment
+  24:1  error  `Figure` is a component, so its jsdoc must carry an `@example` line          standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Footer\Footer.tsx
+  13:1  error  `Footer` takes `props`, so its jsdoc must carry `@param props - what it is`  standards/role-comment
+  13:1  error  `Footer` is a component, so its jsdoc must carry an `@example` line          standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Footer\components\Breadcrumb.tsx
+   8:1  error  A role file reads, in this order:
+    <imports>
+    <comments, where they apply>
+    BreadcrumbProps, which only a component carries
+    Breadcrumb
+    <exports>
+
+`getBreadCrumbPath` sits above `Breadcrumb`. Move it to Breadcrumb.utils.ts, Breadcrumb.selectors.ts or Breadcrumb.transformers.ts  standards/role-file-flow
+  17:1  error  `Breadcrumb` carries no comment. A jsdoc comment above it must say what the screen or component is for                                                                                                                                                                                                 standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Nav\Nav.defaults.tsx
+    4:1  error  A role file reads, in this order:
+    <imports>
+    <comments, where they apply>
+    NavDefaults
+    <exports>
+
+`portfolioMenu` sits above `NavDefaults`. Move it to Nav.constants.ts, Nav.data.ts, Nav.options.ts, Nav.config.ts or Nav.defaults.ts  standards/role-file-flow
+   13:1  error  A role file reads, in this order:
+    <imports>
+    <comments, where they apply>
+    NavDefaults
+    <exports>
+
+`apiMenu` sits above `NavDefaults`. Move it to Nav.constants.ts, Nav.data.ts, Nav.options.ts, Nav.config.ts or Nav.defaults.ts        standards/role-file-flow
+  140:1  error  A role file reads, in this order:
+    <imports>
+    <comments, where they apply>
+    NavDefaults
+    <exports>
+
+`apiMenuGroups` sits above `NavDefaults`. Move it to Nav.utils.ts, Nav.service.ts or Nav.repository.ts                                standards/role-file-flow
+  141:1  error  A role file reads, in this order:
+    <imports>
+    <comments, where they apply>
+    NavDefaults
+    <exports>
+
+`portfolioMenuGroups` sits above `NavDefaults`. Move it to Nav.utils.ts, Nav.service.ts or Nav.repository.ts                          standards/role-file-flow
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Nav\Nav.tsx
+  1:1  error  TSCHIBOKA.COM - Coding Standards Violation: A folder is entered through its barrel, never past it. Import "./components" instead  standards/no-deep-import
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Nav\Submenu\Submenu.tsx
+  22:1  error  `Submenu` carries no comment. A jsdoc comment above it must say what the screen or component is for  standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Nav\Submenu\Submenu.utils.ts
+   5:1  error  `findParentMenuCoords` carries no comment. A jsdoc comment above it must say what each helper is for  standards/role-comment
+  14:1  error  `isParentMenu` carries no comment. A jsdoc comment above it must say what each helper is for          standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Nav\Submenu\components\MenuAccordion.tsx
+  10:1  error  `MenuAccordion` carries no comment. A jsdoc comment above it must say what the screen or component is for  standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\Nav\Submenu\components\SubmenuPanel.tsx
+  13:1  error  `SubmenuPanel` carries no comment. A jsdoc comment above it must say what the screen or component is for  standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\PageSideMenu\PageSideMenu.tsx
+  16:1  error  A role file reads, in this order:
+    <imports>
+    <comments, where they apply>
+    PageSideMenuProps, which only a component carries
+    PageSideMenu
+    <exports>
+
+`scrollToTop` sits above `PageSideMenu`. Move it to PageSideMenu.utils.ts, PageSideMenu.selectors.ts or PageSideMenu.transformers.ts  standards/role-file-flow
+  18:1  error  `PageSideMenu` carries no comment. A jsdoc comment above it must say what the screen or component is for                                                                                                                                                                                                     standards/role-comment
+
+C:\Users\tibia\Desktop\tschiboka\Dev\Portfolios\Portfolio_2023\src\shared\components\StatusIcon\StatusIcon.tsx
+   6:1  error  A role file reads, in this order:
+    <imports>
+    <comments, where they apply>
+    StatusIconProps, which only a component carries
+    StatusIcon
+    <exports>
+
+`IconByStatus` sits above `StatusIcon`. Move it to StatusIcon.constants.ts, StatusIcon.data.ts, StatusIcon.options.ts, StatusIcon.config.ts or StatusIcon.defaults.ts  standards/role-file-flow
+  11:1  error  `StatusIcon` carries no comment. A jsdoc comment above it must say what the screen or component is for                                                                                                                                                                                                                                    standards/role-comment
+
+✖ 38 problems (38 errors, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

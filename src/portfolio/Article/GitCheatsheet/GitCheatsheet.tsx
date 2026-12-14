@@ -16,6 +16,13 @@ type GitCheatsheetProps = {
     path: string
 }
 
+/**
+ * The Git cheat sheet: the commands worth keeping to hand.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <GitCheatsheet pageName="Git Cheat Sheet" path={path} />
+ */
 export const GitCheatsheet = ({ pageName, path }: GitCheatsheetProps) => {
     const references = getReferenceList(path)
     return (

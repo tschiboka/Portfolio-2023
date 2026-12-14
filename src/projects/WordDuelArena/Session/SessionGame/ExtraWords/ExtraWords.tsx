@@ -7,6 +7,13 @@ type ExtraWordsProps = {
     setExtraWordsOpen: (open: boolean) => void
 }
 
+/**
+ * The level's extra words, split by who solved them.
+ *
+ * @param props - whether the panel is open, and the setter that closes it.
+ * @example
+ * <ExtraWords isOpen={open} setExtraWordsOpen={setOpen} />
+ */
 export const ExtraWords = ({ isOpen, setExtraWordsOpen }: ExtraWordsProps) => {
     const session = SessionHooks.useContext()
     const { level } = session.sessionState || {}

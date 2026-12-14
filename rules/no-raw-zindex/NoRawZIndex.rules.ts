@@ -4,7 +4,7 @@ import {
     isObjectPattern,
     isShorthand,
     isStyleToken,
-    keyTextOf,
+    getKeyText,
 } from './NoRawZIndex.utils.js'
 import type { Rule } from 'eslint'
 import type { PropertyNode } from './NoRawZIndex.types.js'
@@ -19,7 +19,7 @@ const Eslint = {
             const check = (node: PropertyNode): void => {
                 if (isShorthand(node) || isObjectPattern(node)) return
 
-                const key = keyTextOf(node.key)
+                const key = getKeyText(node.key)
                 const isRaw =
                     (key === TsKey && !isConstToken(node.value)) ||
                     (key === StyleKey && !isStyleToken(node.value))

@@ -37,28 +37,28 @@ export const ActivityService = {
         if (!type || type === 'visit')
             queries.push(
                 ActivityRepository.findVisits(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.visit),
+                    docs.map(ActivityTransformers.toVisitEvent),
                 ),
             )
 
         if (!type || type === 'like')
             queries.push(
                 ActivityRepository.findLikes(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.like),
+                    docs.map(ActivityTransformers.toLikeEvent),
                 ),
             )
 
         if (!type || type === 'message')
             queries.push(
                 ActivityRepository.findMessages(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.message),
+                    docs.map(ActivityTransformers.toMessageEvent),
                 ),
             )
 
         if (!type || type === 'error')
             queries.push(
                 ActivityRepository.findLogs(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.error),
+                    docs.map(ActivityTransformers.toErrorEvent),
                 ),
             )
 

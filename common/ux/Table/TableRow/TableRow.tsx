@@ -16,8 +16,6 @@ import { TableUtils } from '../Table.utils'
 import type { Dictionary, Optional, VoidFunction } from '@common-utils'
 import './TableRow.styles.css'
 
-const { getCellContent } = TableUtils
-
 type TableRowProps<TData extends Dictionary<ReactNode>, TContext> = {
     row: TData
     index: number
@@ -37,6 +35,15 @@ type TableRowProps<TData extends Dictionary<ReactNode>, TContext> = {
     selection?: TableSelection<TData, TContext>
 }
 
+/**
+ * One row of the table: its cells, its selection, its actions, and the detail it opens.
+ *
+ * @template TData - the type each row holds.
+ * @template TContext - what a cell is given besides the row.
+ * @param props - the row, its columns, and the state the table holds about it.
+ * @example
+ * <TableRow row={row} index={0} data={rows} columns={columns} {...rowState} />
+ */
 export const TableRow = <TData extends Dictionary<ReactNode>, TContext>({
     row,
     index,
@@ -86,7 +93,7 @@ export const TableRow = <TData extends Dictionary<ReactNode>, TContext>({
                         className={classes}
                         style={col.width ? { width: col.width } : undefined}
                     >
-                        {getCellContent({ col, row, index, data, context })}
+                        {TableUtils.getCellContent({ col, row, index, data, context })}
                     </td>
                 )
             })}

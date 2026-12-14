@@ -6,7 +6,13 @@ type FieldProps = {
     children: ReactNode
 }
 
-/** One labelled row of a detail body: the label fixed, the value taking the rest. */
+/**
+ * One labelled row of a detail body: the label fixed, the value taking the rest.
+ *
+ * @param props - the label, and the value beside it.
+ * @example
+ * <Field label="Path" value={row.path} />
+ */
 export const Field = ({ label, children }: FieldProps) => (
     <Stack.Horizontal gap="12" align="start">
         <Box style={{ minWidth: 80, flexShrink: 0 }}>

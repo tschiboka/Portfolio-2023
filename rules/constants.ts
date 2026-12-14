@@ -25,6 +25,7 @@ export const EmittedJsonIndent = 4
  */
 export const RoleExportTokenMap: Dictionary<string> = {
     actions: 'Actions',
+    accessor: 'Accessor',
     auth: 'Auth',
     code: 'Code',
     columns: 'Columns',

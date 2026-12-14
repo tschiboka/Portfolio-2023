@@ -2,20 +2,21 @@
 import { Link, Main, Heading, Paragraph, Stack, Table } from '@common-ux'
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
-import { stories } from './UxStories.data'
+import { UxStoriesUtils } from './UxStories.utils'
 import type { StoryRow } from './UxStories.types'
 import './UxStories.styles.css'
-
-const data: StoryRow[] = stories.map((s) => ({
-    name: s.label,
-    description: s.description ?? '',
-    path: s.path,
-}))
 
 type UxStoriesProps = {
     path: string
 }
 
+/**
+ * The storybook index: every UI story the app can render.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <UxStories path="/ux-stories" />
+ */
 export const UxStories = ({ path }: UxStoriesProps) => (
     <Screen
         title="tschiboka | Ux Stories"
@@ -36,7 +37,7 @@ export const UxStories = ({ path }: UxStoriesProps) => (
                 <div className="UxStories__table">
                     <Table<StoryRow>
                         ariaLabel="UX Stories"
-                        data={data}
+                        data={UxStoriesUtils.getRows()}
                         columns={[
                             {
                                 header: 'Component',

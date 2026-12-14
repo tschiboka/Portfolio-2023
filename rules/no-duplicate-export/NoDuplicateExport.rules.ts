@@ -1,5 +1,5 @@
 import { ErrorMessage } from './NoDuplicateExport.constants.js'
-import { keyOf } from './NoDuplicateExport.utils.js'
+import { getKey } from './NoDuplicateExport.utils.js'
 import { isNull } from '../../common/utils/Predicate/Predicate.js'
 import type { Rule } from 'eslint'
 import type { Nullable } from '../../common/utils/Generics/Generics.types.js'
@@ -26,10 +26,10 @@ const Eslint = {
 
             return {
                 ExportAllDeclaration(node) {
-                    check(keyOf(node), node)
+                    check(getKey(node), node)
                 },
                 ExportNamedDeclaration(node) {
-                    check(keyOf(node), node)
+                    check(getKey(node), node)
                 },
             }
         },

@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 import { useMutation } from '@tanstack/react-query'
-import { Query, QueryKey } from '@common-utils'
+import { Query } from '@common-utils'
 import type { ErrorResponse } from '@common-utils'
 import type { PostTypistRoundResponse } from '@common-types'
 import type { PostRoundRequest } from './Typist.types'
@@ -10,12 +10,17 @@ type UsePostProps = {
     onError?: (error: AxiosError<ErrorResponse>) => void
 }
 
-/** Submits a completed round of keystrokes. */
+/**
+ * Submits a completed round of keystrokes.
+ *
+ * @param props - the callbacks the round reports through.
+ * @returns the mutation that posts it.
+ */
 const usePost = ({ onSuccess, onError }: UsePostProps = {}) => {
     const request = Query.FeatureQuery().path('Typist').group('Projects').subpath('/round').build()
 
     return useMutation<PostTypistRoundResponse, AxiosError<ErrorResponse>, PostRoundRequest>({
-        mutationKey: QueryKey.TypistRound.build(),
+        mutationKey: Query.QueryKey.TypistRound.build(),
         ...request.Post({ onSuccess, onError }),
     })
 }

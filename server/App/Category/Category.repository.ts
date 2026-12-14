@@ -1,9 +1,9 @@
-﻿import { Regexp, Repository } from '@common-utils'
+﻿import { Server, Regexp } from '@common-utils'
 import { CategoryModel } from './Category.model'
 import type { ICategory } from './Category.types'
 
 /** Data-access layer for categories - generic CRUD over the category model. */
-export const CategoryRepository = Repository.define<typeof CategoryModel, ICategory>(
+export const CategoryRepository = Server.Repository.define<typeof CategoryModel, ICategory>(
     CategoryModel,
 ).withQueries({
     findByUser: (userId: ICategory['userId'] | string) => CategoryModel.find({ userId }),

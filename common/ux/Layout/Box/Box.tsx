@@ -1,8 +1,13 @@
 import { BoxSelectors } from './Box.selectors'
 import type { BoxProps } from './Box.types'
 
-const { selectBackground, selectBorderRadius } = BoxSelectors
-
+/**
+ * The surface every layout block sits on, with its spacing, colour and corners set at once.
+ *
+ * @param props - the spacing, the background and radius, and what it holds.
+ * @example
+ * <Box padding={16} background="raised" borderRadius="md">...</Box>
+ */
 export const Box = ({
     children,
     ariaLabel,
@@ -38,8 +43,8 @@ export const Box = ({
                 paddingLeft: px ?? p,
                 paddingRight: px ?? p,
                 margin: margin ? `${margin}px` : undefined,
-                background: selectBackground(background),
-                borderRadius: selectBorderRadius(borderRadius),
+                background: BoxSelectors.selectBackground(background),
+                borderRadius: BoxSelectors.selectBorderRadius(borderRadius),
                 ...style,
             }}
             onClick={onClick}

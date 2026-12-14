@@ -1,5 +1,5 @@
 import { RequestBuilder, MockBuilder, HttpMethods } from '@common-ux/Test'
-import { HttpStatus } from '@common-utils'
+import { Server } from '@common-utils'
 import { CategoriesMocks } from './Categories.mocks'
 
 const getCategories = RequestBuilder({
@@ -17,7 +17,7 @@ const postCategory = RequestBuilder({
 const postCategoryRejected = RequestBuilder({
     path: '/api/categories',
     method: HttpMethods.POST,
-    status: HttpStatus.BAD_REQUEST,
+    status: Server.HttpStatus.BAD_REQUEST,
     response: MockBuilder({ message: 'Nope' }),
 })
 

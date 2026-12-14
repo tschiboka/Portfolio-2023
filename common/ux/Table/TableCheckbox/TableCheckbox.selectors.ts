@@ -5,6 +5,14 @@ import type { Dictionary, ValueOf } from '@common-utils'
 import type { SelectionContext } from './TableCheckbox.types'
 import type { CellMeta } from '../Table.types'
 
+/**
+ * The rows the checkbox column can select.
+ *
+ * @template TData - the row's shape.
+ * @template TContext - what a column's renderer is handed.
+ * @param ctx - the rows, and the selection the table holds.
+ * @returns those rows the selection accepts.
+ */
 const getSelectableRows = <TData extends Dictionary<ReactNode>, TContext>({
     data,
     selection,
@@ -25,10 +33,26 @@ const getSelectableRows = <TData extends Dictionary<ReactNode>, TContext>({
     })
 }
 
+/**
+ * The ids of the rows that can be selected.
+ *
+ * @template TData - the row's shape.
+ * @template TContext - what a column's renderer is handed.
+ * @param ctx - the rows, and the selection the table holds.
+ * @returns one id per selectable row.
+ */
 const getSelectableIds = <TData extends Dictionary<ReactNode>, TContext>(
     ctx: SelectionContext<TData, TContext>,
 ): string[] => getSelectableRows(ctx).map(ctx.selection.getRowId)
 
+/**
+ * Whether every selectable row is selected, which is what the header's box shows.
+ *
+ * @template TData - the row's shape.
+ * @template TContext - what a column's renderer is handed.
+ * @param ctx - the rows, and the selection the table holds.
+ * @returns whether the header's box reads as checked.
+ */
 const getAllSelected = <TData extends Dictionary<ReactNode>, TContext>(
     ctx: SelectionContext<TData, TContext>,
 ): boolean => {

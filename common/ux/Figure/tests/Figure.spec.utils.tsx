@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Figure } from '../Figure'
-import { FigureAccessor } from '../../Test/Figure/Figure'
+import { FigureAccessor } from '../../Test/Figure'
 import type { FigureProps } from '../Figure.types'
 
 const Set = {

@@ -3,21 +3,18 @@ import { createPortal } from 'react-dom'
 import { Const } from '@common-ux/Const'
 import { isNonEmpty } from '@common-utils'
 import { PopupUtils } from './Popup.utils'
+import { ModalStyles } from './Modal.styles'
 import { Stack } from '../Layout'
-import type { CSSProperties } from 'react'
-import type { Dictionary } from '@common-utils'
 import type { ModalProps } from './Overlay.types'
 import './Overlay.styles.css'
 
-const { DefaultIcon, ModeClass, useScrollLock } = PopupUtils
-
-const ModalSizeStyle: Dictionary<CSSProperties> = {
-    sm: { minWidth: 360, maxWidth: 480 },
-    md: { minWidth: 480, maxWidth: 600 },
-    lg: { minWidth: 600, maxWidth: 720 },
-    xl: { minWidth: 720, maxWidth: 900 },
-}
-
+/**
+ * The dialog an answer is given in, sized and toned by the caller.
+ *
+ * @param props - the title, the message, the buttons, and what a close runs.
+ * @example
+ * <Modal title="Delete visit" message="This cannot be undone." actions={actions} onClose={close} />
+ */
 export const Modal = ({
     ariaLabel,
     className,
@@ -32,12 +29,12 @@ export const Modal = ({
     onClose,
     children,
 }: ModalProps) => {
-    const resolvedIcon = icon ?? DefaultIcon[mode]
+    const resolvedIcon = icon ?? PopupUtils.DefaultIcon[mode]
     const resolvedActions = showClose
         ? [...actions, { label: 'Close', variant: 'secondary' as const, onClick: onClose }]
         : actions
 
-    useScrollLock()
+    PopupUtils.useScrollLock()
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -57,10 +54,10 @@ export const Modal = ({
                 role="dialog"
                 aria-modal="true"
                 aria-label={ariaLabel ?? title}
-                className={className ?? `Overlay--popup ${ModeClass[mode]}`}
+                className={className ?? `Overlay--popup ${PopupUtils.ModeClass[mode]}`}
                 style={{
                     zIndex: Const.ZIndex.panel,
-                    ...ModalSizeStyle[size],
+                    ...ModalStyles.sizeStyle[size],
                     position: 'relative',
                     maxHeight: '85vh',
                     display: 'flex',

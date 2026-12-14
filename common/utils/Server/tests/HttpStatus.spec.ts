@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { isNumber } from '@common-utils'
-import { HttpStatus } from '..'
+import { Server } from '..'
 import type { Key } from '@common-utils'
 
 describe('HttpStatus', () => {
@@ -11,7 +11,7 @@ describe('HttpStatus', () => {
             ['PROCESSING', 102],
             ['EARLY_HINTS', 103],
         ])('should map %s to %i', (key: string, value: number) =>
-            expect(HttpStatus[key as Key<typeof HttpStatus>]).toBe(value),
+            expect(Server.HttpStatus[key as Key<typeof Server.HttpStatus>]).toBe(value),
         ))
 
     describe('2xx Success', () =>
@@ -27,7 +27,7 @@ describe('HttpStatus', () => {
             ['ALREADY_REPORTED', 208],
             ['IM_USED', 226],
         ])('should map %s to %i', (key: string, value: number) =>
-            expect(HttpStatus[key as Key<typeof HttpStatus>]).toBe(value),
+            expect(Server.HttpStatus[key as Key<typeof Server.HttpStatus>]).toBe(value),
         ))
 
     describe('3xx Redirection', () =>
@@ -40,7 +40,7 @@ describe('HttpStatus', () => {
             ['TEMPORARY_REDIRECT', 307],
             ['PERMANENT_REDIRECT', 308],
         ])('should map %s to %i', (key: string, value: number) =>
-            expect(HttpStatus[key as Key<typeof HttpStatus>]).toBe(value),
+            expect(Server.HttpStatus[key as Key<typeof Server.HttpStatus>]).toBe(value),
         ))
 
     describe('4xx Client Error', () =>
@@ -75,7 +75,7 @@ describe('HttpStatus', () => {
             ['REQUEST_HEADER_FIELDS_TOO_LARGE', 431],
             ['UNAVAILABLE_FOR_LEGAL_REASONS', 451],
         ])('should map %s to %i', (key: string, value: number) =>
-            expect(HttpStatus[key as Key<typeof HttpStatus>]).toBe(value),
+            expect(Server.HttpStatus[key as Key<typeof Server.HttpStatus>]).toBe(value),
         ))
 
     describe('5xx Server Error', () =>
@@ -92,24 +92,24 @@ describe('HttpStatus', () => {
             ['NOT_EXTENDED', 510],
             ['NETWORK_AUTHENTICATION_REQUIRED', 511],
         ])('should map %s to %i', (key: string, value: number) =>
-            expect(HttpStatus[key as Key<typeof HttpStatus>]).toBe(value),
+            expect(Server.HttpStatus[key as Key<typeof Server.HttpStatus>]).toBe(value),
         ))
 
     describe('structural guarantees', () => {
         it('should have all values as numbers', () => {
-            const values = Object.values(HttpStatus).filter(isNumber)
+            const values = Object.values(Server.HttpStatus).filter(isNumber)
             expect(values.length).toBeGreaterThan(0)
             values.forEach((v) => expect(v).toBeGreaterThanOrEqual(100))
             values.forEach((v) => expect(v).toBeLessThan(600))
         })
 
         it('should have no duplicate values', () => {
-            const values = Object.values(HttpStatus).filter(isNumber)
+            const values = Object.values(Server.HttpStatus).filter(isNumber)
             expect(new Set(values).size).toBe(values.length)
         })
 
         it('should have exactly 61 status codes', () => {
-            const values = Object.values(HttpStatus).filter(isNumber)
+            const values = Object.values(Server.HttpStatus).filter(isNumber)
             expect(values.length).toBe(61)
         })
     })

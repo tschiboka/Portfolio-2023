@@ -1,4 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
+import type { ErrorContext } from '@common-types'
 import type { HttpStatusCode } from '../HttpStatus'
 
 /**
@@ -8,9 +9,13 @@ import type { HttpStatusCode } from '../HttpStatus'
 export class ApiError extends Error {
     readonly status: HttpStatusCode
 
-    constructor(status: HttpStatusCode, message: string) {
+    /** What rides with the message: a title, the long answer, and whatever the client acts on. */
+    readonly context: ErrorContext
+
+    constructor(status: HttpStatusCode, message: string, context: ErrorContext = {}) {
         super(message)
         this.name = 'ApiError'
         this.status = status
+        this.context = context
     }
 }

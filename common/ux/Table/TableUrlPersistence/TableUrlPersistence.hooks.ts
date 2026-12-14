@@ -7,6 +7,15 @@ import type { TableUrlPersistence, UseTableUrlPersistenceArgs } from './TableUrl
 import type { TableSortState, TableState } from '../Table.hooks.types'
 import type { FilterConfig, FilterDefinitions } from '../TableFilter'
 
+/**
+ * The filter values the query string carries, read back under their namespaced keys.
+ *
+ * @template TFilters - the filter shape the table declares.
+ * @param params - the query string the values are read from.
+ * @param filterDefs - the filters it may show, or nothing where it shows none.
+ * @param namespace - the prefix the keys carry, where one was given.
+ * @returns one value per declared filter, unset where the query string omits it.
+ */
 const readFilterValues = <TFilters extends Dictionary>(
     params: URLSearchParams,
     filterDefs: Optional<FilterDefinitions<TFilters>>,
@@ -21,6 +30,16 @@ const readFilterValues = <TFilters extends Dictionary>(
     )
 }
 
+/**
+ * The query string the filter values are written into, leaving every other parameter alone.
+ *
+ * @template TFilters - the filter shape the table declares.
+ * @param params - the query string it starts from.
+ * @param filters - the values to write.
+ * @param filterDefs - the filters it may write, or nothing where it writes none.
+ * @param namespace - the prefix the keys carry, where one was given.
+ * @returns a new query string carrying the values.
+ */
 const writeFilterValues = <TFilters extends Dictionary>(
     params: URLSearchParams,
     filters: TFilters,
@@ -43,6 +62,13 @@ const writeFilterValues = <TFilters extends Dictionary>(
     }, new URLSearchParams(params))
 }
 
+/**
+ * The table's state, kept in the URL so a reload or a shared link keeps it.
+ *
+ * @template TFilters - the filter shape the table declares.
+ * @param props - the filters, the defaults, and the config that names the params.
+ * @returns the state it reads, and the writer that puts it in the address.
+ */
 const useUrlState = <TFilters extends Dictionary>({
     filters: filterDefs,
     defaultSort,

@@ -13,6 +13,15 @@ type TableActionsProps<TData extends Dictionary<ReactNode>, TContext> = {
     disabled?: boolean
 }
 
+/**
+ * The controls a row offers, drawn inside its last cell.
+ *
+ * @template TData - the type each row holds.
+ * @template TContext - what a cell is given besides the row.
+ * @param props - the actions it may run, and the row they act on.
+ * @example
+ * <TableActions actions={actions} meta={meta} />
+ */
 export const TableActions = <TData extends Dictionary<ReactNode>, TContext>({
     actions,
     meta,

@@ -1,9 +1,9 @@
 import * as apiPathBuilderModule from '../../Paths/apiPathBuilder'
-import axios from 'axios'
+import { ApiClient } from '../ApiClient'
 import type { AxiosMethodMock } from './RequestBuilder.spec.types'
 import type { Dictionary } from '../../Generics'
 
-const mockedAxios = axios as unknown as {
+const mockedAxios = ApiClient.instance as unknown as {
     get: AxiosMethodMock
     post: AxiosMethodMock
     put: AxiosMethodMock
@@ -23,7 +23,7 @@ const mockApiPathBuilder = () => {
     const projectRoutes: Dictionary<string> = {
         Gym: 'projects/gym',
     }
-    vi.spyOn(apiPathBuilderModule, 'apiPathBuilder').mockImplementation((pathName: string) => {
+    vi.spyOn(apiPathBuilderModule, 'buildApiPath').mockImplementation((pathName: string) => {
         if (pathName in projectRoutes) return `http://localhost:5000/${projectRoutes[pathName]}`
         return `http://localhost:5000/api/${apiRoutes[pathName]}`
     })

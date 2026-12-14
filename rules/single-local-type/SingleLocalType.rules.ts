@@ -14,6 +14,7 @@ import {
     getStatementOf,
     hasPropsSuffix,
 } from './SingleLocalType.utils.js'
+import { getFileNameOf } from '../role.js'
 import { isDefined, isString } from '../../common/utils/Predicate/Predicate.js'
 import type { Rule } from 'eslint'
 import type { NodeLike } from './SingleLocalType.types.js'
@@ -32,6 +33,8 @@ const Eslint = {
         },
         create(context) {
             const home = getHomeOf(context.filename)
+            // A types file is the home a declaration is sent to, so the advice there would be itself.
+            if (home === getFileNameOf(context.filename)) return {}
 
             const check = (node: Rule.Node) => {
                 const declaration = node as unknown as NodeLike

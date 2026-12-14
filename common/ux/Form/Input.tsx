@@ -15,6 +15,14 @@ type InputProps<TFieldValues extends FieldValues = FieldValues> = AccessibleProp
     setRevealPassword?: (reveal: boolean) => void
 }
 
+/**
+ * A text input bound to the form's control, revealing a password where asked.
+ *
+ * @template T - the form's field values, which the field names its own from.
+ * @param props - what the element is given.
+ * @example
+ * <Input name="email" control={control} type="email" />
+ */
 export const Input = <T extends FieldValues>({
     name,
     control,

@@ -9,6 +9,13 @@ type HomeProps = {
     path: string
 }
 
+/**
+ * The portfolio's landing screen: the welcome, and the introduction beneath it.
+ *
+ * @param props - the page's name and path, which the screen shell takes.
+ * @example
+ * <Home pageName="Home" path="/" />
+ */
 export const Home = ({ pageName, path }: HomeProps) => (
     <Screen
         title="tschiboka | Home"

@@ -1,8 +1,10 @@
-import { Dispatch } from 'react'
 import { Keystroke as SharedKeystroke, RoundResponse, TypingStats } from '@common-types'
 import { EditorWord } from './Editor/Character'
+import type { Dispatch, ReactNode } from 'react'
 
 export type { RoundResponse, TypingStats }
+
+export type TypistProviderProps = { children: ReactNode }
 
 export type TypistStatus = 'idle' | 'playing' | 'paused'
 export type TypistEvent = 'none' | 'started' | 'paused' | 'ended' | 'resumed' | 'error'

@@ -1,6 +1,13 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { SessionHeaderSelectors } from '../SessionHeader.selectors'
 import { SessionHooks } from '../../Session.hooks'
 
+/**
+ * The bar that splits between the players by the points they hold.
+ *
+ * @example
+ * <MomentumBar />
+ */
 export const MomentumBar = () => {
     const { sessionState } = SessionHooks.useContext()
     if (!sessionState) return null

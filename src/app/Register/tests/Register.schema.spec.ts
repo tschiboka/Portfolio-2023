@@ -70,9 +70,9 @@ describe('RegisterSchema', () => {
                 ),
             ).toBe(false))
 
-        it('should not check the address format — only the server does', () =>
+        it('should reject an address the pattern refuses', () =>
             expect(isValid(RegisterMocks.registrationForm.modify({ email: 'not-an-email' }))).toBe(
-                true,
+                false,
             ))
     })
 

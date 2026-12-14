@@ -1,20 +1,11 @@
 import { Heading } from '@common-ux'
-import { type Option } from '@common-utils'
 import { Table } from '@common-ux/Table/Table'
+import { StatCard } from './StatCard'
 import { BreakdownPreviewStyles } from '../BreakdownPreview.styles'
 import { BreakdownPreviewColumns } from '../BreakdownPreview.columns'
 import { BreakdownPreviewTransformers } from '../BreakdownPreview.transformers'
 import type { JSX } from 'react'
 import type { SectionData } from '../BreakdownPreview.types'
-
-const StatCard = ({ label, value }: Option<number>) => (
-    <div style={BreakdownPreviewStyles.stat.card}>
-        <div style={BreakdownPreviewStyles.stat.label}>{label}</div>
-        <div className="bp-stat-value" style={BreakdownPreviewStyles.stat.value}>
-            {value}
-        </div>
-    </div>
-)
 
 type DataSectionProps = {
     title: string
@@ -22,6 +13,13 @@ type DataSectionProps = {
     icon: JSX.Element
 }
 
+/**
+ * One section of the preview: its two figures, then the per-path table behind them.
+ *
+ * @param props - the section's title, its data, and the icon that marks it.
+ * @example
+ * <DataSection title="Visits" data={breakdown.visits} icon={<Icon name="eye" />} />
+ */
 export const DataSection = ({ title, data, icon }: DataSectionProps) => (
     <>
         <Heading as="h3" style={BreakdownPreviewStyles.section.title}>

@@ -56,7 +56,7 @@ describe('Arrays.shuffleArray', () => {
     it('should produce a uniformly distributed permutation over many runs', () => {
         const input = [1, 2, 3, 4]
         const runs = 10_000
-        const counts = Arrays.times(runs, () => Arrays.shuffleArray(input).join(',')).reduce(
+        const counts = Arrays.generate(runs, () => Arrays.shuffleArray(input).join(',')).reduce(
             (tally, key) => tally.set(key, (tally.get(key) ?? 0) + 1),
             new Map<string, number>(),
         )
@@ -74,7 +74,7 @@ describe('Arrays.shuffleArray', () => {
     it('should produce different orderings (likely not the same as input)', () => {
         const input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         // Run 20 times — at least one should differ from the original order
-        const allSame = Arrays.times(20, () => Arrays.shuffleArray(input)).every(
+        const allSame = Arrays.generate(20, () => Arrays.shuffleArray(input)).every(
             (result) => result.join(',') === input.join(','),
         )
         expect(allSame).toBe(false)
@@ -88,119 +88,119 @@ describe('Arrays.shuffleArray', () => {
     })
 })
 
-describe('Arrays.times', () => {
+describe('Arrays.generate', () => {
     it('should build an array of the given length', () =>
-        expect(Arrays.times(3, (index) => index)).toEqual([0, 1, 2]))
+        expect(Arrays.generate(3, (index) => index)).toEqual([0, 1, 2]))
 
     it('should pass the 0-based index to the builder', () =>
-        expect(Arrays.times(4, (index) => `h${index + 1}`)).toEqual(['h1', 'h2', 'h3', 'h4']))
+        expect(Arrays.generate(4, (index) => `h${index + 1}`)).toEqual(['h1', 'h2', 'h3', 'h4']))
 
     it('should return an empty array for a count of 0', () =>
-        expect(Arrays.times(0, (index) => index)).toEqual([]))
+        expect(Arrays.generate(0, (index) => index)).toEqual([]))
 
     it('should build heterogeneous values returned by the builder', () =>
-        expect(Arrays.times(2, (index) => ({ key: index }))).toEqual([{ key: 0 }, { key: 1 }]))
+        expect(Arrays.generate(2, (index) => ({ key: index }))).toEqual([{ key: 0 }, { key: 1 }]))
 
     it('should call the builder exactly once per index', () => {
         const build = vi.fn((index: number) => index)
-        Arrays.times(5, build)
+        Arrays.generate(5, build)
         expect(build).toHaveBeenCalledTimes(5)
         expect(build).toHaveBeenNthCalledWith(1, 0)
         expect(build).toHaveBeenNthCalledWith(5, 4)
     })
 
     it('should truncate a non-integer count down (ToLength)', () =>
-        expect(Arrays.times(2.9, (index) => index)).toEqual([0, 1]))
+        expect(Arrays.generate(2.9, (index) => index)).toEqual([0, 1]))
 
     it('should return an empty array for a negative count (matches Array.from)', () =>
-        expect(Arrays.times(-1, (index) => index)).toEqual([]))
+        expect(Arrays.generate(-1, (index) => index)).toEqual([]))
 })
 
-describe('Arrays.random', () => {
+describe('Arrays.getRandom', () => {
     it('should return a single element from a single-element array', () =>
-        expect(Arrays.random([42])).toBe(42))
+        expect(Arrays.getRandom([42])).toBe(42))
 
     it('should return an element that is present in the array', () => {
         const input = ['a', 'b', 'c', 'd']
-        const result = Arrays.random(input)
+        const result = Arrays.getRandom(input)
         expect(input).toContain(result)
     })
 
     it('should not mutate the input array', () => {
         const input = [1, 2, 3, 4, 5]
         const original = [...input]
-        Arrays.random(input)
+        Arrays.getRandom(input)
         expect(input).toEqual(original)
     })
 
     it('should handle an array of objects', () => {
         const input = [{ id: 1 }, { id: 2 }, { id: 3 }]
-        const result = Arrays.random(input)
+        const result = Arrays.getRandom(input)
         expect(input).toContain(result)
     })
 
     it('should return any of multiple elements over many runs', () => {
         const input = [1, 2, 3]
-        const seen = new Set(Arrays.times(100, () => Arrays.random(input) as number))
+        const seen = new Set(Arrays.generate(100, () => Arrays.getRandom(input) as number))
 
         // Over 100 draws from 3 values, we expect to hit all of them.
         expect(seen.size).toBe(3)
     })
 
     it('should return undefined for an empty array', () =>
-        expect(Arrays.random([])).toBeUndefined())
+        expect(Arrays.getRandom([])).toBeUndefined())
 })
 
-describe('Arrays.unique', () => {
+describe('Arrays.getUnique', () => {
     it('should remove duplicate primitives preserving first-seen order', () => {
-        expect(Arrays.unique(['a', 'b', 'a', 'c', 'b'])).toEqual(['a', 'b', 'c'])
-        expect(Arrays.unique([1, 1, 2, 3, 3, 2])).toEqual([1, 2, 3])
+        expect(Arrays.getUnique(['a', 'b', 'a', 'c', 'b'])).toEqual(['a', 'b', 'c'])
+        expect(Arrays.getUnique([1, 1, 2, 3, 3, 2])).toEqual([1, 2, 3])
     })
 
     it('should return the input unchanged when already unique', () =>
-        expect(Arrays.unique([1, 2, 3])).toEqual([1, 2, 3]))
+        expect(Arrays.getUnique([1, 2, 3])).toEqual([1, 2, 3]))
 
     it('should return an empty array for an empty input', () =>
-        expect(Arrays.unique([])).toEqual([]))
+        expect(Arrays.getUnique([])).toEqual([]))
 
-    it('should handle a single-element array', () => expect(Arrays.unique([42])).toEqual([42]))
+    it('should handle a single-element array', () => expect(Arrays.getUnique([42])).toEqual([42]))
 
     it('should not mutate the input array', () => {
         const input = ['a', 'b', 'a']
         const original = [...input]
-        Arrays.unique(input)
+        Arrays.getUnique(input)
         expect(input).toEqual(original)
     })
 
     it('should return a new array reference', () => {
         const input = [1, 2]
-        expect(Arrays.unique(input)).not.toBe(input)
+        expect(Arrays.getUnique(input)).not.toBe(input)
     })
 
     it('should deduplicate objects by reference identity', () => {
         const a = { id: 1 }
         const b = { id: 2 }
-        expect(Arrays.unique([a, b, a])).toEqual([a, b])
-        expect(Arrays.unique([a, { id: 1 }])).toHaveLength(2)
+        expect(Arrays.getUnique([a, b, a])).toEqual([a, b])
+        expect(Arrays.getUnique([a, { id: 1 }])).toHaveLength(2)
     })
 
     it('should handle mixed duplicate runs', () =>
-        expect(Arrays.unique([1, 1, 1, 2, 1])).toEqual([1, 2]))
+        expect(Arrays.getUnique([1, 1, 1, 2, 1])).toEqual([1, 2]))
 
     it('should deduplicate NaN (SameValueZero, unlike indexOf)', () =>
-        expect(Arrays.unique([NaN, NaN])).toEqual([NaN]))
+        expect(Arrays.getUnique([NaN, NaN])).toEqual([NaN]))
 
     it('should treat 0 and -0 as the same (SameValueZero)', () =>
-        expect(Arrays.unique([0, -0])).toEqual([0]))
+        expect(Arrays.getUnique([0, -0])).toEqual([0]))
 
     it('should preserve undefined and null as distinct elements', () =>
-        expect(Arrays.unique([undefined, undefined, null])).toEqual([undefined, null]))
+        expect(Arrays.getUnique([undefined, undefined, null])).toEqual([undefined, null]))
 
     it('should keep equal-looking values of different types distinct', () =>
-        expect(Arrays.unique([1, '1', true])).toEqual([1, '1', true]))
+        expect(Arrays.getUnique([1, '1', true])).toEqual([1, '1', true]))
 
     it('should preserve falsy values without coercion', () =>
-        expect(Arrays.unique([0, false, '', null, undefined])).toEqual([
+        expect(Arrays.getUnique([0, false, '', null, undefined])).toEqual([
             0,
             false,
             '',
@@ -217,9 +217,11 @@ describe('Arrays.chunk', () => {
         [6, 3],
         [10, 5],
     ])('should split %i items evenly into size-%i chunks', (length, size) => {
-        const input = Arrays.times(length, (index) => index + 1)
+        const input = Arrays.generate(length, (index) => index + 1)
         expect(Arrays.chunk(input, size)).toEqual(
-            Arrays.times(length / size, (index) => input.slice(index * size, index * size + size)),
+            Arrays.generate(length / size, (index) =>
+                input.slice(index * size, index * size + size),
+            ),
         )
     })
 
@@ -229,7 +231,7 @@ describe('Arrays.chunk', () => {
         [7, 3, [7]],
         [10, 3, [10]],
     ])('should keep a %i-length final chunk for %i items of size %i', (length, size, lastChunk) => {
-        const input = Arrays.times(length, (index) => index + 1)
+        const input = Arrays.generate(length, (index) => index + 1)
         const result = Arrays.chunk(input, size)
         expect(result[result.length - 1]).toEqual(lastChunk)
     })

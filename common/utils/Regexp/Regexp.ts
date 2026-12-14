@@ -10,6 +10,8 @@ export const Regexp = {
     ContactMessage: /^[a-zA-Z0-9,.!?()&£$*\\[\]:;@'"\-\s]*$/,
     /** Matches a value of digits and nothing else. */
     Digits: /^\d+$/,
+    /** One address: a local part, a single `@`, and a dotted domain. */
+    Email: /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,
     /** Matches a value that opens with an `http` or `https` scheme. */
     ExternalUrl: /^https?:\/\//,
     /** Matches one leading slash at the start of a value. */

@@ -21,6 +21,13 @@ import { StoryNav } from '../StoryNav'
 
 type RegionsProps = { path: string }
 
+/**
+ * The region story: every landmark element the library offers.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Regions path={path} />
+ */
 export const Regions = ({ path }: RegionsProps) => (
     <Screen
         title="tschiboka | Regions"

@@ -2,11 +2,9 @@ import { TableFilterConfig } from '@common-ux'
 import type { FilterConfig } from '@common-ux/Table/TableFilter'
 import type { Dictionary } from '@common-utils'
 
-const { text, select, date } = TableFilterConfig
-
 export const BreakdownTableFilters: Dictionary<FilterConfig> = {
-    path: text({ label: 'Path', placeholder: 'Filter by path...' }),
-    type: select({
+    path: TableFilterConfig.buildText({ label: 'Path', placeholder: 'Filter by path...' }),
+    type: TableFilterConfig.buildSelect({
         label: 'Type',
         options: [
             { label: 'Visit', value: 'visit' },
@@ -15,6 +13,6 @@ export const BreakdownTableFilters: Dictionary<FilterConfig> = {
             { label: 'Error', value: 'error' },
         ],
     }),
-    dateFrom: date({ label: 'From' }),
-    dateTo: date({ label: 'To' }),
+    dateFrom: TableFilterConfig.buildDate({ label: 'From' }),
+    dateTo: TableFilterConfig.buildDate({ label: 'To' }),
 }

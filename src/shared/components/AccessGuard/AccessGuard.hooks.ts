@@ -2,6 +2,11 @@ import { isArray } from '@common-utils'
 import { Session } from '@shared-context'
 import { AccessMap } from './AccessGuard.types'
 
+/**
+ * Reads the session into the capabilities and features a guard checks against.
+ *
+ * @returns the capability list, and the feature flags the session enables.
+ */
 const useAccess = (): AccessMap => {
     const { session } = Session.useContext()
     const { user, settings } = session || {}

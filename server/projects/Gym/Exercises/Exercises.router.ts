@@ -1,7 +1,8 @@
 ﻿import express from 'express'
-import { ApiMessage, ApiResponder } from '@common-utils'
+import { Server, ApiMessage } from '@common-utils'
 import { ExercisesService } from './Exercises.service'
-import { UsersAuth, UsersMiddleware } from '../../../App/Users'
+import { UsersAuth } from '../../../App/Users'
+import { AuthMiddleware } from '../../../App/Auth'
 import type {
     DeleteExerciseReq,
     DeleteExerciseRes,
@@ -13,31 +14,37 @@ import type {
     PostExerciseRes,
 } from './Exercises.types'
 
-const { auth, admin } = UsersMiddleware
-const router = express.Router()
-
-// Return canonical exercises plus the requesting user's own private exercises.
-router.get('/', [auth], async (req: GetExerciseReq, res: GetExercisesRes) => {
-    const user = await UsersAuth.user.getCurrent(req)
-    const exercises = await ExercisesService.listVisibleTo(user)
-    ApiResponder.ok(res, { exercises })
-})
-
-router.post('/', [auth, admin], async (req: PostExerciseReq, res: PostExerciseRes) => {
-    const exercise = await ExercisesService.create({ ...req.body, source: 'canonical' })
-    ApiResponder.created(res, exercise)
-})
-
-router.patch('/:id', [auth], async (req: PatchExerciseReq, res: PatchExerciseRes) => {
-    const user = await UsersAuth.user.getCurrent(req)
-    const exercise = await ExercisesService.update(req.params.id, req.body, user)
-    ApiResponder.ok(res, exercise)
-})
-
-router.delete('/:id', [auth], async (req: DeleteExerciseReq, res: DeleteExerciseRes) => {
-    const user = await UsersAuth.user.getCurrent(req)
-    await ExercisesService.remove(req.params.id, user)
-    ApiResponder.ok(res, { message: ApiMessage.deleted('exercise') })
-})
-
-export { router as ExercisesRouter }
+export const ExercisesRouter = express
+    .Router()
+    // Canonical exercises plus the user's own private ones.
+    .get('/', [AuthMiddleware.authenticate], async (req: GetExerciseReq, res: GetExercisesRes) => {
+        const user = await UsersAuth.user.getCurrent(req)
+        const exercises = await ExercisesService.listVisibleTo(user)
+        Server.ApiResponder.ok(res, { exercises })
+    })
+    .post(
+        '/',
+        [AuthMiddleware.authenticate, AuthMiddleware.authorise],
+        async (req: PostExerciseReq, res: PostExerciseRes) => {
+            const exercise = await ExercisesService.create({ ...req.body, source: 'canonical' })
+            Server.ApiResponder.created(res, exercise)
+        },
+    )
+    .patch(
+        '/:id',
+        [AuthMiddleware.authenticate],
+        async (req: PatchExerciseReq, res: PatchExerciseRes) => {
+            const user = await UsersAuth.user.getCurrent(req)
+            const exercise = await ExercisesService.update(req.params.id, req.body, user)
+            Server.ApiResponder.ok(res, exercise)
+        },
+    )
+    .delete(
+        '/:id',
+        [AuthMiddleware.authenticate],
+        async (req: DeleteExerciseReq, res: DeleteExerciseRes) => {
+            const user = await UsersAuth.user.getCurrent(req)
+            await ExercisesService.remove(req.params.id, user)
+            Server.ApiResponder.ok(res, { message: ApiMessage.deleted('exercise') })
+        },
+    )

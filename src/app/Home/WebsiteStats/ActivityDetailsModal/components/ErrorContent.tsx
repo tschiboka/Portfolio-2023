@@ -2,7 +2,13 @@ import { Box, Code, CodeText, Stack, Text } from '@common-ux'
 import { Field } from './Field'
 import type { ActivityErrorDetails } from '@common-types'
 
-/** The body an error row opens: what failed, and the stack when the log carries one. */
+/**
+ * The body an error row opens: what failed, and the stack when the log carries one.
+ *
+ * @param props - the error details the row carried.
+ * @example
+ * <ErrorContent details={details} />
+ */
 export const ErrorContent = ({ details }: { details: ActivityErrorDetails }) => (
     <Stack.Vertical gap="12">
         <Field label="Error">

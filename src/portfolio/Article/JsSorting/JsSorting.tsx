@@ -14,6 +14,13 @@ type JsSortingProps = {
     path: string
 }
 
+/**
+ * The sorting article: how JavaScript orders values, and where it surprises.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <JsSorting pageName="JavaScript Sorting" path={path} />
+ */
 export const JsSorting = ({ pageName, path }: JsSortingProps) => {
     const references = getReferenceList(path)
     return (

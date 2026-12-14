@@ -4,8 +4,6 @@ import { TableUtils } from '../Table.utils'
 import { Stack } from '../../Layout'
 import type { Dictionary } from '@common-utils'
 
-const { getCellContent } = TableUtils
-
 type ExpandedRowProps<TData extends Dictionary<ReactNode>, TContext> = {
     row: TData
     index: number
@@ -16,6 +14,15 @@ type ExpandedRowProps<TData extends Dictionary<ReactNode>, TContext> = {
     hasSelection: boolean
 }
 
+/**
+ * The detail one row opens, every column shown beside its own label.
+ *
+ * @template TData - the type each row holds.
+ * @template TContext - what a cell is given besides the row.
+ * @param props - the row, its columns, and how many columns the span covers.
+ * @example
+ * <ExpandedRow row={row} index={0} data={rows} columns={columns} colSpan={4} hasSelection />
+ */
 export const ExpandedRow = <TData extends Dictionary<ReactNode>, TContext>({
     row,
     index,
@@ -39,7 +46,7 @@ export const ExpandedRow = <TData extends Dictionary<ReactNode>, TContext>({
                             gap="8"
                         >
                             <dt>{col.header}</dt>
-                            <dd>{getCellContent({ col, row, index, data, context })}</dd>
+                            <dd>{TableUtils.getCellContent({ col, row, index, data, context })}</dd>
                         </Stack.Horizontal>
                     ))}
                 </Stack.Vertical>

@@ -7,7 +7,7 @@ import {
     TruthyMessage,
     TypeofMessage,
 } from './PredicateCase.constants.js'
-import { shapeOf } from './PredicateCase.utils.js'
+import { getShape } from './PredicateCase.utils.js'
 import { isNull } from '../../common/utils/Predicate/Predicate.js'
 import type { Rule } from 'eslint'
 import type { ExpressionLike } from './PredicateCase.types.js'
@@ -30,7 +30,7 @@ const Eslint = {
         },
         create(context) {
             const check = (node: Rule.Node): void => {
-                const shape = shapeOf(node as unknown as ExpressionLike)
+                const shape = getShape(node as unknown as ExpressionLike)
                 if (isNull(shape)) return
 
                 context.report({ message: MessageOf[shape], node })

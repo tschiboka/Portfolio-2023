@@ -26,6 +26,11 @@ typescriptRuleTester.run('single-local-type', Rules.Eslint.SingleLocalType9, {
             code: 'export const answer = () => 42',
         },
         {
+            name: 'should leave a types file alone, which is the home itself',
+            filename: 'C:/project/src/app/Login/Login.types.ts',
+            code: 'export type LoginFormProps = { email: string }',
+        },
+        {
             name: 'should accept an exported props type above its component',
             code: 'export type LoginFormProps = { email: string }\nexport const LoginForm = (props: LoginFormProps) => props.email',
         },

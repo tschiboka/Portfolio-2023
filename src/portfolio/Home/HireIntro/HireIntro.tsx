@@ -5,40 +5,16 @@ import { FiDownload } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Paths } from '@common-utils'
 import { Button, Heading, Paragraph, Table, Stack } from '@common-ux'
-import type { TableColumns } from '@common-ux'
-import type { Skill } from './HireIntro.types'
+import { HireIntroColumns } from './HireIntro.columns'
+import { HireIntroData } from './HireIntro.data'
 import './HireIntro.scss'
 
-const skills: Skill[] = [
-    {
-        area: 'Frontend',
-        technology: 'React',
-        focus: 'Hooks, state management, component architecture',
-    },
-    {
-        area: 'Frontend',
-        technology: 'TypeScript',
-        focus: 'Strict typing, generics, advanced patterns',
-    },
-    { area: 'Frontend', technology: 'JavaScript', focus: 'ES6+, async patterns' },
-    { area: 'Frontend', technology: 'HTML & CSS', focus: 'Semantic HTML, responsive design' },
-    { area: 'Frontend', technology: 'Sass', focus: 'Legacy / partial usage' },
-    { area: 'Backend', technology: 'Node.js', focus: 'Server-side JavaScript' },
-    { area: 'Backend', technology: 'C#', focus: 'Foundational' },
-    { area: 'Backend', technology: 'Python', focus: 'Foundational' },
-    { area: 'Testing', technology: 'Jest', focus: 'Unit & integration testing' },
-    { area: 'Testing', technology: 'React Testing Library', focus: 'Component testing' },
-    { area: 'Testing', technology: 'MSW', focus: 'API mocking' },
-    { area: 'Mobile', technology: 'React Native', focus: 'Cross-platform development' },
-    { area: 'Databases', technology: 'MongoDB', focus: 'NoSQL document store' },
-]
-
-const skillColumns: TableColumns<Skill> = [
-    { header: 'Area', accessor: 'area' },
-    { header: 'Technology', accessor: 'technology' },
-    { header: 'Focus', accessor: 'focus' },
-]
-
+/**
+ * The home page's pitch: what he is available for, and how to reach him.
+ *
+ * @example
+ * <HireIntro />
+ */
 export const HireIntro = () => (
     <>
         <Paragraph className="delay-0 anim-fade-from-left">
@@ -66,7 +42,11 @@ export const HireIntro = () => (
             early-stage learning.
         </Paragraph>
         <Heading as="h2">Skills</Heading>
-        <Table data={skills} columns={skillColumns} ariaLabel="Skills and technologies" />
+        <Table
+            data={HireIntroData.skills}
+            columns={HireIntroColumns}
+            ariaLabel="Skills and technologies"
+        />
         <Heading as="h2">Continuous development</Heading>
         <Paragraph>
             I continuously refine my skills through real-world engineering work and focused

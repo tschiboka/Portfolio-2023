@@ -20,6 +20,9 @@ import { Project } from '.'
 import type { PillColor } from '@common-ux'
 import type { Technology } from './Projects.types'
 
+/**
+ * Every project the portfolio shows, with the badges and the links each carries.
+ */
 const projects: Project[] = [
     {
         title: 'Word Duel Arena',
@@ -355,6 +358,9 @@ const projects: Project[] = [
     },
 ]
 
+/**
+ * The technologies a badge can name, and the group each one belongs to.
+ */
 const technologies: Technology[] = [
     {
         name: 'HTML',
@@ -472,9 +478,21 @@ const technologies: Technology[] = [
     },
 ]
 
+/**
+ * The technology a badge names.
+ *
+ * @param technology - the name to find, in any case.
+ * @returns the technology it names, where the list holds one.
+ */
 const getTechnologies = (technology: string) =>
     technologies.find((tech) => Strings.equalIgnoreCase(tech.name, technology))
 
+/**
+ * The pill colour a badge is drawn in.
+ *
+ * @param str - the badge's name.
+ * @returns the colour, or `gray` where the name states none.
+ */
 function getColourName(str: string): PillColor {
     switch (str.toLowerCase()) {
         case 'html':
@@ -530,8 +548,20 @@ function getColourName(str: string): PillColor {
     }
 }
 
+/**
+ * Every project the portfolio shows.
+ *
+ * @returns them, as the list declares them.
+ */
 const getProjects = () => projects
 
+/**
+ * The projects of one kind.
+ *
+ * @param by - the kind to keep.
+ * @param projects - the list to filter.
+ * @returns the projects of that kind, or all of them where the kind names none.
+ */
 const filterProjects = (by: string, projects: Project[] = getProjects()) => {
     if (by === 'featured') return projects.filter((project) => project.type === 'featured')
     if (by === 'inProgress') return projects.filter((project) => project.type === 'inProgress')

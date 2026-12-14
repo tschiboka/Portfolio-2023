@@ -1,4 +1,4 @@
-import { apiPathBuilder, Paths, getURL } from '..'
+import { buildApiPath, Paths, getURL } from '..'
 import { isString } from '../../Predicate'
 import type { PathKey } from '..'
 import type { Dictionary } from '../../Generics'
@@ -53,6 +53,7 @@ describe('Paths', () => {
             Schedule: 'api/schedule',
             Breakdowns: 'api/breakdowns',
             Activity: 'api/activity',
+            Sandbox: 'api/sandbox',
         }))
 
     it('should have Projects endpoints with all keys', () =>
@@ -80,20 +81,20 @@ describe('Paths', () => {
         Object.values(Paths.Server.Projects).forEach((value) => expect(value).toBeTruthy()))
 })
 
-describe('apiPathBuilder', () => {
+describe('buildApiPath', () => {
     it.each(Object.keys(Paths.Server.Api))('should build the API path for %s', (key) => {
-        const result = apiPathBuilder(key as PathKey)
+        const result = buildApiPath(key as PathKey)
         expect(result).toMatch(
             new RegExp(`${Paths.Server.Api[key as keyof typeof Paths.Server.Api]}$`),
         )
     })
 
     it.each(Object.keys(Paths.Server.Projects))('should build the project path for %s', (key) => {
-        const result = apiPathBuilder(key as PathKey, 'Projects')
+        const result = buildApiPath(key as PathKey, 'Projects')
         expect(result).toMatch(
             new RegExp(`${Paths.Server.Projects[key as keyof typeof Paths.Server.Projects]}$`),
         )
     })
 
-    it('should prepend the base URL', () => expect(apiPathBuilder('Login')).toMatch(/^https?:\/\//))
+    it('should prepend the base URL', () => expect(buildApiPath('Login')).toMatch(/^https?:\/\//))
 })

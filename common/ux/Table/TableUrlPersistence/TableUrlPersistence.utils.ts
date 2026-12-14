@@ -2,15 +2,22 @@ import { Objects } from '@common-utils'
 import type { Dictionary } from '@common-utils'
 import type { TableState } from '../Table.hooks.types'
 
-/** Structural equality for a `TableState`. Filter values are primitives, so a shallow compare
- * plus the sorting/paging fields is sufficient. Used to tell a URL-derived state from the state
- * this table last persisted (i.e. to recognise our own persist echo). */
-const statesEqual = <TFilters extends Dictionary>(
+/**
+ * Whether two table states would send the same request. Filter values are primitives, so a shallow
+ * compare plus the sorting and paging fields is enough — used to tell a URL-derived state from the
+ * state this table last persisted, and so to recognise its own echo.
+ *
+ * @template TFilters - the filter shape the table declares.
+ * @param a - the state as it stands.
+ * @param b - the state it is compared with.
+ * @returns whether nothing that matters has changed.
+ */
+const compareStates = <TFilters extends Dictionary>(
     a: TableState<TFilters>,
     b: TableState<TFilters>,
 ): boolean =>
-    Objects.shallowEqual(a.pagination, b.pagination) &&
-    Objects.shallowEqual(a.sorting, b.sorting) &&
-    Objects.shallowEqual(a.filters, b.filters)
+    Objects.isShallowEqual(a.pagination, b.pagination) &&
+    Objects.isShallowEqual(a.sorting, b.sorting) &&
+    Objects.isShallowEqual(a.filters, b.filters)
 
-export const TableUrlPersistenceUtils = { statesEqual }
+export const TableUrlPersistenceUtils = { compareStates }

@@ -1,1 +1,2 @@
-export { RadioAccessor, Radio } from './Radio'
+export { Radio } from './Radio'
+export { RadioAccessor } from './Radio.accessor'

@@ -1,4 +1,4 @@
-﻿import { ApiMessage, ApiResponder, hasLength } from '@common-utils'
+﻿import { Server, ApiMessage, hasLength } from '@common-utils'
 import { MessageRepository } from './Message.repository'
 import { MessageSchema } from './Message.schema'
 import { MessageUtils } from './Message.utils'
@@ -10,7 +10,7 @@ export const MessageService = {
     create: async (input: PostMessageRequest): Promise<PostMessageResponse> => {
         const { name, email, phone, message } = input
         const { error } = MessageSchema.validate(input)
-        if (error) throw ApiResponder.badRequest(error)
+        if (error) throw Server.ApiResponder.badRequest(error)
 
         const entry = MessageRepository.create({
             name,

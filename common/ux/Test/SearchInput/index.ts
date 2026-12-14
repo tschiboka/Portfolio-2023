@@ -1,1 +1,2 @@
-export { SearchAccessor, SearchInput } from './SearchInput'
+export { SearchInput } from './SearchInput'
+export { SearchInputAccessor } from './SearchInput.accessor'

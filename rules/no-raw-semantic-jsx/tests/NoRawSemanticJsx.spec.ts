@@ -1,7 +1,7 @@
 import { ErrorMessage, Rules } from '../NoRawSemanticJsx.rules'
 import { ruleTester } from '../../config'
 
-const messageFor = (detail: string) => [ErrorMessage, detail].join(' ')
+const getMessageFor = (detail: string) => [ErrorMessage, detail].join(' ')
 
 ruleTester.run('no-raw-semantic-jsx', Rules.Eslint.NoRawSemanticJsx9, {
     valid: [
@@ -47,137 +47,137 @@ ruleTester.run('no-raw-semantic-jsx', Rules.Eslint.NoRawSemanticJsx9, {
             code: '<div>\n<h1 /><h2 /><h3 /><h4 /><h5 /><h6 />\n</div>',
             filename: 'a.tsx',
             errors: Array.from({ length: 6 }, (_, index) => ({
-                message: messageFor(`Use Heading instead of h${index + 1}.`),
+                message: getMessageFor(`Use Heading instead of h${index + 1}.`),
             })),
         },
         {
             name: 'should throw for a paragraph',
             code: '<p />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Paragraph instead of p.') }],
+            errors: [{ message: getMessageFor('Use Paragraph instead of p.') }],
         },
         {
             name: 'should throw for a caption',
             code: '<small />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Caption instead of small.') }],
+            errors: [{ message: getMessageFor('Use Caption instead of small.') }],
         },
         {
             name: 'should throw for code text',
             code: '<code />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use CodeText instead of code.') }],
+            errors: [{ message: getMessageFor('Use CodeText instead of code.') }],
         },
         {
             name: 'should throw for a block quote',
             code: '<blockquote />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use BlockQuote instead of blockquote.') }],
+            errors: [{ message: getMessageFor('Use BlockQuote instead of blockquote.') }],
         },
         {
             name: 'should throw for an unordered list',
             code: '<ul />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use List instead of ul.') }],
+            errors: [{ message: getMessageFor('Use List instead of ul.') }],
         },
         {
             name: 'should throw for an ordered list',
             code: '<ol />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use List instead of ol.') }],
+            errors: [{ message: getMessageFor('Use List instead of ol.') }],
         },
         {
             name: 'should throw for an anchor',
             code: '<a />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Link instead of a.') }],
+            errors: [{ message: getMessageFor('Use Link instead of a.') }],
         },
         {
             name: 'should throw for a table',
             code: '<table />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Table instead of table.') }],
+            errors: [{ message: getMessageFor('Use Table instead of table.') }],
         },
         {
             name: 'should throw for a figure',
             code: '<figure />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Figure instead of figure.') }],
+            errors: [{ message: getMessageFor('Use Figure instead of figure.') }],
         },
         {
             name: 'should throw for a dialog',
             code: '<dialog />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Dialog instead of dialog.') }],
+            errors: [{ message: getMessageFor('Use Dialog instead of dialog.') }],
         },
         {
             name: 'should throw for a form element',
             code: '<form />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Form instead of form.') }],
+            errors: [{ message: getMessageFor('Use Form instead of form.') }],
         },
         {
             name: 'should throw for a label',
             code: '<label />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Form.Label instead of label.') }],
+            errors: [{ message: getMessageFor('Use Form.Label instead of label.') }],
         },
         {
             name: 'should throw for an input',
             code: '<input />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Form.Input instead of input.') }],
+            errors: [{ message: getMessageFor('Use Form.Input instead of input.') }],
         },
         {
             name: 'should throw for a textarea',
             code: '<textarea />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Form.TextArea instead of textarea.') }],
+            errors: [{ message: getMessageFor('Use Form.TextArea instead of textarea.') }],
         },
         {
             name: 'should throw for a button',
             code: '<button />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Form.Button instead of button.') }],
+            errors: [{ message: getMessageFor('Use Form.Button instead of button.') }],
         },
         {
             name: 'should throw for a fieldset',
             code: '<fieldset />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Form.Fieldset instead of fieldset.') }],
+            errors: [{ message: getMessageFor('Use Form.Fieldset instead of fieldset.') }],
         },
         {
             name: 'should throw for a header',
             code: '<header />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Header instead of header.') }],
+            errors: [{ message: getMessageFor('Use Header instead of header.') }],
         },
         {
             name: 'should throw for a main element',
             code: '<main />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Main instead of main.') }],
+            errors: [{ message: getMessageFor('Use Main instead of main.') }],
         },
         {
             name: 'should throw for an aside',
             code: '<aside />',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Sidebar instead of aside.') }],
+            errors: [{ message: getMessageFor('Use Sidebar instead of aside.') }],
         },
         {
             name: 'should throw once per element, not once per nesting',
             code: '<div>\n<h1 />\n<p />\n</div>',
             filename: 'a.tsx',
             errors: [
-                { message: messageFor('Use Heading instead of h1.') },
-                { message: messageFor('Use Paragraph instead of p.') },
+                { message: getMessageFor('Use Heading instead of h1.') },
+                { message: getMessageFor('Use Paragraph instead of p.') },
             ],
         },
         {
             name: 'should throw for an element with attributes and children',
             code: '<p id="a">\n    text\n</p>',
             filename: 'a.tsx',
-            errors: [{ message: messageFor('Use Paragraph instead of p.') }],
+            errors: [{ message: getMessageFor('Use Paragraph instead of p.') }],
         },
     ],
 })

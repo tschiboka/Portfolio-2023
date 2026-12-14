@@ -7,8 +7,8 @@ import {
 import {
     isGroupName,
     isLeafName,
-    propertyNameOf,
-    queriesObjectOf,
+    getPropertyName,
+    getQueriesObject,
 } from './QueriesExportShape.utils.js'
 import { isNull } from '../../common/utils/Predicate/Predicate.js'
 import type { Node, ObjectExpression, Property } from 'estree'
@@ -29,14 +29,14 @@ const Eslint = {
                     if (property.value.type === 'ObjectExpression')
                         return report(property, NestingMessage)
 
-                    const name = propertyNameOf(property)
+                    const name = getPropertyName(property)
                     if (isNull(name) || isLeafName(name)) return
 
                     report(property, LeafKeyMessage)
                 })
 
             const checkProperty = (property: Property): void => {
-                const name = propertyNameOf(property)
+                const name = getPropertyName(property)
                 if (isNull(name)) return
 
                 if (property.value.type === 'ObjectExpression') {
@@ -49,7 +49,7 @@ const Eslint = {
 
             return {
                 ExportNamedDeclaration(node) {
-                    const object = queriesObjectOf(node)
+                    const object = getQueriesObject(node)
                     if (isNull(object)) return
 
                     object.properties.forEach((property) => {

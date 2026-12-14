@@ -39,41 +39,41 @@ describe('Objects.pick', () => {
         expect(Objects.pick({ a: 1 }, ['missing', 'a'])).toEqual({ a: 1 }))
 })
 
-describe('Objects.shallowEqual', () => {
+describe('Objects.isShallowEqual', () => {
     it('should be true for identical objects', () =>
-        expect(Objects.shallowEqual({ a: 1, b: 'x' }, { a: 1, b: 'x' })).toBe(true))
+        expect(Objects.isShallowEqual({ a: 1, b: 'x' }, { a: 1, b: 'x' })).toBe(true))
 
     it('should be true for two empty objects', () =>
-        expect(Objects.shallowEqual({}, {})).toBe(true))
+        expect(Objects.isShallowEqual({}, {})).toBe(true))
 
     it('should be false when a value differs', () =>
-        expect(Objects.shallowEqual({ a: 1, b: 2 }, { a: 1, b: 3 })).toBe(false))
+        expect(Objects.isShallowEqual({ a: 1, b: 2 }, { a: 1, b: 3 })).toBe(false))
 
     it('should be false when key counts differ (extra key on one side)', () => {
-        expect(Objects.shallowEqual({ a: 1 }, { a: 1, b: 2 })).toBe(false)
-        expect(Objects.shallowEqual({ a: 1, b: 2 }, { a: 1 })).toBe(false)
+        expect(Objects.isShallowEqual({ a: 1 }, { a: 1, b: 2 })).toBe(false)
+        expect(Objects.isShallowEqual({ a: 1, b: 2 }, { a: 1 })).toBe(false)
     })
 
     it('should compare primitive values only (no deep traversal)', () =>
-        expect(Objects.shallowEqual({ a: [1, 2] }, { a: [1, 2] })).toBe(false))
+        expect(Objects.isShallowEqual({ a: [1, 2] }, { a: [1, 2] })).toBe(false))
 
     it('should be true regardless of key insertion order', () =>
-        expect(Objects.shallowEqual({ a: 1, b: 2 }, { b: 2, a: 1 })).toBe(true))
+        expect(Objects.isShallowEqual({ a: 1, b: 2 }, { b: 2, a: 1 })).toBe(true))
 
     it('should be true for equal undefined values', () =>
-        expect(Objects.shallowEqual({ a: undefined }, { a: undefined })).toBe(true))
+        expect(Objects.isShallowEqual({ a: undefined }, { a: undefined })).toBe(true))
 
     it('should be false for undefined vs a defined value', () =>
-        expect(Objects.shallowEqual({ a: undefined }, { a: 1 })).toBe(false))
+        expect(Objects.isShallowEqual({ a: undefined }, { a: 1 })).toBe(false))
 
     it('should be false for null vs undefined', () =>
-        expect(Objects.shallowEqual({ a: null }, { a: undefined })).toBe(false))
+        expect(Objects.isShallowEqual({ a: null }, { a: undefined })).toBe(false))
 
     it('should be false for falsy-but-unequal values (false vs 0)', () =>
-        expect(Objects.shallowEqual({ a: false }, { a: 0 })).toBe(false))
+        expect(Objects.isShallowEqual({ a: false }, { a: 0 })).toBe(false))
 
     it('should be false for NaN values (NaN !== NaN)', () =>
-        expect(Objects.shallowEqual({ a: NaN }, { a: NaN })).toBe(false))
+        expect(Objects.isShallowEqual({ a: NaN }, { a: NaN })).toBe(false))
 })
 
 describe('Objects.tryParse', () => {

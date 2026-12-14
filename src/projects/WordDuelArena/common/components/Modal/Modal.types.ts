@@ -16,3 +16,8 @@ export type ModalAction = {
     onClick: VoidFunction
     disabled?: boolean
 }
+
+export type ModalProps = {
+    modal: ModalState
+    onClose: VoidFunction
+}

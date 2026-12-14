@@ -1,1 +1,2 @@
-export { ToggleAccessor, Toggle } from './Toggle'
+export { Toggle } from './Toggle'
+export { ToggleAccessor } from './Toggle.accessor'

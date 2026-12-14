@@ -4,6 +4,12 @@ import { Paths } from '@common-utils'
 import { Heading, Link, Paragraph } from '@common-ux'
 import './MessageAcknowledgement.scss'
 
+/**
+ * The note a sent message is answered with.
+ *
+ * @example
+ * <MessageAcknowledgement />
+ */
 export const MessageAcknowledgement = () => (
     <div className="MessageAcknowledgement">
         <img src={thumbsupImg} alt="Thumbs Up" />

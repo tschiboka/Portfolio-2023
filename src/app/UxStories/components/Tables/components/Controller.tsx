@@ -1,3 +1,4 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Table, Code, CodeText, Heading, Paragraph, Section } from '@common-ux'
 import { Functions } from '@common-utils'
 import { TablesCode } from '../Tables.code'
@@ -6,8 +7,12 @@ import { TablesMocks } from '../Tables.mocks'
 import { ControllerSingleDemo, ControllerNamedDemo, ControllerOffDemo } from '../Tables.demos'
 import type { Row } from '../Tables.types'
 
-const { rows } = TablesMocks
-
+/**
+ * The table story for the controller its rows and pages are driven from.
+ *
+ * @example
+ * <Controller />
+ */
 export const Controller = () => (
     <>
         <Heading as="h2" id="controller">
@@ -37,7 +42,7 @@ export const Controller = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Controller demo"
-                data={rows.slice(0, TablesConstants.previewRows)}
+                data={TablesMocks.rows.slice(0, TablesConstants.previewRows)}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },

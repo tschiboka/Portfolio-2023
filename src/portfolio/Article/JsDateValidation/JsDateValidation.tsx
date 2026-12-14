@@ -12,6 +12,13 @@ type JsDateValidationProps = {
     path: string
 }
 
+/**
+ * The date validation article: checking dates by hand in JavaScript.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <JsDateValidation pageName="JS Date Validation" path={path} />
+ */
 export const JsDateValidation = ({ pageName, path }: JsDateValidationProps) => {
     const references = getReferenceList(path)
     return (

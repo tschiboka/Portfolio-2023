@@ -1,6 +1,6 @@
 import { Strings } from '../../Strings'
 
-/* Canonical FE wording — mirrors the BE ApiMessage. Grammar first, tone second. */
+/** Canonical FE wording — mirrors the BE ApiMessage. Grammar first, tone second. */
 export const ClientMessage = {
     Success: {
         Created: (r: string) => `${Strings.capitalise(r)} created`,

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { HttpStatus } from '@common-utils'
+import { Server } from '@common-utils'
 import { UsersMocks } from './Users.mocks'
 import { UsersTestUtils } from './Users.spec.utils'
 import { UsersService } from '../Users.service'
@@ -28,7 +28,7 @@ describe('UsersService', () => {
             await ServerTest.Set.user({ email: 'spare@example.com' })
             await ServerTest.Expect.refused(
                 UsersService.register(UsersMocks.registration.build()),
-                HttpStatus.CONFLICT,
+                Server.HttpStatus.CONFLICT,
             )
         })
 
@@ -36,7 +36,7 @@ describe('UsersService', () => {
             await ServerTest.Set.user({ userName: 'spare-user' })
             await ServerTest.Expect.refused(
                 UsersService.register(UsersMocks.registration.build()),
-                HttpStatus.CONFLICT,
+                Server.HttpStatus.CONFLICT,
             )
         })
 
@@ -46,14 +46,14 @@ describe('UsersService', () => {
 
             await ServerTest.Expect.refused(
                 UsersService.register(UsersMocks.newcomer.build()),
-                HttpStatus.FORBIDDEN,
+                Server.HttpStatus.FORBIDDEN,
             )
         })
 
         it('should reject an invalid payload before writing anything', async () => {
             await ServerTest.Expect.refused(
                 UsersService.register(UsersMocks.invalidEmail.build()),
-                HttpStatus.BAD_REQUEST,
+                Server.HttpStatus.BAD_REQUEST,
             )
 
             expect(await TokenModel.countDocuments()).toBe(0)
@@ -62,7 +62,9 @@ describe('UsersService', () => {
 
     describe('confirm', () => {
         it('should create an active, verified user and remove the token', async () => {
-            const token = await UsersTestUtils.storedToken(UsersMocks.registrationToken.build())
+            const token = await UsersTestUtils.buildStoredToken(
+                UsersMocks.registrationToken.build(),
+            )
             const result = await UsersService.confirm({ token })
             const user = await UsersModel.findOne({
                 email: UsersMocks.registrationToken.build().email,
@@ -75,14 +77,21 @@ describe('UsersService', () => {
         })
 
         it('should answer 404 for a token it has already consumed', async () => {
-            const token = await UsersTestUtils.storedToken(UsersMocks.registrationToken.build())
+            const token = await UsersTestUtils.buildStoredToken(
+                UsersMocks.registrationToken.build(),
+            )
 
             await UsersService.confirm({ token })
-            await ServerTest.Expect.refused(UsersService.confirm({ token }), HttpStatus.NOT_FOUND)
+            await ServerTest.Expect.refused(
+                UsersService.confirm({ token }),
+                Server.HttpStatus.NOT_FOUND,
+            )
         })
 
         it('should let exactly one of two concurrent calls through', async () => {
-            const token = await UsersTestUtils.storedToken(UsersMocks.registrationToken.build())
+            const token = await UsersTestUtils.buildStoredToken(
+                UsersMocks.registrationToken.build(),
+            )
 
             const outcomes = await Promise.allSettled([
                 UsersService.confirm({ token }),
@@ -94,31 +103,43 @@ describe('UsersService', () => {
                 'rejected',
             ])
             expect(outcomes.filter((outcome) => outcome.status === 'rejected')).toMatchObject([
-                { reason: { status: HttpStatus.NOT_FOUND } },
+                { reason: { status: Server.HttpStatus.NOT_FOUND } },
             ])
             expect(await UsersModel.countDocuments()).toBe(1)
         })
 
         it('should answer 409 when the confirmed user name is already taken', async () => {
             await ServerTest.Set.user({ email: 'spare@example.com' })
-            const token = await UsersTestUtils.storedToken(UsersMocks.registrationToken.build())
+            const token = await UsersTestUtils.buildStoredToken(
+                UsersMocks.registrationToken.build(),
+            )
 
-            await ServerTest.Expect.refused(UsersService.confirm({ token }), HttpStatus.CONFLICT)
+            await ServerTest.Expect.refused(
+                UsersService.confirm({ token }),
+                Server.HttpStatus.CONFLICT,
+            )
             expect(await UsersModel.countDocuments()).toBe(1)
         })
 
         it('should answer a client error for a tampered token', async () => {
-            const token = await UsersTestUtils.storedToken(UsersMocks.registrationToken.build())
+            const token = await UsersTestUtils.buildStoredToken(
+                UsersMocks.registrationToken.build(),
+            )
 
             await ServerTest.Expect.refused(
                 UsersService.confirm({ token: token.slice(0, -1) }),
-                HttpStatus.NOT_FOUND,
+                Server.HttpStatus.NOT_FOUND,
             )
         })
 
         it('should answer a client error for an expired token', async () => {
-            const token = await UsersTestUtils.expiredToken(UsersMocks.registrationToken.build())
-            await ServerTest.Expect.refused(UsersService.confirm({ token }), HttpStatus.BAD_REQUEST)
+            const token = await UsersTestUtils.buildExpiredToken(
+                UsersMocks.registrationToken.build(),
+            )
+            await ServerTest.Expect.refused(
+                UsersService.confirm({ token }),
+                Server.HttpStatus.BAD_REQUEST,
+            )
         })
     })
 })

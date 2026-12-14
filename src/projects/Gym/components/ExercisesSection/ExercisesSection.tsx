@@ -7,6 +7,13 @@ import { GymQueries } from '../../Gym.queries'
 
 type ExercisesSectionProps = { exercises: GymExerciseResource[] }
 
+/**
+ * The exercises themselves, listed by the muscle group they belong to.
+ *
+ * @param props - the exercises to list.
+ * @example
+ * <ExercisesSection exercises={exercises} />
+ */
 export const ExercisesSection = ({ exercises }: ExercisesSectionProps) => {
     const { data: difficultyData, ...difficultyResponse } = GymQueries.Difficulty.useGet()
     const { data: equipmentData, ...equipmentResponse } = GymQueries.Equipment.useGet()

@@ -1,30 +1,11 @@
 import { Const } from '@common-ux'
-import type { CSSProperties } from 'react'
+import { BreakdownPreviewConstants } from './BreakdownPreview.constants'
 
 /**
  * Preview shell — mirrors the project's dark-theme design.
- * Every element has explicit color + background so the preview
+ * Every element has explicit colour + background, so the preview
  * looks correct regardless of system or page theme.
  */
-
-const tableTh: CSSProperties = {
-    padding: `${Const.Spacing[8]}px 0`,
-    textAlign: 'left',
-    fontWeight: 700,
-    color: Const.Color.White[4],
-    borderBottom: `1px solid ${Const.Color.Black[3]}`,
-    fontVariant: 'small-caps',
-    background: 'transparent',
-}
-
-const tableTd: CSSProperties = {
-    padding: `${Const.Spacing[8]}px 0`,
-    borderBottom: `1px solid ${Const.Color.Black[2]}`,
-    color: Const.Color.White[2],
-    fontWeight: 300,
-    background: 'transparent',
-}
-
 export const BreakdownPreviewStyles = {
     shell: {
         fontFamily: 'Roboto, Arial, Helvetica, sans-serif',
@@ -120,20 +101,20 @@ export const BreakdownPreviewStyles = {
             color: Const.Color.White[2],
             background: 'transparent',
         },
-        th: tableTh,
+        th: BreakdownPreviewConstants.tableTh,
         thRight: {
-            ...tableTh,
+            ...BreakdownPreviewConstants.tableTh,
             textAlign: 'right',
         },
-        td: tableTd,
+        td: BreakdownPreviewConstants.tableTd,
         tdRight: {
-            ...tableTd,
+            ...BreakdownPreviewConstants.tableTd,
             textAlign: 'right',
             fontWeight: 700,
             color: Const.Color.White[1],
         },
         tdTotal: {
-            ...tableTd,
+            ...BreakdownPreviewConstants.tableTd,
             textAlign: 'right',
             color: Const.Color.White[4],
         },

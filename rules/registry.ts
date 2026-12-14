@@ -34,6 +34,9 @@ import { registrar as noInterfaceRegistrar } from './no-interface/NoInterface.re
 import { registrar as regexpRegistryRegistrar } from './regexp-registry/RegexpRegistry.registrar.js'
 import { registrar as matchingSpecRegistrar } from './matching-spec/MatchingSpec.registrar.js'
 import { registrar as noDeepImportRegistrar } from './no-deep-import/NoDeepImport.registrar.js'
+import { registrar as verbFirstNameRegistrar } from './verb-first-name/VerbFirstName.registrar.js'
+import { registrar as roleFileFlowRegistrar } from './role-file-flow/RoleFileFlow.registrar.js'
+import { registrar as roleCommentRegistrar } from './role-comment/RoleComment.registrar.js'
 import { withPrefixedReports } from './prefixReports.js'
 import { RuleRegistrar } from './types.js'
 
@@ -74,4 +77,7 @@ export const RuleRegistry: RuleRegistrar[] = [
     regexpRegistryRegistrar,
     matchingSpecRegistrar,
     noDeepImportRegistrar,
+    verbFirstNameRegistrar,
+    roleFileFlowRegistrar,
+    roleCommentRegistrar,
 ].map(withPrefixedReports)

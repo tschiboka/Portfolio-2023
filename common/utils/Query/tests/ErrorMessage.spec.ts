@@ -1,25 +1,25 @@
 import { ErrorMessageTestUtils } from './ErrorMessage.spec.utils'
-import { errorMessage } from '..'
+import { Query } from '..'
 
-const { FALLBACK, axiosError } = ErrorMessageTestUtils
+const { FALLBACK, buildAxiosError } = ErrorMessageTestUtils
 
-describe('errorMessage', () => {
+describe('getErrorMessage', () => {
     it('should return the server message when the response carries one', () =>
-        expect(errorMessage(axiosError({ message: 'Token expired' }), FALLBACK)).toBe(
+        expect(Query.getErrorMessage(buildAxiosError({ message: 'Token expired' }), FALLBACK)).toBe(
             'Token expired',
         ))
 
     it('should return the fallback when the server sends no message', () =>
-        expect(errorMessage(axiosError({}), FALLBACK)).toBe(FALLBACK))
+        expect(Query.getErrorMessage(buildAxiosError({}), FALLBACK)).toBe(FALLBACK))
 
     it('should return the fallback when the response body is missing', () =>
-        expect(errorMessage(axiosError(), FALLBACK)).toBe(FALLBACK))
+        expect(Query.getErrorMessage(buildAxiosError(), FALLBACK)).toBe(FALLBACK))
 
     it('should prefer the server message over the fallback', () =>
-        expect(errorMessage(axiosError({ message: 'Server wins' }), 'Fallback loses')).toBe(
-            'Server wins',
-        ))
+        expect(
+            Query.getErrorMessage(buildAxiosError({ message: 'Server wins' }), 'Fallback loses'),
+        ).toBe('Server wins'))
 
     it('should return the empty server message rather than the fallback', () =>
-        expect(errorMessage(axiosError({ message: '' }), FALLBACK)).toBe(''))
+        expect(Query.getErrorMessage(buildAxiosError({ message: '' }), FALLBACK)).toBe(''))
 })

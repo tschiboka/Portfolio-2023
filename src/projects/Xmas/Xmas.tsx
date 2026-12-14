@@ -13,6 +13,13 @@ import { XmasTransformers } from './Xmas.transformers'
 import { LogoutHooks } from '../../app'
 import './Xmas.styles.scss'
 
+/**
+ * The advent page: the candles, the wall of messages, and the form that adds one.
+ *
+ * @param props - the page the router rendered.
+ * @example
+ * <Xmas />
+ */
 export const Xmas = () => {
     const { user } = Session.useContext().session || {}
 

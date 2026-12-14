@@ -4,13 +4,14 @@ import { AppConstants } from './App.constants'
 import { AppUtils } from './App.utils'
 import { AppContext } from './App.context'
 import type { ReactNode } from 'react'
-import type { AppContextValues, LocalStorage } from './App.types'
+import type { AppContextValues, AppProviderProps, LocalStorage } from './App.types'
 
-type AppProviderProps = {
-    children: ReactNode
-    initialState?: Partial<AppContextValues>
-}
-
+/**
+ * Holds the app's UI state: the theme, which menu is open, and what the overlay shows.
+ *
+ * @param props - the tree the provider wraps, and the state it may start from.
+ * @returns the context provider, holding that state and its setters.
+ */
 export const AppProvider = ({ children, initialState }: AppProviderProps) => {
     const [themeMode, setThemeMode] = useState(initialState?.themeMode ?? AppUtils.getTheme())
     const [mainMenuVisible, setMainMenuVisible] = useState(initialState?.mainMenuVisible ?? true)

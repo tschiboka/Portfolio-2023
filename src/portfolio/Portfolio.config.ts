@@ -24,6 +24,7 @@ import { Clock } from './Clock'
 import type { Dictionary } from '@common-utils'
 import type { PortfolioRouteConfig } from './Portfolio.types'
 
+// Every portfolio route: its path, the component it renders, and the props it takes.
 export const PortfolioConfig: Dictionary<PortfolioRouteConfig> = {
     Home: {
         path: Paths.Client.Portfolio.Home,

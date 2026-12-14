@@ -8,6 +8,14 @@ type UseConfigProps = {
     enterFullScreen: VoidFunction
 }
 
+/**
+ * The overlay the session's state calls for: its title, its kind, and the buttons that reach the socket.
+ *
+ * @param mode - which overlay is showing.
+ * @param message - the error or result text, where the mode carries one.
+ * @param enterFullScreen - the full-screen request its buttons make.
+ * @returns the config the overlay renders from.
+ */
 const useConfig = ({ mode, message, enterFullScreen }: UseConfigProps) => {
     const { connect } = SessionWebSocketHooks.useContext()
 

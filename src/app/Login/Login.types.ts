@@ -1,1 +1,4 @@
-export type { PostLoginRequest as LoginFormData } from '@common-types'
+export type LoginFormData = {
+    email: string
+    password: string
+}

@@ -1,14 +1,15 @@
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { useState } from 'react'
 import { Form, Heading, LoadingIndicator, Main, Section, Spacer } from '@common-ux'
 import { Screen } from '@shared-components/Screen/Screen'
-import { Session } from '@shared-context'
-import { ClientMessage, Paths, errorMessage } from '@common-utils'
+import { Session, SessionUtils } from '@shared-context'
+import { ClientMessage, Paths, Query, isDefined } from '@common-utils'
 import { LoginSchema } from './Login.schema'
 import { LoginQueries } from './Login.queries'
-import type { BaseSyntheticEvent } from 'react'
-import type { PostLoginRequest } from '@common-types'
+import { LoginDefaults } from './Login.defaults'
+import type { Nullable, Optional } from '@common-utils'
+import type { LoginFormData } from './Login.types'
 import './Login.styles.scss'
 
 type LoginProps = {
@@ -16,17 +17,25 @@ type LoginProps = {
     pageName: string
 }
 
+/**
+ * The login screen: the form, and the redirect it makes once the session is adopted.
+ *
+ * @param props - the page's path and name, which the screen shell takes.
+ * @example
+ * <Login path="/login" pageName="Login" />
+ */
 export const Login = ({ path, pageName }: LoginProps) => {
     const { setSession } = Session.useContext()
     const navigate = useNavigate()
+    const location = useLocation()
+    const [searchParams] = useSearchParams()
+
+    const destination = SessionUtils.readReturnTo(searchParams) ?? Paths.Client.App.Home
 
     const [revealPassword, setRevealPassword] = useState(false)
-    const [loginErrorMessage, setLoginErrorMessage] = useState('')
+    const [loginErrorMessage, setLoginErrorMessage] = useState<Nullable<string>>(null)
     const { control, handleSubmit } = useForm({
-        defaultValues: {
-            email: '',
-            password: '',
-        },
+        defaultValues: LoginDefaults,
         resolver: LoginSchema.resolver,
     })
 
@@ -34,22 +43,24 @@ export const Login = ({ path, pageName }: LoginProps) => {
 
     const loginRequest = LoginQueries.usePost({
         onSuccess: (response) => {
-            setLoginErrorMessage('')
+            setLoginErrorMessage(null)
             const { token, user, settings } = response
-            setSession({ token, user, settings: settings[0] })
-            void navigate(Paths.Client.App.Home)
+            setSession({ token, user, settings })
+            void navigate(destination)
         },
         onError: (error) =>
-            setLoginErrorMessage(errorMessage(error, ClientMessage.Failure.Login())),
+            setLoginErrorMessage(Query.getErrorMessage(error, ClientMessage.Failure.Login())),
     })
 
-    const submitHandler = (data: PostLoginRequest, event?: BaseSyntheticEvent) => {
-        event?.preventDefault()
-        loginRequest.mutate(data)
-    }
+    const submitHandler = (data: LoginFormData) => loginRequest.mutate(data)
 
     const enableRegistration = settingsData?.settings?.enableUserRegistration
     const isLoading = settingIsLoading || loginRequest.isPending
+
+    const expiredMessage: Optional<string> = SessionUtils.hasExpiredReason(location.state)
+        ? ClientMessage.Network.SessionExpired()
+        : undefined
+    const errorMessageText = isDefined(loginErrorMessage) ? loginErrorMessage : expiredMessage
 
     return (
         <Screen
@@ -72,7 +83,7 @@ export const Login = ({ path, pageName }: LoginProps) => {
                             <Form.Input
                                 name="email"
                                 control={control}
-                                type="text"
+                                type="email"
                                 autoComplete="email"
                             />
                         </Form.Fieldset>
@@ -82,13 +93,13 @@ export const Login = ({ path, pageName }: LoginProps) => {
                                 name="password"
                                 control={control}
                                 type="password"
-                                addRevealPasswordIcon={true}
+                                addRevealPasswordIcon
                                 revealPassword={revealPassword}
                                 setRevealPassword={setRevealPassword}
                             />
                         </Form.Fieldset>
                         <LoadingIndicator show={isLoading} />
-                        <Form.SubmitErrorMessage text={loginErrorMessage} />
+                        <Form.SubmitErrorMessage text={errorMessageText} />
                         <Form.ButtonGroup>
                             {enableRegistration && (
                                 <Form.Button

@@ -1,17 +1,21 @@
 import { IconConstants } from './Icon.constants'
 import type { IconProps } from './Icon.types'
 
-const { viewBox, defaultSize, strokeWidth, fill, paths } = IconConstants
-
-/** Generic inline SVG icon (outline set: chart, eye, heart). */
+/**
+ * An inline SVG mark from the outline set.
+ *
+ * @param props - the mark it draws, and how large and in what colour.
+ * @example
+ * <Icon name="chart" size={20} />
+ */
 export const Icon = ({
     name,
-    size = defaultSize,
+    size = IconConstants.defaultSize,
     color = 'currentColor',
     className,
     style,
 }: IconProps) => {
-    const iconPaths = paths[name]
+    const iconPaths = IconConstants.paths[name]
     return (
         <svg
             className={className}
@@ -20,10 +24,10 @@ export const Icon = ({
             data-icon={name}
             width={size}
             height={size}
-            viewBox={viewBox}
-            fill={fill}
+            viewBox={IconConstants.viewBox}
+            fill={IconConstants.fill}
             stroke={color}
-            strokeWidth={strokeWidth}
+            strokeWidth={IconConstants.strokeWidth}
             strokeLinecap="round"
             strokeLinejoin="round"
             style={{ display: 'inline-block', verticalAlign: 'middle', ...style }}

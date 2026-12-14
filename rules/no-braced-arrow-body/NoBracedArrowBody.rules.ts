@@ -1,5 +1,9 @@
 import { Description, ErrorMessage } from './NoBracedArrowBody.constants.js'
-import { dropsNoComment, hasVoidReturn, unwrappableStatementOf } from './NoBracedArrowBody.utils.js'
+import {
+    dropsNoComment,
+    hasVoidReturn,
+    getUnwrappableStatement,
+} from './NoBracedArrowBody.utils.js'
 import { isNull } from '../../common/utils/Predicate/Predicate.js'
 import type { Rule } from 'eslint'
 
@@ -19,7 +23,7 @@ const Eslint = {
                     const { body } = node
                     if (body.type !== 'BlockStatement') return
 
-                    const statement = unwrappableStatementOf(body)
+                    const statement = getUnwrappableStatement(body)
                     if (isNull(statement)) return
 
                     const fixable = !hasVoidReturn(node) && dropsNoComment(source, statement)

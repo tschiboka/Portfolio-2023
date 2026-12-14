@@ -16,6 +16,13 @@ type BlogProps = {
     path: string
 }
 
+/**
+ * The blog index: every published article, filtered by badge and ordered as the reader asks.
+ *
+ * @param props - the page's name and path, which the screen shell takes.
+ * @example
+ * <Blog pageName="Blog" path="/blog" />
+ */
 export const Blog = ({ pageName, path }: BlogProps) => {
     const [selectedLanguages, setSelectedLanguages] = useState<Set<string>>(new Set())
     const [sortedBy, setSortedBy] = useState<BlogSortBy>('mostRelevant')

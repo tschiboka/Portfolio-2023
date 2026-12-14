@@ -3,8 +3,8 @@
     "description": "Express and Mongoose API for the portfolio — session auth, app data, scheduled jobs, and per-project endpoints over HTTP and WebSocket.",
     "main": "index.ts",
     "scripts": {
-        "start": "tsx index.ts",
-        "dev": "tsx watch index.ts",
+        "start": "tsx --env-file=.env index.ts",
+        "dev": "tsx watch --env-file=.env index.ts",
         "tsc": "tsc",
         "test": "vitest run"
     },
@@ -16,18 +16,18 @@
         "compression": "1.8.2",
         "cors": "2.8.6",
         "express": "5.3.0",
-        "helmet": "8.3.0",
+        "helmet": "9.0.0",
         "immer": "11.2.14",
         "joi": "18.3.2",
         "joi-objectid": "4.0.2",
         "jsonwebtoken": "9.0.3",
-        "mongodb": "7.9.0",
-        "mongoose": "9.13.2",
+        "mongodb": "7.10.0",
+        "mongoose": "9.13.4",
         "nanoid": "6.0.2",
         "ramda": "0.32.0",
-        "resend": "6.39.0",
+        "resend": "6.44.0",
         "tsx": "4.23.15",
-        "ws": "8.23.1"
+        "ws": "8.23.2"
     },
     "devDependencies": {
         "@types/bcrypt": "6.0.0",
@@ -35,9 +35,9 @@
         "@types/cors": "2.8.19",
         "@types/express": "5.0.6",
         "@types/jsonwebtoken": "9.0.10",
-        "@types/node": "26.6.11",
+        "@types/node": "26.6.12",
         "@types/ws": "8.18.2",
-        "mongodb-memory-server": "11.4.0",
+        "mongodb-memory-server": "12.0.0",
         "typescript": "npm:@typescript/typescript6@6.0.2",
         "vitest": "5.1.2"
     }

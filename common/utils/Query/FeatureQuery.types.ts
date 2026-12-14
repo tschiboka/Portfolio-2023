@@ -1,7 +1,7 @@
 import type { AxiosError } from 'axios'
 import type { UseMutationOptions, UseQueryOptions } from '@tanstack/react-query'
 import type { Dictionary } from '@common-utils'
-import type { CacheKey } from './QueryKey'
+import type { CacheKey } from './QueryKey.types'
 import type { ErrorResponse } from './MergeStatus.types'
 import type { PathKey, ServerGroup } from '../Paths'
 
@@ -25,6 +25,7 @@ export type FeatureQueryChainer = {
     subpath: (value: string) => FeatureQueryChainer
     token: (value?: string) => FeatureQueryChainer
     query: (value: Dictionary) => FeatureQueryChainer
+    skipToast: () => FeatureQueryChainer
     build: () => FeatureQueryBuilt
 }
 

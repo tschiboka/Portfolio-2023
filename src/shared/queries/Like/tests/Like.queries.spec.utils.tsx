@@ -36,13 +36,13 @@ const Poster = ({ path }: { path: string }) => {
  */
 const trackRequests = (path: string) => {
     const calls: string[] = []
-    const listener = ({ request }: { request: Request }) => {
+    const recordRequest = ({ request }: { request: Request }) => {
         if (new URL(request.url).pathname === path) calls.push(request.method)
     }
 
-    Server.events.on('request:start', listener)
+    Server.events.on('request:start', recordRequest)
 
-    return { calls, stop: () => Server.events.removeListener('request:start', listener) }
+    return { calls, stop: () => Server.events.removeListener('request:start', recordRequest) }
 }
 
 /**

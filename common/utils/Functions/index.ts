@@ -1,1 +1,1 @@
-export { Functions, noop } from './Functions'
+export { Functions } from './Functions'

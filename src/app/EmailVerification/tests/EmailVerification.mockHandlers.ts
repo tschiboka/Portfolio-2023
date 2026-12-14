@@ -1,5 +1,5 @@
 import { RequestBuilder, HttpMethods } from '@common-ux/Test'
-import { HttpStatus } from '@common-utils'
+import { Server } from '@common-utils'
 import { EmailVerificationMocks } from './EmailVerification.mocks'
 
 const confirmPath = '/api/user/confirm'
@@ -15,7 +15,7 @@ const postConfirm = RequestBuilder({
 const postConfirmRejected = RequestBuilder({
     path: confirmPath,
     method: HttpMethods.POST,
-    status: HttpStatus.BAD_REQUEST,
+    status: Server.HttpStatus.BAD_REQUEST,
     response: { message: EmailVerificationMocks.rejectedMessage },
 })
 
@@ -23,7 +23,7 @@ const postConfirmRejected = RequestBuilder({
 const postConfirmRejectedNoMessage = RequestBuilder({
     path: confirmPath,
     method: HttpMethods.POST,
-    status: HttpStatus.BAD_REQUEST,
+    status: Server.HttpStatus.BAD_REQUEST,
     response: {},
 })
 

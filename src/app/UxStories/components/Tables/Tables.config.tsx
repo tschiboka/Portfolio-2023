@@ -26,12 +26,12 @@ const statusToVariant: Dictionary<CellVariant> = {
     error: 'danger',
 }
 
-const cellVariantFn = (
+const getCellVariant = (
     _cell: CellValue<VariantRow>,
     meta: CellMeta<VariantRow>,
 ): Optional<CellVariant> => statusToVariant[meta.row.status]
 
-const rowVariantFn = (meta: CellMeta<VariantRow>): Optional<CellVariant> =>
+const getRowVariant = (meta: CellMeta<VariantRow>): Optional<CellVariant> =>
     statusToVariant[meta.row.status]
 
 const clickAction: TableAction<ActionRow>[] = [
@@ -117,11 +117,11 @@ const selectionActions: TableAction<SelectionRow>[] = [
     },
 ]
 
-const allFeaturesStatusPill = (cell: CellValue<AllFeaturesRow>): ReactNode => (
+const renderAllFeaturesStatusPill = (cell: CellValue<AllFeaturesRow>): ReactNode => (
     <Pill label={String(cell).toUpperCase()} color={statusPillColors[cell] || 'accent'} />
 )
 
-const allFeaturesStatusVariant = (
+const getAllFeaturesStatusVariant = (
     _cell: CellValue<AllFeaturesRow>,
     meta: CellMeta<AllFeaturesRow>,
 ): Optional<CellVariant> => {
@@ -131,7 +131,7 @@ const allFeaturesStatusVariant = (
     return undefined
 }
 
-const allFeaturesRowVariant = (meta: CellMeta<AllFeaturesRow>): Optional<CellVariant> => {
+const getAllFeaturesRowVariant = (meta: CellMeta<AllFeaturesRow>): Optional<CellVariant> => {
     if (meta.row.status === 'inactive') return 'disabled'
     if (meta.row.status === 'error') return 'danger'
     return undefined
@@ -178,8 +178,8 @@ const sortRows = <T extends Dictionary<Sortable>>(
 export const TablesConfig = {
     renderStatus,
     renderBadge,
-    cellVariantFn,
-    rowVariantFn,
+    getCellVariant,
+    getRowVariant,
     clickAction,
     hrefAction,
     filterAction,
@@ -188,9 +188,9 @@ export const TablesConfig = {
     allActions,
     getSelectionRowId,
     selectionActions,
-    allFeaturesStatusPill,
-    allFeaturesStatusVariant,
-    allFeaturesRowVariant,
+    renderAllFeaturesStatusPill,
+    getAllFeaturesStatusVariant,
+    getAllFeaturesRowVariant,
     allFeaturesActions,
     sortRows,
 }

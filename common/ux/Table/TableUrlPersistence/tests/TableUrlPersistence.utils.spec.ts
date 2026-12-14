@@ -3,10 +3,10 @@ import { TableUrlPersistenceTestUtils } from './TableUrlPersistence.spec.utils'
 import { TableUrlPersistenceUtils } from '..'
 import type { Filters } from './TableUrlPersistence.spec.types'
 
-describe('statesEqual', () => {
+describe('compareStates', () => {
     it('should be true for identical states', () =>
         expect(
-            TableUrlPersistenceUtils.statesEqual(
+            TableUrlPersistenceUtils.compareStates(
                 TableUrlPersistenceTestUtils.makeState(),
                 TableUrlPersistenceTestUtils.makeState(),
             ),
@@ -14,7 +14,7 @@ describe('statesEqual', () => {
 
     it('should be false when pagination differs', () =>
         expect(
-            TableUrlPersistenceUtils.statesEqual(
+            TableUrlPersistenceUtils.compareStates(
                 TableUrlPersistenceTestUtils.makeState(),
                 TableUrlPersistenceTestUtils.makeState({
                     pagination: { pageNumber: 4, pageSize: 25 },
@@ -24,7 +24,7 @@ describe('statesEqual', () => {
 
     it('should be false when sorting differs', () =>
         expect(
-            TableUrlPersistenceUtils.statesEqual(
+            TableUrlPersistenceUtils.compareStates(
                 TableUrlPersistenceTestUtils.makeState(),
                 TableUrlPersistenceTestUtils.makeState({
                     sorting: { column: 'name', direction: 'asc' },
@@ -34,7 +34,7 @@ describe('statesEqual', () => {
 
     it('should be false when a filter value differs', () =>
         expect(
-            TableUrlPersistenceUtils.statesEqual(
+            TableUrlPersistenceUtils.compareStates(
                 TableUrlPersistenceTestUtils.makeState(),
                 TableUrlPersistenceTestUtils.makeState({
                     filters: { search: 'grace', min: 5, active: true },
@@ -47,13 +47,13 @@ describe('statesEqual', () => {
         const b = TableUrlPersistenceTestUtils.makeState({
             filters: { search: 'ada', min: 5, active: true, extra: 1 } as Filters,
         })
-        expect(TableUrlPersistenceUtils.statesEqual(a, b)).toBe(false)
+        expect(TableUrlPersistenceUtils.compareStates(a, b)).toBe(false)
     })
 
     it('should be true when both states have the same undefined filter values', () => {
         const filters = { search: undefined, min: undefined, active: false }
         expect(
-            TableUrlPersistenceUtils.statesEqual(
+            TableUrlPersistenceUtils.compareStates(
                 TableUrlPersistenceTestUtils.makeState({ filters }),
                 TableUrlPersistenceTestUtils.makeState({ filters }),
             ),

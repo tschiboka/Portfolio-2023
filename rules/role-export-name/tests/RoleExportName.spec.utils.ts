@@ -1,12 +1,13 @@
-import { messageFor } from '../RoleExportName.utils.js'
+import { getMessageFor } from '../RoleExportName.utils.js'
 import { RoleExportTokenMap } from '../../constants.js'
 
-const fileName = (role: string, stem = 'Blog', extension = 'ts') => `${stem}.${role}.${extension}`
+const getFileName = (role: string, stem = 'Blog', extension = 'ts') =>
+    `${stem}.${role}.${extension}`
 
-const roleFile = (role: string, stem = 'Blog', extension = 'ts') =>
-    `/a/Feature/${fileName(role, stem, extension)}`
+const buildRoleFile = (role: string, stem = 'Blog', extension = 'ts') =>
+    `/a/Feature/${getFileName(role, stem, extension)}`
 
-const expectedName = (role: string, stem = 'Blog') =>
+const getExpectedName = (role: string, stem = 'Blog') =>
     stem +
     role
         .split('.')
@@ -18,8 +19,8 @@ const roleCases = Object.entries(RoleExportTokenMap)
     .filter(([role]) => role !== 'spec')
     .map(([role]) => ({
         role,
-        filename: roleFile(role),
-        expected: expectedName(role),
+        filename: buildRoleFile(role),
+        expected: getExpectedName(role),
     }))
 
 /**
@@ -27,6 +28,12 @@ const roleCases = Object.entries(RoleExportTokenMap)
  * role segment is the one under test, and the name that role expects.
  *
  * @example
- * RoleExportNameTestUtils.expectedName('utils') // 'BlogUtils'
+ * RoleExportNameTestUtils.getExpectedName('utils') // 'BlogUtils'
  */
-export const RoleExportNameTestUtils = { messageFor, roleFile, fileName, expectedName, roleCases }
+export const RoleExportNameTestUtils = {
+    getMessageFor,
+    buildRoleFile,
+    getFileName,
+    getExpectedName,
+    roleCases,
+}

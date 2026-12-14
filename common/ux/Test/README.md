@@ -435,19 +435,21 @@ Same pattern as `Has`, but wraps `Get` methods in RTL's `waitFor`. Delegates 100
 
 `Form` acts as a factory for sub-component accessors. `form.Input('Email')` calls `this.scope.getByLabelText('Email')` (within the form), not `screen.getByLabelText` (global). This prevents cross-component query leaks.
 
-### `TestError`
+### `Accessor.Errors`
 
-Centralised error factory for all test framework errors:
+Centralised error factory every accessor throws through, held as a static on the base class:
 
 ```ts
-export const TestError = {
-    notFound: (context: string, detail?: string) => Error
-    navigation: (expected: string, actual?: string) => Error
+export class Accessor {
+    static readonly Errors = {
+        notFound: (context: string, detail?: string) => Error
+        navigation: (expected: string, actual?: string) => Error
+    }
 }
 ```
 
-- `TestError.notFound('Form("Login").Input("Email")')` → `Form("Login").Input("Email"): not found`
-- `TestError.navigation('/api/home', '/api/login')` → `Expected navigation to "/api/home", actual: "/api/login"`
+- `Accessor.Errors.notFound('Form("Login").Input("Email")')` → `Form("Login").Input("Email"): not found`
+- `Accessor.Errors.navigation('/api/home', '/api/login')` → `Expected navigation to "/api/home", actual: "/api/login"`
 
 ### `MockBuilder`
 
@@ -476,7 +478,7 @@ Standard test entry point. Wraps the component in all required providers (React 
 | `Get`/`Do`/`Set` + `Has`/`Wait` | Minimal, unambiguous API                               | 3 authored + 2 auto-generated, no overlapping semantics                                                                                        |
 | Inherited `Get`/`Do`            | Base class provides common members                     | `attribute`, `className`, `style`, `tagName`, `textContent`, `byText`, `byLabel`, `click`, `hover`, `unhover`, `focus`, `keyboard` — inherited |
 | `Set` is infrastructure         | Static on factory, not on instances                    | Render setup is inherently component-specific, not an interaction concern                                                                      |
-| `TestError`                     | Centralised error factory                              | Consistent messages: `notFound`, `navigation` with expected/actual                                                                             |
+| `Accessor.Errors`               | Centralised error factory, a static on the base class  | Consistent messages: `notFound`, `navigation` with expected/actual                                                                             |
 | `Page` navigation               | `Get.navigatedTo`, `Has.navigated`, `Wait.navigatedTo` | Encapsulates `mockNavigate` — tests don't import mocks directly                                                                                |
 | Accessible queries at bounds    | Tests break when accessibility breaks                  | Enforces `aria-label`, `role`, proper semantics                                                                                                |
 | All accessors class-based       | `getByLabelText` finds portaled elements               | `Overlay` uses `aria-label`, `Page` is the only plain object                                                                                   |

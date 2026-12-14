@@ -39,11 +39,11 @@ const makeCrud = <M extends ModelLike<D>, D>(Model: M): CrudRepository<M, D> => 
  */
 export const Repository = {
     define: <M extends ModelLike<D>, D = DocFrom<M>>(Model: M): RepositoryBuilder<M, D> => {
-        const layer = <Q extends object>(queries: Q): RepositoryBuilder<M, D, Q> => ({
+        const buildLayer = <Q extends object>(queries: Q): RepositoryBuilder<M, D, Q> => ({
             ...makeCrud<M, D>(Model),
             ...queries,
-            withQueries: <Q2 extends object>(next: Q2) => layer({ ...queries, ...next }),
+            withQueries: <Q2 extends object>(next: Q2) => buildLayer({ ...queries, ...next }),
         })
-        return layer({})
+        return buildLayer({})
     },
 }

@@ -11,25 +11,6 @@ import type { Nullable } from '@common-utils'
 import type { AccessibleProps } from '../index.types'
 import './Form.styles.css'
 
-const { getDaysInMonth, getFirstDayOfMonth, formatDate, parseDate, toISODate } = DateInputUtils
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
-const CALENDAR_HEIGHT = 320
-
-/** Writes the slashes in as the day and month fill up — `1203` becomes `12/03`. */
-const formatDigits = (digits: string, isDeleting: boolean): string => {
-    const opensSegment = (index: number) => DateInputConstants.segmentEnds.includes(index)
-
-    const written = Array.from(digits).reduce(
-        (formatted, digit, index) =>
-            opensSegment(index) ? `${formatted}/${digit}` : `${formatted}${digit}`,
-        '',
-    )
-
-    return !isDeleting && opensSegment(digits.length) ? `${written}/` : written
-}
-
 type DateInputProps<TFieldValues extends FieldValues = FieldValues> = AccessibleProps & {
     name: Path<TFieldValues>
     control: Control<TFieldValues>
@@ -38,6 +19,14 @@ type DateInputProps<TFieldValues extends FieldValues = FieldValues> = Accessible
     max?: string
 }
 
+/**
+ * A date field: typing `dd/mm/yyyy`, or picking the day from the calendar it opens.
+ *
+ * @template T - the form's field values, which the field names its own from.
+ * @param props - what the element is given.
+ * @example
+ * <DateInput name="birthday" control={control} />
+ */
 export const DateInput = <T extends FieldValues>({
     name,
     control,
@@ -63,14 +52,14 @@ export const DateInput = <T extends FieldValues>({
 
     // Close on click outside
     useEffect(() => {
-        const handler = (e: MouseEvent) => {
+        const handleOutsideClick = (e: MouseEvent) => {
             if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
                 setOpen(false)
                 setYearPickerOpen(false)
             }
         }
-        document.addEventListener('mousedown', handler)
-        return () => document.removeEventListener('mousedown', handler)
+        document.addEventListener('mousedown', handleOutsideClick)
+        return () => document.removeEventListener('mousedown', handleOutsideClick)
     }, [])
 
     // Scroll selected year into view
@@ -86,7 +75,7 @@ export const DateInput = <T extends FieldValues>({
             const rect = containerRef.current?.getBoundingClientRect()
             if (rect) {
                 const spaceBelow = window.innerHeight - rect.bottom
-                setFlipUp(spaceBelow < CALENDAR_HEIGHT)
+                setFlipUp(spaceBelow < DateInputConstants.calendarHeight)
             }
         }
         setOpen(!open)
@@ -96,11 +85,11 @@ export const DateInput = <T extends FieldValues>({
     const handleTextChange = (value: string, onChange: (val: string) => void) => {
         const digits = value.replace(Regexp.NonDigit, '').slice(0, DateInputConstants.digitCount)
         const isDeleting = digits.length < textValue.replace(Regexp.NonDigit, '').length
-        const formatted = formatDigits(digits, isDeleting)
+        const formatted = DateInputUtils.formatDigits(digits, isDeleting)
 
         setTextValue(formatted)
 
-        const iso = parseDate(formatted)
+        const iso = DateInputUtils.parseDate(formatted)
         if (iso) {
             onChange(iso)
             const [y, m] = iso.split('-').map(Number)
@@ -110,14 +99,14 @@ export const DateInput = <T extends FieldValues>({
     }
 
     const handleDayClick = (day: number, onChange: (val: string) => void) => {
-        const iso = toISODate(viewYear, viewMonth, day)
+        const iso = DateInputUtils.toISODate(viewYear, viewMonth, day)
 
         // Check min/max
         if (min && iso < min) return
         if (max && iso > max) return
 
         onChange(iso)
-        setTextValue(formatDate(iso))
+        setTextValue(DateInputUtils.formatDate(iso))
         setOpen(false)
         setYearPickerOpen(false)
     }
@@ -138,9 +127,9 @@ export const DateInput = <T extends FieldValues>({
 
     const handleToday = (onChange: (val: string) => void) => {
         const today = new Date()
-        const iso = toISODate(today.getFullYear(), today.getMonth(), today.getDate())
+        const iso = DateInputUtils.toISODate(today.getFullYear(), today.getMonth(), today.getDate())
         onChange(iso)
-        setTextValue(formatDate(iso))
+        setTextValue(DateInputUtils.formatDate(iso))
         setViewYear(today.getFullYear())
         setViewMonth(today.getMonth())
         setOpen(false)
@@ -211,12 +200,16 @@ export const DateInput = <T extends FieldValues>({
             control={control}
             render={({ field, fieldState }) => {
                 // Derive display from field value when textValue hasn't been manually set
-                const displayValue = field.value ? formatDate(field.value) : ''
+                const displayValue = field.value ? DateInputUtils.formatDate(field.value) : ''
                 const inputValue = textValue || displayValue
-                const daysInMonth = getDaysInMonth(viewYear, viewMonth)
-                const firstDay = getFirstDayOfMonth(viewYear, viewMonth)
+                const daysInMonth = DateInputUtils.getDaysInMonth(viewYear, viewMonth)
+                const firstDay = DateInputUtils.getFirstDayOfMonth(viewYear, viewMonth)
                 const today = new Date()
-                const todayISO = toISODate(today.getFullYear(), today.getMonth(), today.getDate())
+                const todayISO = DateInputUtils.toISODate(
+                    today.getFullYear(),
+                    today.getMonth(),
+                    today.getDate(),
+                )
                 const selectedISO = field.value as string
                 return (
                     <div
@@ -259,7 +252,7 @@ export const DateInput = <T extends FieldValues>({
                                         className="date-input__month-year-btn"
                                         onClick={() => setYearPickerOpen(!yearPickerOpen)}
                                     >
-                                        {MONTHS[viewMonth]} {viewYear}
+                                        {DateInputConstants.months[viewMonth]} {viewYear}
                                     </button>
                                     <button type="button" onClick={handleNextMonth}>
                                         <BsChevronRight />
@@ -268,7 +261,7 @@ export const DateInput = <T extends FieldValues>({
                                 {yearPickerOpen ? (
                                     <div className="date-input__year-picker">
                                         <div className="date-input__year-list" ref={yearListRef}>
-                                            {Arrays.times(
+                                            {Arrays.generate(
                                                 DateInputConstants.maxYear -
                                                     DateInputConstants.minYear +
                                                     1,
@@ -285,7 +278,7 @@ export const DateInput = <T extends FieldValues>({
                                             ))}
                                         </div>
                                         <div className="date-input__month-list">
-                                            {MONTHS.map((m, i) => (
+                                            {DateInputConstants.months.map((m, i) => (
                                                 <button
                                                     key={m}
                                                     type="button"
@@ -303,20 +296,24 @@ export const DateInput = <T extends FieldValues>({
                                 ) : (
                                     <>
                                         <div className="date-input__days-header">
-                                            {DAYS.map((d) => (
+                                            {DateInputConstants.weekdays.map((d) => (
                                                 <span key={d}>{d}</span>
                                             ))}
                                         </div>
                                         <div className="date-input__grid" role="grid" tabIndex={0}>
-                                            {Arrays.times(firstDay, (i) => (
+                                            {Arrays.generate(firstDay, (i) => (
                                                 <span
                                                     key={`empty-${i}`}
                                                     className="date-input__empty"
                                                 />
                                             ))}
-                                            {Arrays.times(daysInMonth, (i) => {
+                                            {Arrays.generate(daysInMonth, (i) => {
                                                 const day = i + 1
-                                                const iso = toISODate(viewYear, viewMonth, day)
+                                                const iso = DateInputUtils.toISODate(
+                                                    viewYear,
+                                                    viewMonth,
+                                                    day,
+                                                )
                                                 const isSelected = iso === selectedISO
                                                 const isToday = iso === todayISO
                                                 const dayOfWeek =

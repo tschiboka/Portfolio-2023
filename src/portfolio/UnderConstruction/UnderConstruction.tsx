@@ -6,6 +6,12 @@ import { TfiLinkedin } from 'react-icons/tfi'
 import { Heading, Link, Paragraph } from '@common-ux'
 import './UnderConstruction.scss'
 
+/**
+ * The screen a route shows while its page is not built yet.
+ *
+ * @example
+ * <UnderConstruction />
+ */
 export const UnderConstruction = () => (
     <div className="UnderConstruction">
         <Heading as="h1">Coming Soon...</Heading>

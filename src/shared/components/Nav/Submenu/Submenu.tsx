@@ -19,6 +19,13 @@ type SubmenuProps = {
     pageName: string
 }
 
+/**
+ * The open submenu: its items, guarded the same way the bar's are, with an accordion inside.
+ *
+ * @param props - the open submenu, the stack it sits in, and the page it was opened from.
+ * @example
+ * <Submenu submenu={submenu} submenuStack={stack} setSubmenuStack={setStack} pageName="Home" />
+ */
 export const Submenu = ({ submenu, submenuStack, setSubmenuStack, pageName }: SubmenuProps) => {
     const handleItemClick = (item: MenuItem) => {
         Maybe.fromNull(item.submenu).cata(

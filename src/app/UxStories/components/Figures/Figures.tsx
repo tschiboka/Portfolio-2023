@@ -9,6 +9,13 @@ import { StoryNav } from '../StoryNav'
 
 type FiguresProps = { path: string }
 
+/**
+ * The figure story: images with captions, sizes and sources.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Figures path={path} />
+ */
 export const Figures = ({ path }: FiguresProps) => (
     <Screen
         title="tschiboka | Figures"

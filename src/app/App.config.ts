@@ -27,6 +27,7 @@ import {
     Tables,
     Overlays,
     TestAccessor,
+    Toasts,
     Toggles,
     Typography,
 } from './UxStories'
@@ -182,6 +183,11 @@ export const AppConfig: Dictionary<AppRouteConfig> = {
         path: Paths.Client.App.UxStories.TestAccessor,
         Component: TestAccessor,
         props: { path: Paths.Client.App.UxStories.TestAccessor },
+    },
+    Toasts: {
+        path: Paths.Client.App.UxStories.Toasts,
+        Component: Toasts,
+        props: { path: Paths.Client.App.UxStories.Toasts },
     },
     Toggles: {
         path: Paths.Client.App.UxStories.Toggles,

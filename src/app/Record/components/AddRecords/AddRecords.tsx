@@ -7,6 +7,13 @@ type AddRecordsProps = {
     path: string
 }
 
+/**
+ * The screen that adds a record.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <AddRecords path="/record/add" />
+ */
 export const AddRecords = ({ path }: AddRecordsProps) => (
     <Screen
         title="tschiboka | Add Records"

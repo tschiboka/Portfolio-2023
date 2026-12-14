@@ -1,18 +1,30 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { RefObject } from 'react'
-import { isDefined, isEmpty, isInstanceOf } from '@common-utils'
+import { Regexp, isDefined, isEmpty, isInstanceOf } from '@common-utils'
 import { WordConstants } from '@projects/WordDuelArena/common'
-import { LetterPosition, TouchState } from './LetterWheel.types'
 import { LetterWheelConstants } from './LetterWheel.constants'
 import { WebSocketRequestType } from '../../Session.types'
+import type { RefObject, TouchEvent } from 'react'
 import type { Nullable } from '@common-utils'
-import type { SubmitMoveParams } from './LetterWheel.types'
+import type {
+    CreateHandleSendProps,
+    CreateHandleTouchProps,
+    LetterPosition,
+    SubmitMoveParams,
+    TouchState,
+} from './LetterWheel.types'
 
 type CalculateLetterPositionsProps = {
     letters: string[]
     containerRef: RefObject<Nullable<HTMLElement>>
 }
 
+/**
+ * Where each letter sits on the wheel, as the transform that places it.
+ *
+ * @param letters - the letters, in the order they are drawn.
+ * @param containerRef - the element the wheel is drawn inside.
+ * @returns one position per letter, or none while the wheel is not laid out.
+ */
 const calculateLetterPositions = ({
     letters,
     containerRef,
@@ -53,6 +65,13 @@ type RecalculatePositionsProps = CalculateLetterPositionsProps & {
     setPositions: (positions: LetterPosition[]) => void
 }
 
+/**
+ * Measures the wheel again and writes the positions it found.
+ *
+ * @param letters - the letters, in the order they are drawn.
+ * @param containerRef - the element the wheel is drawn inside.
+ * @param setPositions - the writer the wheel renders from.
+ */
 const recalculatePositions = ({
     letters,
     containerRef,
@@ -64,11 +83,24 @@ const recalculatePositions = ({
     setPositions(newPositions)
 }
 
+/**
+ * The letter element under a touch.
+ *
+ * @param target - the element the touch landed on.
+ * @returns the letter element, or `null` where the touch missed one.
+ */
 const getLetterComponent = (target: Nullable<Element>): Nullable<HTMLElement> => {
     const isLetter = isInstanceOf(target, HTMLElement) && isDefined(target.dataset.letterId)
     return isLetter ? target : null
 }
 
+/**
+ * Sends the word the tray spells, where it is long enough, then clears the tray.
+ *
+ * @param letters - the letters touched so far.
+ * @param send - the socket writer the word goes to.
+ * @param setTouchState - the writer that clears the tray.
+ */
 const submitMove = ({ letters, send, setTouchState }: SubmitMoveParams) => {
     if (letters.length >= WordConstants.minLength)
         send({
@@ -79,8 +111,23 @@ const submitMove = ({ letters, send, setTouchState }: SubmitMoveParams) => {
     setTouchState({ touchedIds: [], touchedLetters: '' })
 }
 
+/**
+ * True where a key press ends the word rather than adding a letter.
+ *
+ * @param key - the key that was pressed.
+ * @returns whether the key submits.
+ */
 const isSubmitKeyStroke = (key: string) => key === 'Enter' || key === 'Return' || key === ' '
 
+/**
+ * The tray's state after a touch, which adds the letter or takes the last one back.
+ *
+ * @param prevIds - the ids touched so far, in order.
+ * @param prevLetters - the letters touched so far.
+ * @param letter - the letter just touched.
+ * @param id - the id of the letter just touched.
+ * @returns the state the tray renders from.
+ */
 const getTouchState = (
     prevIds: number[],
     prevLetters: string,
@@ -103,6 +150,87 @@ const getTouchState = (
     return { touchedIds: prevIds, touchedLetters: prevLetters }
 }
 
+/**
+ * The keydown listener that spells the word typed, letting backspace take a letter back.
+ *
+ * @param touchState - the tray as it stands.
+ * @param setTouchState - the writer the listener updates the tray through.
+ * @param send - the socket writer a finished word goes to.
+ * @returns the listener to add to the window.
+ */
+const createHandleKeyPress =
+    ({ touchState, setTouchState, send }: CreateHandleSendProps) =>
+    (e: KeyboardEvent) => {
+        const isLetter = e.key.length === 1 && Regexp.Letter.test(e.key)
+        if (isLetter && touchState.touchedLetters.length < WordConstants.maxLength)
+            setTouchState((prev) => ({
+                ...prev,
+                touchedLetters: prev.touchedLetters + e.key.toUpperCase(),
+            }))
+        if (e.key === 'Backspace')
+            setTouchState((prev) => ({ ...prev, touchedLetters: prev.touchedLetters.slice(0, -1) }))
+        if (isSubmitKeyStroke(e.key))
+            submitMove({ letters: touchState.touchedLetters, send, setTouchState })
+    }
+
+/**
+ * The touchstart listener that begins a word at the letter first touched.
+ *
+ * @param setTouchState - the writer the listener begins the tray through.
+ * @returns the listener to add to the wheel.
+ */
+const createHandleTouchStart =
+    ({ setTouchState }: CreateHandleTouchProps): EventListener =>
+    (event: Event) => {
+        const touchEvent = event as unknown as TouchEvent
+        const touch = touchEvent.touches[0]
+        const target = document.elementFromPoint(touch.clientX, touch.clientY)
+        const letterComponent = getLetterComponent(target)
+
+        if (letterComponent) {
+            event.preventDefault()
+            const ids = parseInt(letterComponent.dataset.letterId!)
+            const letter = letterComponent.dataset.letter!
+            setTouchState({ touchedIds: [ids], touchedLetters: letter })
+        }
+    }
+
+/**
+ * The touchmove listener that carries the word across the letters dragged over.
+ *
+ * @param setTouchState - the writer the listener extends the tray through.
+ * @returns the listener to add to the wheel.
+ */
+const createHandleTouchMove =
+    ({ setTouchState }: CreateHandleTouchProps): EventListener =>
+    (event: Event) => {
+        const touchEvent = event as unknown as TouchEvent
+        const touch = touchEvent.touches[0]
+        const target = document.elementFromPoint(touch.clientX, touch.clientY)
+        const letterComponent = getLetterComponent(target)
+
+        if (letterComponent) {
+            event.preventDefault()
+            const id = parseInt(letterComponent.dataset.letterId!)
+            const letter = letterComponent.dataset.letter!
+
+            setTouchState((prev) => getTouchState(prev.touchedIds, prev.touchedLetters, letter, id))
+        }
+    }
+
+/**
+ * The touchend listener that submits the word the drag spelled.
+ *
+ * @param touchState - the tray as it stands.
+ * @param setTouchState - the writer that clears the tray.
+ * @param send - the socket writer the word goes to.
+ * @returns the listener to add to the wheel.
+ */
+const createHandleTouchEnd =
+    ({ touchState, setTouchState, send }: CreateHandleSendProps): EventListener =>
+    () =>
+        submitMove({ letters: touchState.touchedLetters, send, setTouchState })
+
 export const LetterWheelUtils = {
     calculateLetterPositions,
     recalculatePositions,
@@ -110,4 +238,8 @@ export const LetterWheelUtils = {
     submitMove,
     isSubmitKeyStroke,
     getTouchState,
+    createHandleKeyPress,
+    createHandleTouchStart,
+    createHandleTouchMove,
+    createHandleTouchEnd,
 }

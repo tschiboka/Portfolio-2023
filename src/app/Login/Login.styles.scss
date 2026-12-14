@@ -1,6 +1,22 @@
 @use '@shared-styles/breakpoints.scss' as bp;
 @use '@shared-styles/tokens' as tokens;
 
+.Login {
+    width: 100%;
+
+    main > .region__content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.light .Login form {
+    background: tokens.$white-3;
+}
+
 .Login .button-group {
     flex-direction: column-reverse;
     gap: tokens.$space-12;

@@ -54,6 +54,13 @@ type RiffMasterProps = {
     path: string
 }
 
+/**
+ * Project RiffMaster: the browser guitar console and music studio.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <RiffMaster pageName="Guitar Console" path={path} />
+ */
 export const RiffMaster = ({ pageName, path }: RiffMasterProps) => {
     const references = getReferenceList(path)
     return (

@@ -3,6 +3,7 @@ import { AppRoutes } from '@app'
 import { Test } from '@shared-components/Screen/tests'
 import { LoginMocks } from './Login.mocks'
 import { LoginMockHandlers } from './Login.mockHandlers'
+import { LoginTestUtils } from './Login.spec.utils'
 import type { ElementMap } from '@common-ux/Test'
 import type { Buildable } from '@common-ux/Test/Server'
 
@@ -42,7 +43,31 @@ export class LoginHarness extends Harness {
             loginButton: { role: 'button', name: 'Login' },
             registerButton: { role: 'button', name: 'Register' },
             passwordReveal: { role: 'button', name: 'Toggle password visibility' },
-            errorMessage: { role: 'alert' },
+            emailError: {
+                via: () =>
+                    new Accessor(
+                        Test.Form(LoginTestUtils.labels.form)
+                            .Input(LoginTestUtils.labels.fields.email)
+                            .Get.errorMsg(),
+                        'Login email error',
+                    ),
+            },
+            passwordError: {
+                via: () =>
+                    new Accessor(
+                        Test.Form(LoginTestUtils.labels.form)
+                            .Input(LoginTestUtils.labels.fields.password)
+                            .Get.errorMsg(),
+                        'Login password error',
+                    ),
+            },
+            submitError: {
+                via: () =>
+                    new Accessor(
+                        Test.Form(LoginTestUtils.labels.form).Get.submitErrorMsg(),
+                        'Login submit error',
+                    ),
+            },
         } satisfies ElementMap
     }
 
@@ -56,7 +81,6 @@ export class LoginHarness extends Harness {
                 await Accessor.user.type(this.Get.password(), credentials.password)
                 await Accessor.user.click(this.Get.loginButton())
             },
-            revealPassword: async () => await Accessor.user.click(this.Get.passwordReveal()),
         }
     }
 }

@@ -1,27 +1,16 @@
-import { HiOutlineMenuAlt3 } from 'react-icons/hi'
-import { CgClose } from 'react-icons/cg'
-import { AppHooks } from '@shared-context'
+import { DefaultBurger } from './components'
 import { NavProps } from './Nav.types'
 import './Nav.styles.css'
 
-const DefaultBurger = () => {
-    const { mobileMenuVisible, setMobileMenuVisible } = AppHooks.useContext()
-
-    return !mobileMenuVisible ? (
-        <HiOutlineMenuAlt3
-            className="burger"
-            aria-label="Extend Mobile Menu"
-            onClick={() => setMobileMenuVisible(true)}
-        />
-    ) : (
-        <CgClose
-            className="burger"
-            aria-label="Close Mobile Menu"
-            onClick={() => setMobileMenuVisible(false)}
-        />
-    )
-}
-
+/**
+ * The site's top bar: the logo, a burger of the caller's choosing, and the nav items it wraps.
+ *
+ * @param props - what to show, and the handlers the bar forwards to its header.
+ * @example
+ * <Nav logo={<Logo />} ariaLabel="Main">
+ *     <NavMenu items={items} />
+ * </Nav>
+ */
 export const Nav = ({
     visible = true,
     children,

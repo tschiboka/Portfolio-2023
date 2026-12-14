@@ -1,12 +1,16 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { TablesMocks } from '../Tables.mocks'
 import { TablesConfig } from '../Tables.config'
 import { TablesCode } from '../Tables.code'
 import type { Row } from '../Tables.types'
 
-const { rows } = TablesMocks
-const { renderStatus } = TablesConfig
-
+/**
+ * The table story for filtering the rows it holds.
+ *
+ * @example
+ * <Filtering />
+ */
 export const Filtering = () => (
     <>
         <Heading as="h2" id="filtering">
@@ -28,7 +32,7 @@ export const Filtering = () => (
             <Table<Row>
                 title="Text Filter"
                 ariaLabel="Table with text filter"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -57,7 +61,7 @@ export const Filtering = () => (
             <Table<Row>
                 title="Number Filter"
                 ariaLabel="Table with number filter"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -88,7 +92,7 @@ export const Filtering = () => (
             <Table<Row>
                 title="Search Filter"
                 ariaLabel="Table with search filter"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -117,11 +121,11 @@ export const Filtering = () => (
             <Table<Row>
                 title="Option Filter"
                 ariaLabel="Table with option filter"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
-                    { header: 'Status', accessor: 'status', cell: renderStatus },
+                    { header: 'Status', accessor: 'status', cell: TablesConfig.renderStatus },
                 ]}
                 filtering={{
                     inputs: [
@@ -150,7 +154,7 @@ export const Filtering = () => (
             <Table<Row>
                 title="Date Filter"
                 ariaLabel="Table with date filter"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -174,11 +178,11 @@ export const Filtering = () => (
             <Table<Row>
                 title="Checkbox Filter"
                 ariaLabel="Table with checkbox filter"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
-                    { header: 'Status', accessor: 'status', cell: renderStatus },
+                    { header: 'Status', accessor: 'status', cell: TablesConfig.renderStatus },
                 ]}
                 filtering={{
                     inputs: [{ key: 'activeOnly', label: 'Active only', type: 'checkbox' }],
@@ -198,11 +202,11 @@ export const Filtering = () => (
             <Table<Row>
                 title="All Filter Types"
                 ariaLabel="Table with all filter types"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
-                    { header: 'Status', accessor: 'status', cell: renderStatus },
+                    { header: 'Status', accessor: 'status', cell: TablesConfig.renderStatus },
                 ]}
                 filtering={{
                     inputs: [

@@ -10,7 +10,6 @@ const schema = Joi.object({
         .positive(),
     enableMaintenanceMode: Joi.boolean(),
     enableUserRegistration: Joi.boolean(),
-    enableAutomaticLogoff: Joi.boolean(),
     enabledFeatures: Joi.array()
         .unique()
         .items(
@@ -24,6 +23,9 @@ const schema = Joi.object({
     sessionTokensExpireInMs: Joi.number()
         .min(SettingsConstants.fieldLimits.sessionTokensExpireInMs.min)
         .max(SettingsConstants.fieldLimits.sessionTokensExpireInMs.max),
+    sessionHeartbeatInMs: Joi.number()
+        .min(SettingsConstants.fieldLimits.sessionHeartbeatInMs.min)
+        .max(SettingsConstants.fieldLimits.sessionHeartbeatInMs.max),
 })
 
 export const SettingsSchema = {

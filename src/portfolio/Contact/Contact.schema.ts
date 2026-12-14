@@ -10,12 +10,20 @@ import type { ContactFormData } from './Contact.types'
 const { fieldLimits } = ContactConstants
 const { name, email, phone, message } = fieldLimits
 
-/** A rule that only applies once something is typed — an empty phone is not a wrong one. */
-const whenFilled =
+/**
+ * A rule that only applies once something is typed — an empty phone is not a wrong one.
+ *
+ * @param rule - the rule to apply to a filled value.
+ */
+const applyWhenFilled =
     (rule: Predicate<string>) =>
     (value?: string): boolean =>
         isString(value) && hasLength(value) ? rule(value) : true
 
+/**
+ * What a message must carry before it is sent: a name, an address, an optional phone, and the
+ * message itself, each within the length its field allows.
+ */
 const schema: ObjectSchema<ContactFormData> = yup.object({
     name: yup
         .string()
@@ -37,17 +45,17 @@ const schema: ObjectSchema<ContactFormData> = yup.object({
         .test(
             'phone-format',
             ValidationMessage.Invalid('phone', 'a valid phone number'),
-            whenFilled(isDigits),
+            applyWhenFilled(isDigits),
         )
         .test(
             'phone-min',
             ValidationMessage.Bound('phone', phone.min, 'digits', 'at least'),
-            whenFilled((value) => value.length >= phone.min),
+            applyWhenFilled((value) => value.length >= phone.min),
         )
         .test(
             'phone-max',
             ValidationMessage.Bound('phone', phone.max, 'digits', 'at most'),
-            whenFilled((value) => value.length <= phone.max),
+            applyWhenFilled((value) => value.length <= phone.max),
         ),
     message: yup
         .string()

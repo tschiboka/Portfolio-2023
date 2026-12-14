@@ -6,7 +6,7 @@ import type { ErrorResponse } from './MergeStatus.types'
  * client-side string when the response carries none.
  *
  * @example
- * setMessage(errorMessage(error, ClientMessage.Failure.Verify('email')))
+ * setMessage(getErrorMessage(error, ClientMessage.Failure.Verify('email')))
  */
-export const errorMessage = (error: AxiosError<ErrorResponse>, fallback: string): string =>
+export const getErrorMessage = (error: AxiosError<ErrorResponse>, fallback: string): string =>
     error.response?.data?.message ?? fallback

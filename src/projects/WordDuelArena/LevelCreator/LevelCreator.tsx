@@ -8,6 +8,12 @@ import { LevelList, LevelCreatorModal } from './components'
 import './LevelCreator.styles.css'
 import '../WordDuelArena.styles.css'
 
+/**
+ * The level creator: names a new level, lists the saved ones, and opens the editor for either.
+ *
+ * @example
+ * <LevelCreator />
+ */
 export const LevelCreator = () => {
     const { ref, enterFullScreen } = BrowserHooks.useFullScreen<HTMLDivElement>()
 

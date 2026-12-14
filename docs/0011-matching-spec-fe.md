@@ -48,6 +48,8 @@ can be taken from the 0009 text.
     - [x] `ActivityDetailsModal.utils` - which types carry details, the payload per type, and a payload that will not parse
 - [ ] Categories - its spec renders through `customRender`; it needs a harness
 - [ ] The `Visit` and `Like` query suites - also on `customRender`, if a shared hook counts as a feature
+- [ ] Session context - `src/shared/context` holds no spec at all, so the rehydrate call, the session it adopts, the loading flag it exposes and the poll whose interval it takes from the settings are all unverified
+- [ ] `Session.utils` - the Login redirect contract: the path it builds with the reason and the return path, a return path that is not internal, and the reason read back from a URL
 
 ## 2.1. Task Details
 
@@ -182,7 +184,7 @@ child can assert the page and the region in one breath.
 | ----------------------------------------- | ------------------------------------------------- |
 | `common/ux/Test/Harness/Harness.ts`       | the base class and the generated surface          |
 | `common/ux/Test/Harness/Harness.types.ts` | `ElementMap`, the recipe union, the surface types |
-| `common/ux/Test/Harness/Harness.utils.ts` | recipe -> query, the getter and action builders    |
+| `common/ux/Test/Harness/Harness.utils.ts` | recipe -> query, the getter and action builders   |
 | `Feature/tests/Feature.harness.ts`        | one feature's map and its flows                   |
 
 An accessor is unchanged by all this: it still owns one component's contract, and a harness composes accessors
@@ -208,4 +210,4 @@ Four consequences, each of which is a defect when broken:
 - A harness mounts through its own `Render` and asserts through `Expect`/`WaitFor`; a raw `screen.getBy...` or `expect(element)...` in a spec is a gap in the harness.
 - An accessor never names a feature, a route or a flow.
 
-Both report through `TestError`, so a failure still names the chain that led to it.
+Both report through `Accessor.Errors`, so a failure still names the chain that led to it.

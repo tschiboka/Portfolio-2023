@@ -3,6 +3,12 @@ import { TbBrandGithubFilled } from 'react-icons/tb'
 import { TfiLinkedin } from 'react-icons/tfi'
 import { Link } from '@common-ux'
 
+/**
+ * The three profile links, each opening in place of the page.
+ *
+ * @example
+ * <SocialLinks />
+ */
 export const SocialLinks = () => (
     <>
         <Link href="https://www.facebook.com/tschiboka/">

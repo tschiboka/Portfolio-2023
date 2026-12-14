@@ -7,6 +7,13 @@ type InlineReferenceProps = {
     reference: Reference
 }
 
+/**
+ * One reference, marked where the article names it.
+ *
+ * @param props - the reference to show.
+ * @example
+ * <InlineReference reference={reference} />
+ */
 export const InlineReference = ({ reference }: InlineReferenceProps) => (
     <UxInlineReference reference={reference} />
 )

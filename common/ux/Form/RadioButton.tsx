@@ -10,6 +10,14 @@ type RadioButtonProps<TFieldValues extends FieldValues = FieldValues> = Accessib
     onChange: (value?: string) => void
 }
 
+/**
+ * One radio in a group, bound to the form's control.
+ *
+ * @template T - the form's field values, which the field names its own from.
+ * @param props - what the element is given.
+ * @example
+ * <RadioButton name="plan" control={control} value="monthly" onChange={pick} />
+ */
 export const RadioButton = <T extends FieldValues>({
     name,
     control,

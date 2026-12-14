@@ -15,6 +15,13 @@ type HookPatternProps = {
     path: string
 }
 
+/**
+ * The custom hook pattern article: the context, the provider and the hook that reads them.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <HookPattern pageName="Hook Pattern" path={path} />
+ */
 export const HookPattern = ({ pageName, path }: HookPatternProps) => {
     const references = getReferenceList(path)
     const [value, setValue] = useState<boolean>()

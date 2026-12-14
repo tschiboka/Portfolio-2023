@@ -26,12 +26,23 @@ result (`/review-file` returns it), nor the fixes (`/address`, `/implement`).
   reviewed by omission.
 - **One aggregated table, not one per file.** The `/review-file` results are the
   evidence; this skill produces the summary over them.
-- **Cross-file findings are separate.** A duplicated pattern, a generalisation
-  opportunity, or two siblings that have drifted are not any one file's finding.
+- **Cross-file findings are separate.** None of the five below belongs to any one
+  file's result.
+- **The cross-file list is five questions**, each naming the files it relates:
+    - _Duplication_ — do two siblings hold the same block that wants one shared home?
+    - _Generalisation_ — is the difference between them data rather than code?
+    - _Drift_ — do they solve one problem two ways: naming, error handling, state shape?
+    - _Contract_ — has a request/response pair two features share diverged?
+    - _Promotion_ — has a domain type or helper reached its second consumer without
+      moving to `common/types` or `common/utils`? A single file cannot see this.
 - **Scope is confirmed, not assumed.** A boundary that is unclear, or that spans
   more than one folder, gets granular options before any file is opened.
 - **Never invent a rule**, and state what could not be verified — as in
   `/review-file`.
+- **The gate runs once, before the first file.** `npm run lint` over the feature
+  is the registry's answer for every file in scope; a file it fails is reported as
+  blocked and gets no per-file result until it passes. The gate's own list is
+  never repeated in either table.
 
 ### The aggregated table
 
@@ -40,6 +51,9 @@ One row per in-scope file, summarising rather than repeating.
 ```text
 | #   | File | Skill | Findings | Sufficient |
 ```
+
+`Sufficient` answers `YES`, `NO` or `BLOCKED` — a blocked file has no findings of
+its own until the gate passes.
 
 Cross-file findings are a second table, since they belong to no single file:
 
@@ -55,9 +69,10 @@ Cross-file findings are a second table, since they belong to no single file:
 3. Confirm the scope.
 4. Determine the domains involved.
 5. Identify every in-scope file.
-6. Run `/review-file` for each.
-7. Track an explicit result per file. Nothing is reviewed without one.
-8. Return one aggregated table, and report any file that was not reviewed.
-9. Add the cross-file and feature-level findings as their own list.
-10. Offer `/address` per finding, and `/document-done` once the feature is
+6. Run the gate over that list, and mark every file it fails as blocked.
+7. Run `/review-file` for each file the gate passes.
+8. Track an explicit result per file. Nothing is reviewed without one.
+9. Return one aggregated table, and report any file that was not reviewed.
+10. Add the cross-file and feature-level findings as their own list.
+11. Offer `/address` per finding, and `/document-done` once the feature is
     sufficient.

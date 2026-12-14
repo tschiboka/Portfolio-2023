@@ -1,6 +1,11 @@
 import { basename } from 'node:path'
 import { ErrorMessage } from './RoleExportName.constants.js'
-import { defaultNameOf, expectationFor, exportedName, messageFor } from './RoleExportName.utils.js'
+import {
+    getDefaultName,
+    getExpectationFor,
+    getExportedName,
+    getMessageFor,
+} from './RoleExportName.utils.js'
 import { isDefined, isNonEmpty, isOneOf } from '../../common/utils/Predicate/Predicate.js'
 import type { Rule } from 'eslint'
 import type { Optional } from '../../common/utils/Generics/Generics.types.js'
@@ -13,7 +18,7 @@ const Eslint = {
         },
         create(context) {
             const fileName = basename(context.filename)
-            const expectation = expectationFor(fileName)
+            const expectation = getExpectationFor(fileName)
             if (!isDefined(expectation)) return {}
 
             const found: string[] = []
@@ -24,7 +29,7 @@ const Eslint = {
                     if (isOneOf(expectation.expected, found)) return
 
                     context.report({
-                        message: messageFor(
+                        message: getMessageFor(
                             fileName,
                             expectation.role,
                             expectation.expected,
@@ -35,12 +40,12 @@ const Eslint = {
                 },
                 ExportAllDeclaration(node) {
                     firstExportLine ??= node.loc?.start.line
-                    const name = isDefined(node.exported) ? exportedName(node.exported) : null
+                    const name = isDefined(node.exported) ? getExportedName(node.exported) : null
                     if (isDefined(name)) found.push(name)
                 },
                 ExportDefaultDeclaration(node) {
                     firstExportLine ??= node.loc?.start.line
-                    found.push(defaultNameOf(node.declaration) ?? 'default')
+                    found.push(getDefaultName(node.declaration) ?? 'default')
                 },
                 ExportNamedDeclaration(node) {
                     firstExportLine ??= node.loc?.start.line
@@ -48,7 +53,7 @@ const Eslint = {
 
                     if (isNonEmpty(specifiers))
                         specifiers.forEach((specifier) => {
-                            const name = exportedName(specifier.exported)
+                            const name = getExportedName(specifier.exported)
                             if (isDefined(name)) found.push(name)
                         })
                     else if (!isDefined(declaration)) return

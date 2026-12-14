@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { WdaClientSessionState, WdaWsRequest, WdaWsResponse } from '@common-types'
 import type { Nullable, VoidFunction } from '@common-utils'
 
@@ -31,6 +32,10 @@ export type {
 export type SessionDefault = { state: WdaClientSessionState }
 
 // --- FE-only types ---
+
+export type SessionProviderProps = { children: ReactNode }
+
+export type SessionWebSocketProviderProps = { children: ReactNode }
 
 export type SessionContextType = {
     sessionId: string

@@ -1,3 +1,8 @@
+/**
+ * The origin a visit is recorded against: localhost while developing, the deployed host otherwise.
+ *
+ * @returns the URL the visit is posted to.
+ */
 export const getURL = () => {
     // Skip Posting Localhost Visits
     const hostname = window.location.hostname // Get the current hostname (domain) of the website

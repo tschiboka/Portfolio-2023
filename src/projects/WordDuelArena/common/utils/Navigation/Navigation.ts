@@ -2,6 +2,9 @@
 import { Browser, Url } from '@common-utils'
 import { NavigationProps } from './Navigation.types'
 
+/**
+ * The arena's routes, and the paths it builds to reach them.
+ */
 export class Navigation {
     static readonly NavigationPaths = {
         SESSION: 'session',

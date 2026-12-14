@@ -8,8 +8,13 @@ import type { ActionMenuProps } from './ActionMenu.types'
 import type { AnchorResult } from './Overlay.types'
 import './Overlay.styles.css'
 
-const { ArrowClass, getAnchorPosition } = PopupUtils
-
+/**
+ * The short menu a control opens, placed against it and closed by a click elsewhere.
+ *
+ * @param props - the control it points at, the items it offers, and what a close runs.
+ * @example
+ * <ActionMenu anchorRef={buttonRef} items={items} onClose={close} />
+ */
 export const ActionMenu = ({
     anchorRef,
     items,
@@ -25,7 +30,8 @@ export const ActionMenu = ({
     useLayoutEffect(() => {
         const anchorEl = anchorRef?.current
         const menuEl = menuRef.current
-        if (anchorEl && menuEl) setAnchorResult(getAnchorPosition(anchorEl, menuEl, align))
+        if (anchorEl && menuEl)
+            setAnchorResult(PopupUtils.getAnchorPosition(anchorEl, menuEl, align))
     }, [anchorRef, align])
 
     useEffect(() => {
@@ -77,7 +83,7 @@ export const ActionMenu = ({
         >
             {anchorResult && (
                 <span
-                    className={`Overlay--popup__arrow ${ArrowClass[anchorResult.arrow]}`}
+                    className={`Overlay--popup__arrow ${PopupUtils.ArrowClass[anchorResult.arrow]}`}
                     style={anchorResult.arrowStyle}
                 />
             )}

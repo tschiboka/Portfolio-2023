@@ -2,6 +2,13 @@
 import { type ReactNode } from 'react'
 import { TableSlotsUtils } from './TableSlots.utils'
 
+/**
+ * The parts a table lets its caller place: a header, an info line, a legend, the filters, the
+ * download control and the empty state. A part nobody declares draws nothing.
+ *
+ * @example
+ * <Table.Slots.Header><Heading>Visits</Heading></Table.Slots.Header>
+ */
 export const TableSlots = {
     Header: TableSlotsUtils.createSlot('Table.Header', ({ children }: { children?: ReactNode }) => (
         <>{children}</>

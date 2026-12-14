@@ -11,6 +11,13 @@ type LikeButtonProps = {
     setArticleLiked: (liked: boolean) => void
 }
 
+/**
+ * The like control under an article: the count it holds, and the one call that raises it.
+ *
+ * @param props - the article's path, its likes, and whether this reader has liked it.
+ * @example
+ * <LikeButton path={path} likes={12} articleLiked={false} setArticleLiked={setLiked} />
+ */
 export const LikeButton = ({ path, likes, articleLiked, setArticleLiked }: LikeButtonProps) => {
     const { mutate: doPostLike } = LikeQueries.usePost()
 

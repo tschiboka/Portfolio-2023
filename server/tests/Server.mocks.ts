@@ -9,10 +9,10 @@ const settings = MockBuilder<SettingsInput>({
     maxUsers: 2,
     enableMaintenanceMode: false,
     enableUserRegistration: true,
-    enableAutomaticLogoff: true,
     enabledFeatures: ['first-feature', 'second-feature'],
     registrationTokensExpireInMs: DateTime.Units.Ms.fromHour(1),
     sessionTokensExpireInMs: DateTime.Units.Ms.fromHour(1),
+    sessionHeartbeatInMs: DateTime.Units.Ms.fromHour(1),
 })
 
 /** An active, verified user, ready to be saved as it stands. */

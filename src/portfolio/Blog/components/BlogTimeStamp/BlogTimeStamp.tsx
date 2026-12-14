@@ -8,6 +8,13 @@ type BlogTimeStampProps = {
     updated?: string
 }
 
+/**
+ * When a post was written, and when it last changed.
+ *
+ * @param props - the dates it prints.
+ * @example
+ * <BlogTimeStamp created={created} updated={updated} />
+ */
 export const BlogTimeStamp = ({ created, updated }: BlogTimeStampProps) => {
     const createdDisplay = DateTime.Format.to('DisplayLongDate', created) ?? created
     const updatedDisplay = updated

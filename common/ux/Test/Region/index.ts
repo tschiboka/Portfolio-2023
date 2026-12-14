@@ -1,1 +1,2 @@
-export { RegionAccessor, Region } from './Region'
+export { Region } from './Region'
+export { RegionAccessor } from './Region.accessor'

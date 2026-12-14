@@ -2,6 +2,12 @@
 import { Box, Link, Paragraph } from '@common-ux'
 import './ProgrammingBuddy.scss'
 
+/**
+ * The programming buddy section of the home page.
+ *
+ * @example
+ * <ProgrammingBuddy />
+ */
 export const ProgrammingBuddy = () => (
     <>
         <Paragraph>

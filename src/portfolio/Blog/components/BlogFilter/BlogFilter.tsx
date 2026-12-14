@@ -16,6 +16,13 @@ type BlogFilterProps = {
     onSortBy: (sortBy: BlogSortBy) => void
 }
 
+/**
+ * The blog's filters: the badges to keep, the order to read them in, and the counts they leave.
+ *
+ * @param props - the chosen badges, the two counts, and the handlers that change them.
+ * @example
+ * <BlogFilter selectedLanguages={chosen} totalCount={12} filteredCount={4} onToggle={toggle} onClear={clear} sortedBy={sort} onSortBy={setSort} />
+ */
 export const BlogFilter = ({
     selectedLanguages,
     totalCount,

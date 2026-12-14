@@ -1,1 +1,2 @@
-export { IconAccessor, Icon } from './Icon'
+export { Icon } from './Icon'
+export { IconAccessor } from './Icon.accessor'

@@ -53,8 +53,26 @@ export type TypedResponse<T = unknown> = Response<T | ErrorResponse>
 
 // Generic error response for all API endpoints — `message` is optional because a
 // failure may carry none; callers fall back to a client message via `errorMessage`.
+// `title`, `detail` and `data` are what a failure may add when the client can do
+// more with it than say it out loud.
 export type ErrorResponse = {
     message?: string
+    /** A headline the client shows as written, where the server has one worth showing. */
+    title?: string
+    /** The answer itself, for the client to unfold rather than shout. */
+    detail?: string
+    /** Whatever the client needs in order to act on the failure. */
+    data?: Dictionary
+}
+
+/** What an error carries beside its message: the client may read any of it, or none. */
+export type ErrorContext = Omit<ErrorResponse, 'message'>
+
+// The JWT payload a signed auth token carries.
+export type UserToken = {
+    id?: string
+    isAdmin: boolean
+    [key: string]: unknown
 }
 
 // The minimal subset of a user that permission checks rely on (duck-typed: a User doc or token).

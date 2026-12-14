@@ -1,3 +1,4 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import BoyAvatar from '@projects/assets/wordduelarena/player_1.jpg'
 import GirlAvatar from '@projects/assets/wordduelarena/player_2.jpg'
 import { SessionHooks } from '../../Session.hooks'
@@ -7,6 +8,13 @@ type AvatarProps = {
     slot: PlayerSlot
 }
 
+/**
+ * One player's avatar, dimmed while they are not connected.
+ *
+ * @param props - which side of the header it sits on.
+ * @example
+ * <Avatar slot="me" />
+ */
 export const Avatar = ({ slot }: AvatarProps) => {
     const { sessionState } = SessionHooks.useContext()
     if (!sessionState?.players || !sessionState.role) return null

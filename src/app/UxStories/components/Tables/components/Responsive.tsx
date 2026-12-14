@@ -1,10 +1,15 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { TablesMocks } from '../Tables.mocks'
 import { TablesCode } from '../Tables.code'
 import type { BreakpointRow, Row } from '../Tables.types'
 
-const { rows, breakpointData } = TablesMocks
-
+/**
+ * The table story for how it folds down on a narrow screen.
+ *
+ * @example
+ * <Responsive />
+ */
 export const Responsive = () => (
     <>
         <Heading as="h2" id="responsive">
@@ -23,7 +28,7 @@ export const Responsive = () => (
             <Table<BreakpointRow>
                 title="Breakpoints"
                 ariaLabel="Breakpoints reference table"
-                data={breakpointData}
+                data={TablesMocks.breakpointData}
                 columns={[
                     { header: 'Property', accessor: 'property' },
                     { header: '2xs', accessor: '2xs', breakpoint: '2xs' },
@@ -49,7 +54,7 @@ export const Responsive = () => (
             <Table<Row>
                 title="Accordion breakpoint"
                 ariaLabel="Accordion breakpoint demo table"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },

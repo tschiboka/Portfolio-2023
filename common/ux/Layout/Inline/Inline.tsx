@@ -1,8 +1,13 @@
 import { StackSelectors } from '../Stack'
 import type { InlineProps } from './Inline.types'
 
-const { selectAlign, selectJustify } = StackSelectors
-
+/**
+ * A row that never wraps, for labels and controls that belong on one line.
+ *
+ * @param props - what it holds, and how the children align and space.
+ * @example
+ * <Inline gap={8}><Pill label="Draft" /><Pill label="Live" /></Inline>
+ */
 export const Inline = ({
     children,
     ariaLabel,
@@ -26,8 +31,8 @@ export const Inline = ({
         style={{
             display: 'flex',
             flexDirection: 'row',
-            alignItems: selectAlign(align),
-            justifyContent: selectJustify(justify),
+            alignItems: StackSelectors.selectAlign(align),
+            justifyContent: StackSelectors.selectJustify(justify),
             gap: gap ? `${gap}px` : undefined,
             flexWrap: wrap ? 'wrap' : undefined,
             ...style,

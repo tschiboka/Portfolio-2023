@@ -9,6 +9,13 @@ type SuggestedArticlesProps = {
     articles?: string[]
 }
 
+/**
+ * The other posts offered under the one being read.
+ *
+ * @param props - the articles to suggest.
+ * @example
+ * <SuggestedArticles articles={articles} />
+ */
 export const SuggestedArticles = ({ articles }: SuggestedArticlesProps) => {
     const { data: visitsData } = VisitQueries.Summary.useGet()
     const { data: likesData } = LikeQueries.Summary.useGet()

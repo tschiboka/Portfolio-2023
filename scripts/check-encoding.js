@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ansi } from './ansi.js'
@@ -40,7 +40,7 @@ const Skipped = [/^rules\/dist\//, /^node_modules\//, /\.generated\./]
  */
 const Doubled = /[\u00C3\u00C2]/
 
-/** Every tracked file worth reading. */
+/** Every tracked file worth reading, as the worktree holds it. */
 const trackedFiles = () =>
     execSync('git ls-files -z', { cwd: root })
         .toString()
@@ -48,6 +48,8 @@ const trackedFiles = () =>
         .filter((file) => file !== '')
         .filter((file) => TextExtensions.has(extname(file)) || TextNames.has(file))
         .filter((file) => Skipped.every((pattern) => !pattern.test(file)))
+        // The index names a file the worktree has already deleted, and there are no bytes left to read.
+        .filter((file) => existsSync(join(root, file)))
 
 /** The first doubled character in a file, with the line and a fragment of it around it. */
 const findingIn = (file) => {

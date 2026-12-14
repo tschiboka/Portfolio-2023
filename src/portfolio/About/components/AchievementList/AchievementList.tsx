@@ -8,6 +8,13 @@ type AchievementListProps = {
     achievements: Achievement[]
 }
 
+/**
+ * A titled group of achievements, one list item apiece.
+ *
+ * @param props - the achievements to list.
+ * @example
+ * <AchievementList achievements={academicAchievements} />
+ */
 export const AchievementList = ({ achievements }: AchievementListProps) => (
     <List
         className="AchievementList"

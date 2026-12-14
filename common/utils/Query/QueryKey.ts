@@ -1,39 +1,12 @@
-import { isDefined } from '../Predicate'
-import type { CacheKey, CacheKeyState } from './QueryKey.types'
-import type { Dictionary } from '../Generics'
+import { CacheKeyBuilder } from './CacheKeyBuilder'
 
-export class CacheKeyBuilder {
-    private readonly state: CacheKeyState
-
-    constructor(key: string) {
-        this.state = { key }
-    }
-
-    feature(feature: string): CacheKeyBuilder {
-        return Object.assign(new CacheKeyBuilder(this.state.key), {
-            state: { ...this.state, feature },
-        })
-    }
-
-    byId(id?: string | number): CacheKeyBuilder {
-        return Object.assign(new CacheKeyBuilder(this.state.key), {
-            state: { ...this.state, id },
-        })
-    }
-
-    byFilters(filters: Dictionary): CacheKeyBuilder {
-        return Object.assign(new CacheKeyBuilder(this.state.key), {
-            state: { ...this.state, filters },
-        })
-    }
-
-    build(): CacheKey {
-        return [this.state.key, this.state.feature, this.state.id, this.state.filters].filter(
-            isDefined,
-        )
-    }
-}
-
+/**
+ * Every key the queries are filed under, one getter per feature, so a key is written once and
+ * read wherever it is needed.
+ *
+ * @example
+ * QueryKey.Categories.feature('list').build()
+ */
 export const QueryKey = {
     get Likes() {
         return new CacheKeyBuilder('likes')
@@ -93,5 +66,3 @@ export const QueryKey = {
         return new CacheKeyBuilder('activity-feed')
     },
 }
-
-export type { CacheKey } from './QueryKey.types'

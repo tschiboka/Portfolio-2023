@@ -12,6 +12,15 @@ type XmasFormCanvasProps = {
     lightSize?: number
 }
 
+/**
+ * The canvas the advent lights are strung across.
+ *
+ * @param props - what hangs on it, and how many lights to string.
+ * @example
+ * <XmasFormCanvas lightCount={24}>
+ *     <Form />
+ * </XmasFormCanvas>
+ */
 export const XmasFormCanvas = ({
     children,
     lightCount = XmasFormCanvasDefaults.lightCount,
@@ -50,7 +59,7 @@ export const XmasFormCanvas = ({
     }
 
     const createLights = (width: number, height: number): Light[] =>
-        Arrays.times(lightCount, (i) => {
+        Arrays.generate(lightCount, (i) => {
             const { initialOpacity, palette } = XmasFormCanvasConstants
             const colors = [palette.red, palette.green]
             const progress = i / lightCount

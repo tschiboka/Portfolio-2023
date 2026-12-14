@@ -1,6 +1,5 @@
 import { useEffect, RefObject, Dispatch, SetStateAction } from 'react'
 import { LetterPosition, TouchState } from './LetterWheel.types'
-import { LetterWheelHandlers } from './LetterWheel.handlers'
 import { LetterWheelUtils } from './LetterWheel.utils'
 import { WebSocketRequest } from '../../Session.types'
 import type { Dictionary, Nullable } from '@common-utils'
@@ -16,6 +15,11 @@ type UseListenersProps = {
     send: (msg: WebSocketRequest) => void
 }
 
+/**
+ * The listeners the wheel lives on: the keyboard that spells, the resize that re-measures it, and the touch that drags across it.
+ *
+ * @param props - the refs it reads, the letters it draws, and the state it writes back.
+ */
 const useListeners = ({
     containerRef,
     wheelRef,
@@ -29,7 +33,7 @@ const useListeners = ({
     // Keyboard
     useEffect(() => {
         if (!allowKeyboardInput) return
-        const handler = LetterWheelHandlers.createHandleKeyPress({
+        const handler = LetterWheelUtils.createHandleKeyPress({
             touchState,
             setTouchState,
             send,
@@ -59,9 +63,9 @@ const useListeners = ({
         if (!wheel) return
 
         const handlers: Dictionary<EventListener> = {
-            touchstart: LetterWheelHandlers.createHandleTouchStart({ setTouchState }),
-            touchmove: LetterWheelHandlers.createHandleTouchMove({ setTouchState }),
-            touchend: LetterWheelHandlers.createHandleTouchEnd({ touchState, setTouchState, send }),
+            touchstart: LetterWheelUtils.createHandleTouchStart({ setTouchState }),
+            touchmove: LetterWheelUtils.createHandleTouchMove({ setTouchState }),
+            touchend: LetterWheelUtils.createHandleTouchEnd({ touchState, setTouchState, send }),
         }
 
         Object.entries(handlers).forEach(([event, handler]) =>

@@ -6,6 +6,11 @@ import { ClockData } from '.'
 import { ClockConstants } from './Clock.constants'
 import type { Nullable } from '@common-utils'
 
+/**
+ * The moment as the face prints it.
+ *
+ * @returns the date, and the parts the hands and the caption read.
+ */
 const getDateTime = (): ClockData => {
     const dateTime = Date.now()
     return {
@@ -21,12 +26,24 @@ const getDateTime = (): ClockData => {
 }
 
 type StartLoopProps = { setClock: (clock: Nullable<ClockData>) => void }
+/**
+ * Ticks the clock once a second.
+ *
+ * @param props - the writer each tick hands a new moment to.
+ * @returns the interval, to clear when the screen goes.
+ */
 const startLoop = ({ setClock }: StartLoopProps) =>
     setInterval(() => {
         const updatedDateTime = getDateTime()
         setClock(updatedDateTime)
     }, DateTime.Units.Ms.fromSec())
 
+/**
+ * The three hands, each with the length, colour and width it is drawn at.
+ *
+ * @param props - the moment the hands show.
+ * @returns one description per hand.
+ */
 const getHands = ({ sec, min, hour }: ClockData) => [
     {
         radiusFactor: 0.9,
@@ -51,28 +68,51 @@ const getHands = ({ sec, min, hour }: ClockData) => [
     },
 ]
 
+/**
+ * Draws the hour, minute and second hands for the moment given.
+ *
+ * @param clock - the moment to draw.
+ * @param canvasObj - the canvas to draw on.
+ */
 const drawHands = (clock: ClockData, canvasObj: CanvasType) => {
-    const { radius, centre, line } = canvasObj
+    const { radius, centre, drawLine } = canvasObj
 
     const hands = getHands(clock)
     hands.map(({ radiusFactor, color, value, width, degrees }) => {
         const angle = getAngle(value || 0, degrees)
-        drawLineFromCentre(centre, angle, radius * radiusFactor, width, color, line)
+        drawLineFromCentre(centre, angle, radius * radiusFactor, width, color, drawLine)
     })
 }
 
+/**
+ * The angle a position on the face sits at.
+ *
+ * @param unit - the position within the face.
+ * @param degrees - how many units make a full turn.
+ * @returns the angle in radians.
+ */
 const getAngle = (unit: number, degrees: number) => {
     const secAngleDegrees = (unit / degrees) * 360
     return (secAngleDegrees * Math.PI) / 180
 }
 
+/**
+ * A line from the face's centre out to one position on its rim.
+ *
+ * @param centre - the face's centre, in pixels.
+ * @param angle - where the line points, in radians.
+ * @param radius - how far it reaches.
+ * @param width - the line's width.
+ * @param color - the line's colour.
+ * @param drawLine - the canvas call it draws through.
+ */
 const drawLineFromCentre = (
     centre: Centre,
     angle: number,
     radius: number,
     width: number,
     color: string,
-    line: (line: Line) => void,
+    drawLine: (line: Line) => void,
 ) => {
     const x = centre.x + radius * Math.sin(angle) - width / 2
     const y = centre.y - radius * Math.cos(angle) - width / 2
@@ -88,9 +128,18 @@ const drawLineFromCentre = (
         },
         config: { color, width },
     }
-    line(props)
+    drawLine(props)
 }
 
+/**
+ * A circle drawn from the face's centre.
+ *
+ * @param canvasObj - the canvas it draws on.
+ * @param radius - the circle's radius.
+ * @param width - its stroke width.
+ * @param color - its colour.
+ * @param fill - whether it is filled rather than stroked.
+ */
 const drawFromCentre = (
     canvasObj: CanvasType,
     radius: number,
@@ -98,7 +147,7 @@ const drawFromCentre = (
     color: string,
     fill: boolean,
 ) => {
-    const { circle, centre } = canvasObj
+    const { drawCircle, centre } = canvasObj
     const props = {
         start: {
             x: { value: centre.x, type: 'px' as const },
@@ -107,11 +156,16 @@ const drawFromCentre = (
         radius,
         config: { color, width, fill },
     }
-    circle(props)
+    drawCircle(props)
 }
 
+/**
+ * The minute marks and hour ticks, over the gloss that lifts the centre.
+ *
+ * @param canvasObj - the canvas to draw on.
+ */
 const drawGrooves = (canvasObj: CanvasType) => {
-    const { radius, centre, line } = canvasObj
+    const { radius, centre, drawLine } = canvasObj
 
     const degreesMin = [...Array(ClockConstants.minutesPerHour).keys()]
     degreesMin.map((degree) =>
@@ -121,7 +175,7 @@ const drawGrooves = (canvasObj: CanvasType) => {
             radius,
             1,
             '#333',
-            line,
+            drawLine,
         ),
     )
 
@@ -135,7 +189,7 @@ const drawGrooves = (canvasObj: CanvasType) => {
             radius,
             ClockConstants.hourTickWidth,
             '#333',
-            line,
+            drawLine,
         ),
     )
 

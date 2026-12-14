@@ -1,3 +1,4 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Section } from '@common-ux'
 import { TablesCode } from '../Tables.code'
 import {
@@ -7,6 +8,12 @@ import {
     SortingWithPaginationDemo,
 } from '../Tables.demos'
 
+/**
+ * The table story for sorting by a column.
+ *
+ * @example
+ * <Sorting />
+ */
 export const Sorting = () => (
     <>
         <Heading as="h2" id="sorting">

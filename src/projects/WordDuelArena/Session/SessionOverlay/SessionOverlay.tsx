@@ -7,13 +7,19 @@ import { SessionWebSocketHooks } from '../SessionWebSocket.hooks'
 import type { VoidFunction } from '@common-utils'
 import './SessionOverlay.styles.css'
 
-export const SessionOverlay = ({
-    enterFullScreen,
-    isFullscreen,
-}: {
+type SessionOverlayProps = {
     enterFullScreen: VoidFunction
     isFullscreen: boolean
-}) => {
+}
+
+/**
+ * The overlay that covers the game while the socket connects, waits for an opponent, or reports a result.
+ *
+ * @param props - the full-screen controls its buttons offer.
+ * @example
+ * <SessionOverlay enterFullScreen={enter} isFullscreen={isFull} />
+ */
+export const SessionOverlay = ({ enterFullScreen, isFullscreen }: SessionOverlayProps) => {
     const { orientation, isMobile } = BrowserHooks.useOrientation()
     const { sessionState } = SessionHooks.useContext()
     const { errorMessage } = SessionWebSocketHooks.useContext()

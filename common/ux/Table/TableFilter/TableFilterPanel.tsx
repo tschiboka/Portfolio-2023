@@ -1,41 +1,31 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react'
 import { FilterInput } from './FilterInput'
+import { TableFilterPanelUtils } from './TableFilterPanel.utils'
 import type { TableFilterPanelHandle } from './TableFilter.types'
 import type { FilterValues, TableFilterPanelProps } from './TableFilterPanel.types'
-import type { TableFilteringInput } from '../Table.types'
 import './TableFilterPanel.styles.css'
 
-const getDefaultValue = (input: TableFilteringInput): unknown => {
-    switch (input.type) {
-        case 'checkbox':
-            return false
-        case 'option':
-            return ''
-        default:
-            return ''
-    }
-}
-
-const buildDefaults = (inputs: TableFilteringInput[]): FilterValues =>
-    Object.fromEntries(inputs.map((i) => [i.key, getDefaultValue(i)]))
-
-// Fill any unset/undefined filter value with its input's default so inputs render controlled.
-const normalizeValues = (inputs: TableFilteringInput[], values: FilterValues): FilterValues =>
-    Object.fromEntries(
-        inputs.map((input) => [input.key, values[input.key] ?? getDefaultValue(input)]),
-    )
-
+/**
+ * The panel a table filters through, its controls built from the filters the table declares.
+ *
+ * @param props - the filters it edits, and the id the panel carries.
+ * @example
+ * <TableFilterPanel id="visits" filtering={filtering} />
+ */
 export const TableFilterPanel = forwardRef<TableFilterPanelHandle, TableFilterPanelProps>(
     ({ id, filtering }, ref) => {
         const [values, setValues] = useState<FilterValues>(() =>
-            normalizeValues(filtering.inputs, filtering.values ?? {}),
+            TableFilterPanelUtils.normalizeValues(filtering.inputs, filtering.values ?? {}),
         )
 
         // Keep the form in sync when the applied filters change externally (URL hydration,
         // back/forward), without clobbering the user's in-progress draft (only committed
         // `filtering.values` changes trigger this).
         useEffect(
-            () => setValues(normalizeValues(filtering.inputs, filtering.values ?? {})),
+            () =>
+                setValues(
+                    TableFilterPanelUtils.normalizeValues(filtering.inputs, filtering.values ?? {}),
+                ),
             [filtering.inputs, filtering.values],
         )
 
@@ -43,7 +33,7 @@ export const TableFilterPanel = forwardRef<TableFilterPanelHandle, TableFilterPa
             setValues((prev) => ({ ...prev, [key]: value }))
 
         const handleReset = useCallback(() => {
-            const defaults = buildDefaults(filtering.inputs)
+            const defaults = TableFilterPanelUtils.buildDefaults(filtering.inputs)
             setValues(defaults)
             filtering.onFilter(defaults)
         }, [filtering])

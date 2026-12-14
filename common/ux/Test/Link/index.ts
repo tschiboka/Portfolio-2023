@@ -1,1 +1,2 @@
-export { LinkAccessor, Link } from './Link'
+export { Link } from './Link'
+export { LinkAccessor } from './Link.accessor'

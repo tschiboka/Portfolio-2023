@@ -4,6 +4,12 @@ import { ClockData, ClockFaceCanvas, ClockUtils } from '.'
 import type { Nullable } from '@common-utils'
 import './Clock.scss'
 
+/**
+ * The clock screen: a canvas face redrawn as the hands move.
+ *
+ * @example
+ * <Clock />
+ */
 export const Clock = () => {
     const [clock, setClock] = useState<Nullable<ClockData>>(null)
 

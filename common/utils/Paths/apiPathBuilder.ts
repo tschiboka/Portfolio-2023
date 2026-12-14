@@ -9,11 +9,11 @@ import type { PathKey, ServerGroup } from './Path.types'
  * @param group - The group the key lives in. Defaults to `'Api'`.
  * @example
  * ```ts
- * apiPathBuilder('Login')                       // http://localhost:5000/api/user/login
- * apiPathBuilder('Gym', 'Projects')             // http://localhost:5000/projects/gym
+ * buildApiPath('Login')                       // http://localhost:5000/api/user/login
+ * buildApiPath('Gym', 'Projects')             // http://localhost:5000/projects/gym
  * ```
  */
-export const apiPathBuilder = (key: PathKey, group: ServerGroup = 'Api'): string => {
+export const buildApiPath = (key: PathKey, group: ServerGroup = 'Api'): string => {
     const endpoints = Paths.Server[group] as Record<PathKey, string>
 
     return `${getURL()}/${endpoints[key]}`

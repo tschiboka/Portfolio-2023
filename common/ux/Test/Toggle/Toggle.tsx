@@ -1,22 +1,11 @@
+import { ToggleAccessor } from './Toggle.accessor'
 import { Accessor } from '../Accessor'
 
-export class ToggleAccessor extends Accessor {
-    get Get() {
-        return {
-            ...super.Get,
-            active: () => this.element.getAttribute('aria-checked') === 'true',
-            role: () => this.element.getAttribute('role'),
-        }
-    }
-
-    get Do() {
-        return {
-            ...super.Do,
-            toggle: async (): Promise<void> => await Accessor.user.click(this.element),
-        }
-    }
-}
-
+/**
+ * The toggle a story draws, and the press that flips it.
+ *
+ * @param label - the toggle's label, where it has one.
+ */
 export const Toggle = (label?: string | RegExp): ToggleAccessor => {
     const element = label
         ? Accessor.screen.getByLabelText(label)

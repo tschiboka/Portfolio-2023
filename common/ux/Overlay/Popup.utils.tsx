@@ -4,14 +4,17 @@ import { FaExclamationCircle, FaExclamationTriangle, FaInfoCircle, FaLock } from
 import { PopupArrow, PopupMode, PopupSize, AnchorAlign, AnchorResult } from './Overlay.types'
 import type { CSSProperties, ReactNode } from 'react'
 
+/** How far the arrow stands off the panel it belongs to. */
 const ARROW_GAP = 10
 
+/** How wide each size opens, from the narrowest to the widest. */
 const SizeStyle: Record<PopupSize, CSSProperties> = {
     sm: { minWidth: 280, maxWidth: 360 },
     md: { minWidth: 360, maxWidth: 480 },
     lg: { minWidth: 480, maxWidth: 640 },
 }
 
+/** The class each tone paints the panel with. */
 const ModeClass: Record<PopupMode, string> = {
     primary: 'Overlay--popup--primary',
     warning: 'Overlay--popup--warning',
@@ -19,6 +22,7 @@ const ModeClass: Record<PopupMode, string> = {
     info: 'Overlay--popup--info',
 }
 
+/** The mark each tone shows where the caller gives none. */
 const DefaultIcon: Record<PopupMode, ReactNode> = {
     primary: <FaLock />,
     warning: <FaExclamationTriangle />,
@@ -26,6 +30,7 @@ const DefaultIcon: Record<PopupMode, ReactNode> = {
     info: <FaInfoCircle />,
 }
 
+/** The class that puts the arrow on the edge facing the anchor. */
 const ArrowClass: Record<PopupArrow, string> = {
     top: 'Overlay--popup__arrow--bottom',
     bottom: 'Overlay--popup__arrow--top',
@@ -33,6 +38,14 @@ const ArrowClass: Record<PopupArrow, string> = {
     right: 'Overlay--popup__arrow--left',
 }
 
+/**
+ * Where the popup is placed against the element it was opened from.
+ *
+ * @param anchorEl - the element the popup points at.
+ * @param popupEl - the popup itself, measured for its size.
+ * @param align - which of the anchor's edges it lines up with.
+ * @returns the position and size it is drawn at.
+ */
 const getAnchorPosition = (
     anchorEl: HTMLElement,
     popupEl: HTMLElement,
@@ -116,6 +129,11 @@ const getAnchorPosition = (
     }
 }
 
+/**
+ * Stops the page behind an open overlay from scrolling.
+ *
+ * @returns the release that restores it.
+ */
 const useScrollLock = () =>
     useLayoutEffect(() => {
         const html = document.documentElement

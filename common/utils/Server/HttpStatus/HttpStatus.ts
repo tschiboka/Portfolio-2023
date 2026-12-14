@@ -1,5 +1,11 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
 /* eslint-disable @typescript-eslint/no-magic-numbers -- the codes are the definitions; no constant can name an HTTP status. */
+/**
+ * The status codes an answer is given, named, so a caller never writes the number.
+ *
+ * @example
+ * HttpStatus.NOT_FOUND // 404
+ */
 export class HttpStatus {
     // 1xx Informational
     static CONTINUE = 100 as const

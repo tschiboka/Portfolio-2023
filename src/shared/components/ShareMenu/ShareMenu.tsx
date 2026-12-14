@@ -16,6 +16,13 @@ type ShareMenuProps = {
     path: string
 }
 
+/**
+ * The row of share targets a page offers, all pointing at its own path.
+ *
+ * @param props - the path the links share.
+ * @example
+ * <ShareMenu path="/blog" />
+ */
 export const ShareMenu = ({ path }: ShareMenuProps) => {
     const domain = 'https://tschiboka.com/#'
 

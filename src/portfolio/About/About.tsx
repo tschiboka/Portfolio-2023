@@ -15,6 +15,13 @@ type AboutProps = {
     path: string
 }
 
+/**
+ * The About screen: how Tivadar came to software, what he studied, and the certificates he holds.
+ *
+ * @param props - the page's name and path, which the screen shell takes.
+ * @example
+ * <About pageName="About" path="/about" />
+ */
 export const About = ({ pageName, path }: AboutProps) => (
     <Screen
         title="tschiboka | About"

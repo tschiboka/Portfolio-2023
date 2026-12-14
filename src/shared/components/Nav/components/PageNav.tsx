@@ -4,21 +4,19 @@ import { isNonEmpty } from '@common-utils'
 import { Session, AppHooks } from '@shared-context'
 import { Logo } from './Logo'
 import { NavMenu } from './NavMenu'
-import { SocialLinks } from './SocialLinks'
-import { SubNavTitle } from './SubNavTitle'
-import { MobileMenu } from '../MobileMenu'
 import { MenuItem, SubmenuState } from '../Nav.types'
 import { Submenu } from '../Submenu'
-import { SubNav } from '../SubNav'
 import { NavDefaults } from '../Nav.defaults'
 import { NavUtils } from '../Nav.utils'
-import type { PageVariant } from './PageNav.types'
+import type { PageNavProps } from './PageNav.types'
 
-type PageNavProps = {
-    variant: PageVariant
-    pageName: string
-}
-
+/**
+ * The page's navigation: the desktop bar, the submenu that follows it, and the phone menu.
+ *
+ * @param props - which set of items to show, and the page's own name.
+ * @example
+ * <PageNav variant="portfolio" pageName="Home" />
+ */
 export const PageNav = ({ variant, pageName }: PageNavProps) => {
     const { mainMenuVisible, subMenuVisible, setSubMenuVisible } = AppHooks.useContext()
     const [submenuStack, setSubmenuStack] = useState<SubmenuState[]>([])
@@ -70,24 +68,3 @@ export const PageNav = ({ variant, pageName }: PageNavProps) => {
         </>
     )
 }
-
-export const PageMobileMenu = ({ variant, pageName }: PageNavProps) => {
-    const isApp = variant === 'app'
-    const items = isApp ? NavDefaults.apiMenu : NavDefaults.portfolioMenu
-
-    return (
-        <MobileMenu
-            items={items}
-            pageName={pageName}
-            className={`MobileMenu--${variant}`}
-            renderImage={NavUtils.getMenuItemImage}
-            extras={
-                <div className="social-links">
-                    <SocialLinks />
-                </div>
-            }
-        />
-    )
-}
-
-export const PageSubNav = () => <SubNav title={<SubNavTitle />} links={<SocialLinks />} />

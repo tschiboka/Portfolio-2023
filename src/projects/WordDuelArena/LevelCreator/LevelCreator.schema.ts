@@ -4,8 +4,16 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { hasLength, isDefined, ValidationMessage } from '@common-utils'
 import { WordConstants } from '@projects/WordDuelArena/common'
 
+/**
+ * Where the list is cut in two: the board mirrors a word against the one that sits the same distance
+ * away, so a row is checked as that pair rather than as the list.
+ */
 const WORDS_PER_COLUMN = WordConstants.maxWordsPerLevel / 2
 
+/**
+ * What a level must be before it is saved: enough words to fill the board, no more than it holds,
+ * and every mirrored pair short enough to share a row.
+ */
 const schema = yup.object({
     selectedWords: yup
         .array(yup.object({ word: yup.string().required() }).required())

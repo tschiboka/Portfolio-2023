@@ -88,7 +88,7 @@ void setup() {
     //  FRETS INIT 
     for (byte ci = 0; ci < COL_LEN; ci++) {                          // Cycle through Columns (Frets)
         pinMode(COLUMN_PINS[ci], INPUT_PULLUP);                      // Column Pull-Up Resistor ON   
-    	  digitalWrite(COLUMN_PINS[ci], HIGH);                         // Set Voltage High
+    	  digitalWrite(COLUMN_PINS[ci], HIGH);                       // Set Voltage High
     }
     
     // STRING INIT
@@ -158,8 +158,8 @@ void loop() {
     digitalWrite(BLU_LED, transactionState);
 
     // Send New State if Changes Detected and Transaction Allowed (Toggle is ON)
-    const bool fretStateChanged = getFretStateChanged();                   // Has Fret State Changed
-    const bool strumStateChanged = getStrumStateChanged();                 // Has Fret State Changed
+    const bool fretStateChanged = getFretStateChanged();             // Has Fret State Changed
+    const bool strumStateChanged = getStrumStateChanged();           // Has Fret State Changed
 
     if (onState && (fretStateChanged || strumStateChanged)) {        // If Communication is On and Either Input Changed
       sendState();                                                   // Send Message Through USB Serial

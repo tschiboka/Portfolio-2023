@@ -3,22 +3,23 @@ import { extractEntities } from './extractEntities'
 import { mergeApiStatuses } from './mergeStatus'
 import { RequestBuilder } from './RequestBuilder'
 import { FeatureQuery } from './FeatureQuery'
-import { errorMessage } from './errorMessage'
+import { getErrorMessage } from './errorMessage'
+import { ApiClient } from './ApiClient'
+import { CacheKeyBuilder } from './CacheKeyBuilder'
+import { QueryKey } from './QueryKey'
 
-export { CacheKeyBuilder, QueryKey } from './QueryKey'
-export { FeatureQuery } from './FeatureQuery'
-export { errorMessage } from './errorMessage'
-export { extractAxiosData } from './extractAxiosData'
-export { extractEntities } from './extractEntities'
-export { RequestBuilder } from './RequestBuilder'
 export const Query = {
+    ApiClient,
+    CacheKeyBuilder,
+    QueryKey,
     extractAxiosData,
     extractEntities,
-    errorMessage,
+    getErrorMessage,
     mergeApiStatuses,
     FeatureQuery,
     RequestBuilder,
 }
-export type { CacheKey } from './QueryKey'
+export type { ApiFailure, ApiFailureEvent, ApiFailureHandler } from './ApiClient.types'
+export type { CacheKey } from './QueryKey.types'
 export type { FeatureQueryBuilt, FeatureQueryChainer } from './FeatureQuery.types'
 export type { ErrorResponse, MergedApiStatus } from './MergeStatus.types'

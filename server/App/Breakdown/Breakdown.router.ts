@@ -1,17 +1,17 @@
 ﻿import express from 'express'
-import { ApiResponder } from '@common-utils'
+import { Server } from '@common-utils'
 import { BreakdownService } from './Breakdown.service'
-import { UsersMiddleware } from '../Users'
+import { AuthMiddleware } from '../Auth'
 import type { PostBackfillReq, PostBackfillRes } from './Breakdown.types'
 
-const { auth, admin } = UsersMiddleware
-
-const router = express.Router()
-
-// POST /api/breakdowns/backfill — rebuild the daily breakdown from raw visit/like records.
-router.post('/backfill', [auth, admin], async (_req: PostBackfillReq, res: PostBackfillRes) => {
-    const data = await BreakdownService.backfill()
-    ApiResponder.ok(res, data)
-})
-
-export { router as BreakdownRouter }
+export const BreakdownRouter = express
+    .Router()
+    // Rebuilds the daily breakdown from raw visit and like records.
+    .post(
+        '/backfill',
+        [AuthMiddleware.authenticate, AuthMiddleware.authorise],
+        async (_req: PostBackfillReq, res: PostBackfillRes) => {
+            const data = await BreakdownService.backfill()
+            Server.ApiResponder.ok(res, data)
+        },
+    )

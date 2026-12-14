@@ -1,10 +1,5 @@
 import { isNull } from '@common-utils'
 import type { Nullable } from '../Generics'
-/**
- * Safe wrapper around localStorage with JSON serialisation.
- * All methods are guarded against inaccessible localStorage
- * and malformed JSON — they degrade gracefully instead of throwing.
- */
 
 const get = <T = unknown>(key: string): Nullable<T> => {
     try {
@@ -40,4 +35,11 @@ const update = <T>(key: string, updater: (prev: Nullable<T>) => T): T => {
     return next
 }
 
+/**
+ * Reading and writing a value under a key, guarded against an inaccessible store and malformed
+ * JSON: a read that fails degrades rather than throwing.
+ *
+ * @example
+ * Storage.set('theme', 'dark')
+ */
 export const Storage = { get, set, remove, update }

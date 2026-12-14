@@ -1,5 +1,8 @@
 import type { CategoryFormData, SubmitDeps } from './Categories.types'
 
+/**
+ * The category form's one flow: it resolves the chosen parent, then posts the category.
+ */
 export const CategoriesHandlers = {
     submit:
         ({ parentOptions, postCategory }: SubmitDeps) =>

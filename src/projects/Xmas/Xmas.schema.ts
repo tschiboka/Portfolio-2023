@@ -6,6 +6,9 @@ import { XmasConstants } from './Xmas.constants'
 import type { ObjectSchema } from 'yup'
 import type { XmasFormData } from './Xmas.types'
 
+/**
+ * What the advent form validates: a name long enough to sign, and a message short enough to read.
+ */
 const schema: ObjectSchema<XmasFormData> = yup.object({
     name: yup
         .string()

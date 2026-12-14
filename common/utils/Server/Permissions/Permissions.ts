@@ -1,4 +1,3 @@
-/* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
 import { ApiResponder } from '../ApiResponder'
 import type { CurrentUser } from '@common-types'
 import type { OwnedResource } from '.'
@@ -21,6 +20,12 @@ const requireOwned = (resource: OwnedResource, user: CurrentUser): void => {
         throw ApiResponder.forbidden()
 }
 
+/**
+ * The ownership rules an admin-managed or user-owned resource is guarded by.
+ *
+ * @example
+ * Permissions.requireOwned(resource, user)
+ */
 export const Permissions = {
     requireAdminManaged,
     requireOwned,

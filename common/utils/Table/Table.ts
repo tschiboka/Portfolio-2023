@@ -24,5 +24,3 @@ export const Table = {
         defaults: TableDefaults.sorting,
     },
 }
-
-export { TableUtils }

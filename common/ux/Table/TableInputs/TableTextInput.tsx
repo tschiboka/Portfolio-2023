@@ -9,6 +9,13 @@ type TableTextInputProps = {
     onChange: (value: string) => void
 }
 
+/**
+ * A text field drawn as a table input.
+ *
+ * @param props - the field it belongs to, and the text it holds.
+ * @example
+ * <TableTextInput id="name" label="Name" value={value} onChange={pick} />
+ */
 export const TableTextInput = ({
     id,
     label,

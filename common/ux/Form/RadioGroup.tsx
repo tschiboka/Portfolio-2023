@@ -10,6 +10,15 @@ type RadioGroupProps = AccessibleProps & {
     error?: string
 }
 
+/**
+ * A named set of radios, with the error that belongs to the set.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <RadioGroup label="Plan" htmlFor="plan">
+ *     <RadioButton name="plan" control={control} value="monthly" onChange={pick} />
+ * </RadioGroup>
+ */
 export const RadioGroup = ({
     label,
     htmlFor,

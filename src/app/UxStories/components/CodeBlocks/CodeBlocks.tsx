@@ -7,6 +7,13 @@ import { StoryNav } from '../StoryNav'
 
 type CodeBlocksProps = { path: string }
 
+/**
+ * The code story: inline code, block code and their themes.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <CodeBlocks path={path} />
+ */
 export const CodeBlocks = ({ path }: CodeBlocksProps) => (
     <Screen
         title="tschiboka | Code Blocks"

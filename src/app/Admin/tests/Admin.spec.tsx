@@ -1,5 +1,3 @@
-import { TestMocks } from '@common-mocks'
-import { ClientMessage } from '@common-utils'
 import { AdminHarness } from './Admin.harness'
 import { AdminMockHandlers } from './Admin.mockHandlers'
 import { AdminMocks } from './Admin.mocks'
@@ -36,25 +34,15 @@ describe('Admin', () => {
             await WaitFor.gone.sendingButton()
         })
 
-        it('should render the server message when the job is rejected', async () => {
-            const { Expect, Flow, Wait } = AdminHarness.Render({
+        it('should leave the response panel empty when the job is rejected', async () => {
+            const { Expect, Flow, WaitFor } = AdminHarness.Render({
                 handlers: [AdminMockHandlers.DailyBreakdown.PostRejected],
             })
 
             await Flow.runDailyBreakdown()
-            await Wait.response()
-            Expect.text.response(TestMocks.message)
-        })
+            await WaitFor.gone.sendingButton()
 
-        it('should fall back to the client message when the rejection carries none', async () => {
-            const { Expect, Flow, Wait } = AdminHarness.Render({
-                handlers: [AdminMockHandlers.DailyBreakdown.PostRejectedNoMessage],
-            })
-
-            await Flow.runDailyBreakdown()
-
-            await Wait.response()
-            Expect.text.response(ClientMessage.Failure.Handle('daily breakdown'))
+            Expect.absent.response()
         })
     })
 

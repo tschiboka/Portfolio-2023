@@ -1,17 +1,15 @@
 import { CodeText } from '@common-ux'
-import { DateTime } from '@common-utils'
+import { BreakdownTableUtils } from './BreakdownTable.utils'
 import { ActivityTypePill } from '../ActivityTypePill'
 import type { TableColumns } from '@common-ux'
 import type { ActivityType } from '@common-types'
 import type { BreakdownRow } from './BreakdownTable.types'
 
-const formatDate = (iso: string) => DateTime.Format.to('DisplayDateTime', iso) ?? iso
-
 export const BreakdownTableColumns: TableColumns<BreakdownRow> = [
     {
         header: 'Date',
         accessor: 'datetime',
-        cell: (cell) => formatDate(String(cell)),
+        cell: (cell) => BreakdownTableUtils.formatDate(String(cell)),
         isSortable: true,
     },
     {

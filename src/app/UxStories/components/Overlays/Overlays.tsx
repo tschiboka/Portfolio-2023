@@ -14,19 +14,22 @@ import {
     Section,
     Stack,
 } from '@common-ux'
-import { PopupMode, PopupSize } from '@common-ux/Overlay/Overlay.types'
 import { OverlaysCode } from './Overlays.code'
+import { OverlaysData } from './Overlays.data'
 import { StoryNav } from '../StoryNav'
 import type { ActionMenuItem } from '@common-ux'
 import type { Nullable } from '@common-utils'
 import './Overlays.styles.css'
 
-const modes: PopupMode[] = ['primary', 'warning', 'danger', 'info']
-const sizes: PopupSize[] = ['sm', 'md', 'lg']
-const aligns = ['start', 'center', 'end'] as const
-
 type OverlaysProps = { path: string }
 
+/**
+ * The overlay story: popups in every mode and size, and the menu that anchors them.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Overlays path={path} />
+ */
 export const Overlays = ({ path }: OverlaysProps) => {
     const [activePopup, setActivePopup] = useState<Nullable<string>>(null)
 
@@ -35,9 +38,9 @@ export const Overlays = ({ path }: OverlaysProps) => {
         () =>
             Object.fromEntries(
                 [
-                    ...modes.map((mode) => `mode-${mode}`),
-                    ...sizes.map((size) => `size-${size}`),
-                    ...aligns.map((align) => `am-align-${align}`),
+                    ...OverlaysData.modes.map((mode) => `mode-${mode}`),
+                    ...OverlaysData.sizes.map((size) => `size-${size}`),
+                    ...OverlaysData.aligns.map((align) => `am-align-${align}`),
                 ].map((id) => [id, createRef<HTMLButtonElement>()]),
             ),
         [],
@@ -109,7 +112,7 @@ export const Overlays = ({ path }: OverlaysProps) => {
                     <Heading as="h3">Modes</Heading>
                     <Paragraph>Each mode has a distinct color scheme and default icon:</Paragraph>
                     <Stack.Horizontal gap="12" wrap>
-                        {modes.map((mode) => (
+                        {OverlaysData.modes.map((mode) => (
                             <Button
                                 key={mode}
                                 ref={loopAnchors[`mode-${mode}`]}
@@ -119,7 +122,7 @@ export const Overlays = ({ path }: OverlaysProps) => {
                             </Button>
                         ))}
                     </Stack.Horizontal>
-                    {modes.map(
+                    {OverlaysData.modes.map(
                         (mode) =>
                             activePopup === `mode-${mode}` && (
                                 <Overlay.Popup
@@ -139,7 +142,7 @@ export const Overlays = ({ path }: OverlaysProps) => {
                     <Heading as="h3">Sizes</Heading>
                     <Paragraph>Popups come in three sizes — sm, md, and lg:</Paragraph>
                     <Stack.Horizontal gap="12" wrap>
-                        {sizes.map((size) => (
+                        {OverlaysData.sizes.map((size) => (
                             <Button
                                 key={size}
                                 ref={loopAnchors[`size-${size}`]}
@@ -149,7 +152,7 @@ export const Overlays = ({ path }: OverlaysProps) => {
                             </Button>
                         ))}
                     </Stack.Horizontal>
-                    {sizes.map(
+                    {OverlaysData.sizes.map(
                         (size) =>
                             activePopup === `size-${size}` && (
                                 <Overlay.Popup
@@ -277,7 +280,7 @@ export const Overlays = ({ path }: OverlaysProps) => {
                         (default), or <CodeText>end</CodeText>.
                     </Paragraph>
                     <Stack.Horizontal gap="12" wrap>
-                        {aligns.map((align) => (
+                        {OverlaysData.aligns.map((align) => (
                             <Button
                                 key={align}
                                 ref={loopAnchors[`am-align-${align}`]}
@@ -287,7 +290,7 @@ export const Overlays = ({ path }: OverlaysProps) => {
                             </Button>
                         ))}
                     </Stack.Horizontal>
-                    {aligns.map(
+                    {OverlaysData.aligns.map(
                         (align) =>
                             activePopup === `am-align-${align}` && (
                                 <Overlay.ActionMenu

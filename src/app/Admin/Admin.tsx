@@ -1,28 +1,28 @@
 import { useState } from 'react'
 import { Button, Code, Heading, Main, Paragraph, Section, Spacer } from '@common-ux'
-import { ClientMessage, errorMessage as getErrorMessage } from '@common-utils'
 import { Screen } from '@shared-components/Screen/Screen'
 import { AdminQueries } from './Admin.queries'
 import { BreakdownPreview, BreakdownPreviewMocks } from './BreakdownPreview'
-import type { AxiosError } from 'axios'
-import type { ErrorResponse, PostBackfillResponse, PostDailyBreakdownResponse } from '@common-types'
+import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@common-types'
 import type { Nullable } from '@common-utils'
 
 type AdminProps = {
     path: string
 }
 
+/**
+ * The admin screen: the daily breakdown of portfolio visits and API traffic.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Admin path="/admin" />
+ */
 export const Admin = ({ path }: AdminProps) => {
     const [response, setResponse] = useState<Nullable<PostDailyBreakdownResponse>>(null)
     const [backfillResult, setBackfillResult] = useState<Nullable<PostBackfillResponse>>(null)
 
     const { mutate: sendDailyBreakdown, isPending } = AdminQueries.DailyBreakdown.usePost({
         onSuccess: (res) => setResponse(res.data),
-        onError: (error: AxiosError<ErrorResponse>) =>
-            setResponse({
-                success: false,
-                error: getErrorMessage(error, ClientMessage.Failure.Handle('daily breakdown')),
-            }),
     })
 
     const { mutate: runBackfill, isPending: isBackfillPending } = AdminQueries.Backfill.usePost({

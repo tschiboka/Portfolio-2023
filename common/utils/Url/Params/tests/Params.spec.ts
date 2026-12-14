@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Params } from '..'
+import { Paths } from '../../../Paths'
 import type { Optional } from '../../../Generics'
 
 describe('Params.build', () =>
@@ -55,4 +56,19 @@ describe('Params.toQueryString', () => {
 
     it('should preserve a zero (falsy) value', () =>
         expect(Params.toQueryString({ a: '0' })).toBe('?a=0'))
+})
+
+describe('Params.withQuery', () => {
+    it('should join the path and its params', () =>
+        expect(Params.withQuery(Paths.Client.Portfolio.Blog, { term: 'gym' })).toBe(
+            `${Paths.Client.Portfolio.Blog}?term=gym`,
+        ))
+
+    it('should answer the path alone when the params are undefined', () =>
+        expect(Params.withQuery(Paths.Client.Portfolio.Blog, undefined)).toBe(
+            Paths.Client.Portfolio.Blog,
+        ))
+
+    it('should answer the path alone when there are no params to join', () =>
+        expect(Params.withQuery(Paths.Client.Portfolio.Blog, {})).toBe(Paths.Client.Portfolio.Blog))
 })

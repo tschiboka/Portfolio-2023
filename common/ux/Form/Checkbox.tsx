@@ -10,6 +10,14 @@ type CheckboxProps<TFieldValues extends FieldValues = FieldValues> = AccessibleP
     onChange?: (checked: boolean) => void
 }
 
+/**
+ * A checkbox bound to the form's control, with its own label and error.
+ *
+ * @template T - the form's field values, which the field names its own from.
+ * @param props - what the element is given.
+ * @example
+ * <Checkbox name="terms" control={control} label="Accept" />
+ */
 export const Checkbox = <T extends FieldValues>({
     name,
     control,

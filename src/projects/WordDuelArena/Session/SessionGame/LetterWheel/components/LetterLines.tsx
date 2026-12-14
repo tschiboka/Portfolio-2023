@@ -1,3 +1,4 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { LetterPosition } from '../LetterWheel.types'
 
 type LetterLinesProps = {
@@ -5,6 +6,13 @@ type LetterLinesProps = {
     positions: LetterPosition[]
 }
 
+/**
+ * The line that joins the letters a drag has touched.
+ *
+ * @param props - the letter positions, and the ids the drag has touched.
+ * @example
+ * <LetterLines positions={positions} touchedIds={touched} />
+ */
 export const LetterLines = ({ positions, touchedIds }: LetterLinesProps) => {
     if (touchedIds.length < 2) return null
 

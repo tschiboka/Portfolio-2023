@@ -1,15 +1,22 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { useState } from 'react'
 import { BsSun, BsMoonStars } from 'react-icons/bs'
 import { Functions } from '@common-utils'
 import { Code, CodeText, Heading, Main, Paragraph, Section, Stack, Toggle } from '@common-ux'
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
+import { ControlledToggle } from './components'
 import { TogglesCode } from './Toggles.code'
 import { StoryNav } from '../StoryNav'
 
 type TogglesProps = { path: string }
 
+/**
+ * The toggle story: the switches the library offers, controlled and uncontrolled.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Toggles path="/ux-stories/toggles" />
+ */
 export const Toggles = ({ path }: TogglesProps) => (
     <Screen
         title="tschiboka | Toggles"
@@ -88,12 +95,3 @@ export const Toggles = ({ path }: TogglesProps) => (
         </Main>
     </Screen>
 )
-
-const ControlledToggle = () => {
-    const [active, setActive] = useState(false)
-    return (
-        <Toggle handleClick={() => setActive(!active)} active={active}>
-            {active ? <BsSun className="theme-icon" /> : <BsMoonStars className="theme-icon" />}
-        </Toggle>
-    )
-}

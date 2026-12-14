@@ -1,5 +1,5 @@
 import { ErrorMessage } from './ExportOrder.constants.js'
-import { isOutOfOrder, ranksOf } from './ExportOrder.utils.js'
+import { isOutOfOrder, getRanks } from './ExportOrder.utils.js'
 import { isDefined } from '../../common/utils/Predicate/Predicate.js'
 import type { Rule } from 'eslint'
 import type { ExportRanks, ExportStatement } from './ExportOrder.types.js'
@@ -19,7 +19,7 @@ const Eslint = {
             const visit = (node: ExportStatement & Rule.Node): void => {
                 if (hasReported) return
 
-                const current = ranksOf(node)
+                const current = getRanks(node)
                 if (isDefined(previous) && isOutOfOrder(previous, current)) {
                     hasReported = true
                     context.report({ message: ErrorMessage, node })

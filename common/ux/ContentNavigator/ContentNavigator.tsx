@@ -5,15 +5,8 @@ import { Const } from '@common-ux/Const'
 import { BrowserHooks, isEmpty, isNonEmpty } from '@common-utils'
 import { ContentNavigatorSelectors } from './ContentNavigator.selectors'
 import { ContentNavigatorConstants } from './ContentNavigator.constants'
-import type { ContentNavigatorProps, Heading } from './ContentNavigator.types'
+import type { ContentNavigatorProps } from './ContentNavigator.types'
 import './ContentNavigator.styles.css'
-
-const { getActiveHeaders, getHeadingNodes, getVisibleHeaderEntries } = ContentNavigatorSelectors
-
-/** Finds the lowest heading level present (e.g. 1 for h1). */
-function minLevel(headings: Heading[]) {
-    return Math.min(...headings.map((h) => h.level))
-}
 
 /**
  * A sticky table-of-contents sidebar inspired by Fumadocs.
@@ -31,6 +24,7 @@ function minLevel(headings: Heading[]) {
  * - Collapsible: close button hides the panel; a floating icon reopens it.
  * - Hidden on small viewports (< 1024 px).
  *
+ * @param props - the page it wraps, how deep it lists, and whether it shows at all.
  * @example
  * ```tsx
  * <ContentNavigator depth={4}>
@@ -54,21 +48,33 @@ export const ContentNavigator = ({
     const [isOpen, setIsOpen] = useState(true)
 
     const visibleElems = BrowserHooks.useIsVisible(elements)
-    const headings = useMemo(() => getVisibleHeaderEntries(visibleElems), [visibleElems])
-    const baseLevel = useMemo(() => (headings.length ? minLevel(headings) : 1), [headings])
+    const headings = useMemo(
+        () => ContentNavigatorSelectors.getVisibleHeaderEntries(visibleElems),
+        [visibleElems],
+    )
+    const baseLevel = useMemo(
+        () => (headings.length ? ContentNavigatorSelectors.minLevel(headings) : 1),
+        [headings],
+    )
 
     const scrollRef = useRef<HTMLDivElement>(null)
     const linkRefs = useRef<Map<number, HTMLAnchorElement>>(new Map())
     const [activeIndices, setActiveIndices] = useState<Set<number>>(new Set())
 
-    const computeActive = useCallback(() => getActiveHeaders(elements), [elements])
+    const computeActive = useCallback(
+        () => ContentNavigatorSelectors.getActiveHeaders(elements),
+        [elements],
+    )
 
     const scrollTo = useCallback((id: string) => {
         const el = document.getElementById(id)
         if (el) el.scrollIntoView({ behavior: 'smooth' })
     }, [])
 
-    useEffect(() => setElements(getHeadingNodes(contentRef, depth)), [depth, children])
+    useEffect(
+        () => setElements(ContentNavigatorSelectors.getHeadingNodes(contentRef, depth)),
+        [depth, children],
+    )
 
     // Compute active headings on mount / when elements change
     useEffect(() => {
@@ -160,7 +166,7 @@ export const ContentNavigator = ({
     const { treePath, activePath } = useMemo(() => {
         if (isEmpty(headings)) return { treePath: '', activePath: '' }
 
-        const boundsOf = (index: number) => ({
+        const getBounds = (index: number) => ({
             bottom: yPositions[index] + ROW - PAD,
             top: yPositions[index] + PAD,
             x: getX(headings[index].level),
@@ -168,7 +174,7 @@ export const ContentNavigator = ({
 
         const treePath = headings
             .flatMap((_, i) => {
-                const { bottom, top, x } = boundsOf(i)
+                const { bottom, top, x } = getBounds(i)
                 const next = headings[i + 1]
                 const connector = next ? [`L${getX(next.level)} ${yPositions[i + 1] + PAD}`] : []
 
@@ -180,7 +186,7 @@ export const ContentNavigator = ({
             .flatMap((_, i) => {
                 if (!activeIndices.has(i)) return []
 
-                const { bottom, top, x } = boundsOf(i)
+                const { bottom, top, x } = getBounds(i)
                 const next = headings[i + 1]
                 const connector =
                     next && activeIndices.has(i + 1)

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { toNumber } from '..'
+import { toNumber } from '../toNumber'
 import type { Nullish, Optional } from '../../../Generics'
 
 describe('Numbers.Optional.toNumber', () =>

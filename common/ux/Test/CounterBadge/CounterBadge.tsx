@@ -1,21 +1,9 @@
-import { Accessor } from '../Accessor'
+import { CounterBadgeAccessor } from './CounterBadge.accessor'
 import type { Nullable } from '@common-utils'
 
-export class CounterBadgeAccessor extends Accessor {
-    get Get() {
-        return {
-            ...super.Get,
-            text: () => this.element.textContent,
-        }
-    }
-
-    get Do() {
-        return {
-            ...super.Do,
-        }
-    }
-}
-
+/**
+ * The badge a story draws, and the count it shows.
+ */
 export const CounterBadge = (): Nullable<CounterBadgeAccessor> => {
     const element = document.querySelector<HTMLElement>('.CounterBadge')
     if (!element) return null

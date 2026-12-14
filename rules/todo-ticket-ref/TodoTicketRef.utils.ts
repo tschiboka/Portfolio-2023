@@ -8,13 +8,13 @@ import { isDefined } from '../../common/utils/Predicate/Predicate.js'
 let documentKeys: Nullable<string[]> = null
 
 /** `ACRONYM:number`, with an empty acronym for core work — padding never matters. */
-const keyOf = (acronym: string, digits: string): string => `${acronym}:${Number(digits)}`
+const getKey = (acronym: string, digits: string): string => `${acronym}:${Number(digits)}`
 
 /** The digits a document name opens with, or `null` where it opens with none. */
-const leadingDigitsOf = (name: string): Nullable<string> => /^(\d{1,6})-/.exec(name)?.[1] ?? null
+const getLeadingDigits = (name: string): Nullable<string> => /^(\d{1,6})-/.exec(name)?.[1] ?? null
 
 /** Splits a reference into its acronym, empty for core work, and its digits. */
-const partsOf = (ref: string): { acronym: string; digits: string } => {
+const getParts = (ref: string): { acronym: string; digits: string } => {
     const index = ref.lastIndexOf('-')
 
     return index === -1
@@ -27,7 +27,7 @@ const partsOf = (ref: string): { acronym: string; digits: string } => {
  * `NNNN-slug.md`; a project's sits in `docs/<ACRONYM>/` as `NNNN-slug.md`, so the folder carries the
  * acronym rather than the filename.
  */
-const ticketKeys = (): string[] => {
+const getTicketKeys = (): string[] => {
     if (isDefined(documentKeys)) return documentKeys
 
     const folder = join(cwd(), DocumentsFolder)
@@ -39,8 +39,8 @@ const ticketKeys = (): string[] => {
             const acronym = entry.isDirectory() ? entry.name : ''
 
             names.forEach((name) => {
-                const digits = leadingDigitsOf(name)
-                if (isDefined(digits)) keys.push(keyOf(acronym, digits))
+                const digits = getLeadingDigits(name)
+                if (isDefined(digits)) keys.push(getKey(acronym, digits))
             })
         })
     } catch {
@@ -60,10 +60,10 @@ export const isTodo = (comment: string): boolean => TodoWord.test(comment)
  * along the note.
  *
  * @example
- * refOf('TODO: [0009] - add the rule') // '0009'
- * refOf('TODO: add the rule [0009]') // null
+ * getRef('TODO: [0009] - add the rule') // '0009'
+ * getRef('TODO: add the rule [0009]') // null
  */
-export const refOf = (comment: string): Nullable<string> => TodoRef.exec(comment)?.[1] ?? null
+export const getRef = (comment: string): Nullable<string> => TodoRef.exec(comment)?.[1] ?? null
 
 /**
  * Answers whether a reference is written the way the convention requires.
@@ -84,7 +84,7 @@ export const isWellFormed = (ref: string): boolean => RefShape.test(ref)
  * resolves('9999') // false
  */
 export const resolves = (ref: string): boolean => {
-    const { acronym, digits } = partsOf(ref)
+    const { acronym, digits } = getParts(ref)
 
-    return ticketKeys().includes(keyOf(acronym, digits))
+    return getTicketKeys().includes(getKey(acronym, digits))
 }

@@ -9,6 +9,8 @@ import type { ValidationResultLike } from './ResolveErrorMessage.types'
  * Accepts a plain string, an `Error`, or a validation-result-like object; throws for anything that
  * yields no usable message, since an unextractable input is a caller bug rather than a client error.
  *
+ * @param input - the value a message is read from.
+ * @throws {Error} when nothing can be extracted from it.
  * @example
  * ResolveErrorMessage('Bad Content')                    // 'Bad Content'
  * ResolveErrorMessage(new Error('boom'))                // 'boom'

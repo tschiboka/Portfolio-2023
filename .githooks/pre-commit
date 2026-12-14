@@ -96,3 +96,8 @@ if [ "$status" -ne 0 ]; then
 fi
 
 printf '\033[32m%s Successful ✓\033[0m\n' "[commit-version]"
+
+# The contents are settled only here: git freezes what the commit holds the moment this hook
+# returns, and the gates above have staged the mirrors, the formatting and the version bump. A
+# count taken any earlier would name a set the commit no longer matches.
+step "[commit-summary]" node "$root/scripts/report-staged-changes.js"

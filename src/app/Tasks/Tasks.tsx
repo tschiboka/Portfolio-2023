@@ -8,6 +8,13 @@ type TasksProps = {
     path: string
 }
 
+/**
+ * The tasks screen: the tasks already set, and the form that sets a new one.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Tasks path="/tasks" />
+ */
 export const Tasks = ({ path }: TasksProps) => {
     const { control } = useForm({
         defaultValues: {

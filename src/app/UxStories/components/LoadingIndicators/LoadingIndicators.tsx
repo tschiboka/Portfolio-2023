@@ -16,6 +16,13 @@ import { StoryNav } from '../StoryNav'
 
 type LoadingIndicatorsProps = { path: string }
 
+/**
+ * The loading story: the spinner and the shapes it takes.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <LoadingIndicators path={path} />
+ */
 export const LoadingIndicators = ({ path }: LoadingIndicatorsProps) => (
     <Screen
         title="tschiboka | Loading Indicators"

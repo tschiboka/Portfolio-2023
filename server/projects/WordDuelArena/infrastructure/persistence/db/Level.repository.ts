@@ -15,6 +15,6 @@ export const LevelRepository = {
         // TODO: [WDA-0043] - weight the level drawn for a session by the player's history
         const levels = await LevelModel.find().lean()
         if (isEmpty(levels)) return null
-        return Arrays.random(levels) ?? null
+        return Arrays.getRandom(levels) ?? null
     },
 }

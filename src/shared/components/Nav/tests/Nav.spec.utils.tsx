@@ -12,7 +12,9 @@ const mockSessionValue = {
     session: undefined,
     isAuthLoading: false,
     isAuthenticated: false,
+    hasEnded: false,
     setSession: vi.fn(),
+    endSession: vi.fn(),
 }
 
 class NavAccessor extends Accessor {

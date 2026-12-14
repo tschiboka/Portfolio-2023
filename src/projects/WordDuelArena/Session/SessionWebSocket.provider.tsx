@@ -4,12 +4,19 @@ import { isString } from '@common-utils'
 import { ApiPaths } from '@projects/WordDuelArena/common'
 import { SessionHooks } from './Session.hooks'
 import { SessionWebSocketContext } from './SessionWebSocket.context'
-import type { ReactNode } from 'react'
 import type { Nullable } from '@common-utils'
-import type { WebSocketRequest, WebSocketResponse } from './Session.types'
+import type {
+    SessionWebSocketProviderProps,
+    WebSocketRequest,
+    WebSocketResponse,
+} from './Session.types'
 
-type SessionWebSocketProviderProps = { children: ReactNode }
-
+/**
+ * Holds the socket that carries the session: its url, its last message and the reason it failed; the game reads it through `SessionWebSocketHooks`.
+ *
+ * @param props - the tree the provider wraps.
+ * @returns the context provider, wired to the session's websocket.
+ */
 export const SessionWebSocketProvider = ({ children }: SessionWebSocketProviderProps) => {
     const { sessionId, deviceId, setSessionState } = SessionHooks.useContext()
     const [wsUrl, setWsUrl] = useState<Nullable<string>>(null)

@@ -1,17 +1,16 @@
 import { useState } from 'react'
 import { Const } from '@common-ux/Const'
+import { RegionConstants } from './Region.constants'
 import type { RegionProps } from './Region.types'
 import './Region.styles.css'
 
-const VariantTag = {
-    default: 'div',
-    section: 'section',
-    dialog: 'div',
-    sidebar: 'aside',
-    header: 'header',
-    main: 'main',
-} as const
-
+/**
+ * The base region every landmark is built from.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <Region />
+ */
 export const Region = ({
     children,
     variant = 'default',
@@ -30,7 +29,7 @@ export const Region = ({
     onBlur,
 }: RegionProps) => {
     const [open, setOpen] = useState(collapsible ? defaultOpen : true)
-    const Tag = collapsible ? 'section' : VariantTag[variant]
+    const Tag = collapsible ? 'section' : RegionConstants.variantTag[variant]
     const cls = [
         'region',
         `region--${variant}`,

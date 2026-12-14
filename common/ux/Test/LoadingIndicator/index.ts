@@ -1,1 +1,2 @@
-export { LoadingIndicatorAccessor, LoadingIndicator } from './LoadingIndicator'
+export { LoadingIndicator } from './LoadingIndicator'
+export { LoadingIndicatorAccessor } from './LoadingIndicator.accessor'

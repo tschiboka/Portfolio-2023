@@ -1,17 +1,19 @@
+import { createElement } from 'react'
+import { CodeText } from '@common-ux'
+import type { TableColumns } from '@common-ux'
 import type { NameSpaceRow, NamespaceGuideRow } from './TestAccessor.types'
 
-const nameSpace: NameSpaceRow[] = [
-    { name: 'Get', purpose: 'Read DOM state', sync: 'Sync', type: 'Authored' },
-    { name: 'Do', purpose: 'Simulate user actions', sync: 'Async', type: 'Authored' },
-    { name: 'Set', purpose: 'Pre-render setup/mocking', sync: 'Sync', type: 'Authored' },
-    { name: 'Has', purpose: 'Check element existence', sync: 'Sync', type: 'Derived' },
-    { name: 'Wait', purpose: 'Wait for element', sync: 'Async', type: 'Derived' },
-]
+const renderCodeCell = (value: string) => createElement(CodeText, null, value)
 
-const namespaceGuide: NamespaceGuideRow[] = [
-    { situation: 'Reading DOM state', use: 'Get' },
-    { situation: 'Simulating interaction', use: 'Do' },
-    { situation: 'Setting up before render', use: 'Set' },
-]
-
-export const TestAccessorData = { nameSpace, namespaceGuide }
+export const TestAccessorData = {
+    nameSpace: [
+        { header: 'Name', accessor: 'name', cell: renderCodeCell },
+        { header: 'Purpose', accessor: 'purpose' },
+        { header: 'Sync/Async', accessor: 'sync' },
+        { header: 'Type', accessor: 'type' },
+    ] satisfies TableColumns<NameSpaceRow>,
+    namespaceGuide: [
+        { header: "If you're...", accessor: 'situation' },
+        { header: 'Use', accessor: 'use', cell: renderCodeCell },
+    ] satisfies TableColumns<NamespaceGuideRow>,
+}

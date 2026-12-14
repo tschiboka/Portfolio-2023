@@ -8,6 +8,13 @@ type LabelProps = AccessibleProps & {
     children?: ReactNode
 }
 
+/**
+ * The label a field is named by.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <Label for="email">Email</Label>
+ */
 export const Label = ({ for: htmlFor, children, ariaLabel, className, style }: LabelProps) => (
     <label
         htmlFor={htmlFor}

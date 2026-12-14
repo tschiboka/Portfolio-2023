@@ -1,7 +1,14 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { SessionHeaderSelectors } from '../SessionHeader.selectors'
 import { SessionHooks } from '../../Session.hooks'
 import { CheckMark, Coin } from '../../../common/components'
 
+/**
+ * The points and solved-word counts each player holds.
+ *
+ * @example
+ * <Info />
+ */
 export const Info = () => {
     const { sessionState } = SessionHooks.useContext()
     if (!sessionState?.players || !sessionState.role) return null

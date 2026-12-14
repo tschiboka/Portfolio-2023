@@ -1,1 +1,2 @@
-export { SectionAccessor, Section } from './Section'
+export { Section } from './Section'
+export { SectionAccessor } from './Section.accessor'

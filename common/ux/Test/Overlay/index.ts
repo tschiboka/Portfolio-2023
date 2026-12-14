@@ -1,1 +1,2 @@
-export { OverlayAccessor, Overlay } from './Overlay'
+export { Overlay } from './Overlay'
+export { OverlayAccessor } from './Overlay.accessor'

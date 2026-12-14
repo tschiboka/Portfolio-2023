@@ -1,5 +1,5 @@
 import { RequestBuilder, MockBuilder, HttpMethods } from '@common-ux/Test'
-import { HttpStatus } from '@common-utils'
+import { Server } from '@common-utils'
 import { ContactMocks } from './Contact.mocks'
 
 const postMessage = RequestBuilder({
@@ -11,7 +11,7 @@ const postMessage = RequestBuilder({
 const postMessageRejected = RequestBuilder({
     path: '/api/message',
     method: HttpMethods.POST,
-    status: HttpStatus.BAD_REQUEST,
+    status: Server.HttpStatus.BAD_REQUEST,
     response: MockBuilder({ message: 'Failed to send message' }),
 })
 

@@ -1,11 +1,20 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { LevelWord, WordConstants, WordUtils } from '@projects/WordDuelArena/common'
+import { WordConstants, WordUtils } from '@projects/WordDuelArena/common'
+import { PreviewColumn } from './components'
+import type { LevelWord } from '@projects/WordDuelArena/common'
 import './LevelPreview.styles.css'
 
 type LevelPreviewProps = {
     selectedWords: LevelWord[]
 }
 
+/**
+ * How the chosen words will sit on the board, split down the middle before anything is saved.
+ *
+ * @param props - the words the level currently holds.
+ * @example
+ * <LevelPreview selectedWords={selectedWords} />
+ */
 export const LevelPreview = ({ selectedWords }: LevelPreviewProps) => {
     const words = WordUtils.getWordGroups(selectedWords).reverse()
     const MAX_WORDS_PER_COLUMN = WordConstants.maxWordsPerLevel / 2
@@ -19,21 +28,3 @@ export const LevelPreview = ({ selectedWords }: LevelPreviewProps) => {
         </div>
     )
 }
-
-type PreviewColumnProps = {
-    words: LevelWord[]
-}
-
-const PreviewColumn = ({ words }: PreviewColumnProps) => (
-    <div className="column">
-        {words.flat().map((word) => (
-            <div className="word" key={word.word}>
-                {word.word.split('').map((char, index) => (
-                    <div className="letter" key={index}>
-                        {char}
-                    </div>
-                ))}
-            </div>
-        ))}
-    </div>
-)

@@ -1,3 +1,4 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { toUpper } from 'ramda'
 import { isNull } from '@common-utils'
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
@@ -7,9 +8,12 @@ import { TablesCode } from '../Tables.code'
 import type { Nullable } from '@common-utils'
 import type { Row } from '../Tables.types'
 
-const { rows } = TablesMocks
-const { renderStatus, renderBadge } = TablesConfig
-
+/**
+ * The table story for what a cell falls back to when its column renders nothing.
+ *
+ * @example
+ * <CellRenderingDefaults />
+ */
 export const CellRenderingDefaults = () => (
     <>
         <Heading as="h2" id="cell-rendering-defaults">
@@ -30,11 +34,11 @@ export const CellRenderingDefaults = () => (
             <Table<Row>
                 title="Custom Cell Renderers"
                 ariaLabel="Table with custom cell renderers"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name', cell: toUpper },
-                    { header: 'Value', accessor: 'value', cell: renderBadge },
-                    { header: 'Status', accessor: 'status', cell: renderStatus },
+                    { header: 'Value', accessor: 'value', cell: TablesConfig.renderBadge },
+                    { header: 'Status', accessor: 'status', cell: TablesConfig.renderStatus },
                 ]}
             />
             <Code language="tsx" content={TablesCode.CellRenderingDefaults.customRenderers} />

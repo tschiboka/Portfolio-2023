@@ -19,10 +19,15 @@ import { Guards } from './AccessGuards.data'
 import { AccessGuardsCode } from './AccessGuards.code'
 import { StoryNav } from '../StoryNav'
 
-const { hiddenGuard, visibleGuard, disabledGuard, softDisabledGuard, tooltipGuard } = Guards
-
 type AccessGuardsProps = { path: string }
 
+/**
+ * The access guard story: what each guard hides, and how it decides.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <AccessGuards path={path} />
+ */
 export const AccessGuards = ({ path }: AccessGuardsProps) => {
     const { control } = useForm({
         defaultValues: {
@@ -60,16 +65,16 @@ export const AccessGuards = ({ path }: AccessGuardsProps) => {
                         The guarded content below is completely removed from the DOM:
                     </Paragraph>
                     <Stack.Horizontal gap="24">
-                        <AccessGuard guards={hiddenGuard}>
+                        <AccessGuard guards={Guards.hiddenGuard}>
                             <Text>This text is hidden</Text>
                         </AccessGuard>
-                        <AccessGuard guards={hiddenGuard}>
+                        <AccessGuard guards={Guards.hiddenGuard}>
                             <Paragraph>This paragraph is hidden</Paragraph>
                         </AccessGuard>
-                        <AccessGuard guards={hiddenGuard}>
+                        <AccessGuard guards={Guards.hiddenGuard}>
                             <Button>This button is hidden</Button>
                         </AccessGuard>
-                        <AccessGuard guards={hiddenGuard}>
+                        <AccessGuard guards={Guards.hiddenGuard}>
                             <Form.Input
                                 name="hiddenInput"
                                 control={control}
@@ -88,16 +93,16 @@ export const AccessGuards = ({ path }: AccessGuardsProps) => {
                         The guarded content renders normally (access denied, but mode is visible):
                     </Paragraph>
                     <Stack.Horizontal gap="24" align="center">
-                        <AccessGuard guards={visibleGuard}>
+                        <AccessGuard guards={Guards.visibleGuard}>
                             <Text>This text is visible</Text>
                         </AccessGuard>
-                        <AccessGuard guards={visibleGuard}>
+                        <AccessGuard guards={Guards.visibleGuard}>
                             <Paragraph>This paragraph is visible</Paragraph>
                         </AccessGuard>
-                        <AccessGuard guards={visibleGuard}>
+                        <AccessGuard guards={Guards.visibleGuard}>
                             <Button>This button is visible</Button>
                         </AccessGuard>
-                        <AccessGuard guards={visibleGuard}>
+                        <AccessGuard guards={Guards.visibleGuard}>
                             <Form.Input
                                 name="visibleInput"
                                 control={control}
@@ -116,16 +121,16 @@ export const AccessGuards = ({ path }: AccessGuardsProps) => {
                         The content is shown but faded out and non-interactive (hover for reason):
                     </Paragraph>
                     <Stack.Horizontal gap="24" align="center">
-                        <AccessGuard guards={disabledGuard}>
+                        <AccessGuard guards={Guards.disabledGuard}>
                             <Text>This text is disabled</Text>
                         </AccessGuard>
-                        <AccessGuard guards={disabledGuard}>
+                        <AccessGuard guards={Guards.disabledGuard}>
                             <Paragraph>This paragraph is disabled</Paragraph>
                         </AccessGuard>
-                        <AccessGuard guards={disabledGuard}>
+                        <AccessGuard guards={Guards.disabledGuard}>
                             <Button>This button is disabled</Button>
                         </AccessGuard>
-                        <AccessGuard guards={disabledGuard}>
+                        <AccessGuard guards={Guards.disabledGuard}>
                             <Form.Input
                                 name="disabledInput"
                                 control={control}
@@ -144,16 +149,16 @@ export const AccessGuards = ({ path }: AccessGuardsProps) => {
                         The content appears faded but clickable — clicking opens a popup dialog:
                     </Paragraph>
                     <Stack.Horizontal gap="24" align="center">
-                        <AccessGuard guards={softDisabledGuard}>
+                        <AccessGuard guards={Guards.softDisabledGuard}>
                             <Text>Click this text for info</Text>
                         </AccessGuard>
-                        <AccessGuard guards={softDisabledGuard}>
+                        <AccessGuard guards={Guards.softDisabledGuard}>
                             <Paragraph>Click this paragraph for info</Paragraph>
                         </AccessGuard>
-                        <AccessGuard guards={softDisabledGuard}>
+                        <AccessGuard guards={Guards.softDisabledGuard}>
                             <Button>Click this button for info</Button>
                         </AccessGuard>
-                        <AccessGuard guards={softDisabledGuard}>
+                        <AccessGuard guards={Guards.softDisabledGuard}>
                             <Form.Input
                                 name="softDisabledInput"
                                 control={control}
@@ -172,16 +177,16 @@ export const AccessGuards = ({ path }: AccessGuardsProps) => {
                         The content is faded and non-interactive — hover to see the tooltip:
                     </Paragraph>
                     <Stack.Horizontal gap="24" align="center">
-                        <AccessGuard guards={tooltipGuard}>
+                        <AccessGuard guards={Guards.tooltipGuard}>
                             <Text>Hover this text for tooltip</Text>
                         </AccessGuard>
-                        <AccessGuard guards={tooltipGuard}>
+                        <AccessGuard guards={Guards.tooltipGuard}>
                             <Paragraph>Hover this paragraph for tooltip</Paragraph>
                         </AccessGuard>
-                        <AccessGuard guards={tooltipGuard}>
+                        <AccessGuard guards={Guards.tooltipGuard}>
                             <Button>Hover this button for tooltip</Button>
                         </AccessGuard>
-                        <AccessGuard guards={tooltipGuard}>
+                        <AccessGuard guards={Guards.tooltipGuard}>
                             <Form.Input
                                 name="tooltipInput"
                                 control={control}

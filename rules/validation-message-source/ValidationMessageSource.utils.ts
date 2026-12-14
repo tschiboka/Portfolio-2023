@@ -8,10 +8,10 @@ import type { Nullable, Optional } from '../../common/utils/Generics/Generics.ty
  * callee is no named member. A computed key cannot be read, so it is left alone.
  *
  * @example
- * methodNameOf(calleeOf('yup.string().min(8)')) // 'min'
- * methodNameOf(calleeOf('build(name)')) // null
+ * getMethodName(calleeOf('yup.string().min(8)')) // 'min'
+ * getMethodName(calleeOf('build(name)')) // null
  */
-export const methodNameOf = (callee: CalleeLike): Nullable<string> => {
+export const getMethodName = (callee: CalleeLike): Nullable<string> => {
     if (callee.type !== 'MemberExpression') return null
     if (callee.computed === true) return null
     if (callee.property?.type !== 'Identifier') return null
@@ -23,10 +23,10 @@ export const methodNameOf = (callee: CalleeLike): Nullable<string> => {
  * The argument index a named method carries its message in, or `null` where it carries none.
  *
  * @example
- * messageArgumentOf('min') // 1
- * messageArgumentOf('shape') // null
+ * getMessageArgument('min') // 1
+ * getMessageArgument('shape') // null
  */
-export const messageArgumentOf = (method: string): Nullable<number> => {
+export const getMessageArgument = (method: string): Nullable<number> => {
     const index = MessageArguments[method]
 
     return Number.isInteger(index) ? index : null

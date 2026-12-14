@@ -1,1 +1,2 @@
-export { CheckboxAccessor, Checkbox } from './Checkbox'
+export { Checkbox } from './Checkbox'
+export { CheckboxAccessor } from './Checkbox.accessor'

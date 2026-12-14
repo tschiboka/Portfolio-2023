@@ -1,6 +1,13 @@
 import { SplitSelectors } from './Split.selectors'
 import type { SplitProps } from './Split.types'
 
+/**
+ * Two things side by side, in a ratio the caller sets.
+ *
+ * @param props - what sits left and right, and the ratio between them.
+ * @example
+ * <Split left={<Filters />} right={<Results />} ratio="1fr 3fr" />
+ */
 export const Split = ({
     ariaLabel,
     className,

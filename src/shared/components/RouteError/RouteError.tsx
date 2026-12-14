@@ -3,6 +3,12 @@ import { Paths } from '@common-utils'
 import { Heading, Paragraph, Link, Stack, Main } from '@common-ux'
 import './RouteError.styles.scss'
 
+/**
+ * What the router shows when a path matches no route.
+ *
+ * @example
+ * <RouteError />
+ */
 export const RouteError = () => (
     <Main className="route-error">
         <Stack align="center" gap="16">

@@ -4,6 +4,12 @@ const MINUTES_PER_HOUR = 60
 const HOURS_PER_DAY = 24
 const DAYS_PER_WEEK = 7
 
+/**
+ * The spans a duration is written in, each converting to and from milliseconds.
+ *
+ * @example
+ * Units.Ms.fromSec(2)  // 2000
+ */
 export const Units = {
     Ms: {
         fromSec: (sec = 1) => sec * MS_PER_SECOND,

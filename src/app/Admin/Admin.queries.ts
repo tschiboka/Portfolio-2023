@@ -6,7 +6,12 @@ import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@common-t
 import type { ErrorResponse } from '@common-utils'
 import type { UsePost } from './Admin.types'
 
-/** Fires the daily-breakdown job and returns the raw response. */
+/**
+ * Records the day's figures, so the breakdown can be read back later.
+ *
+ * @param props - the callbacks the post reports through.
+ * @returns the mutation that sends them.
+ */
 const useDailyBreakdown = ({ onSuccess, onError }: UsePost<PostDailyBreakdownResponse> = {}) => {
     const token = Session.useContext().session?.token
 
@@ -22,7 +27,12 @@ const useDailyBreakdown = ({ onSuccess, onError }: UsePost<PostDailyBreakdownRes
     })
 }
 
-/** Fires the breakdown backfill and returns the raw response. */
+/**
+ * Fills in the days that were never recorded.
+ *
+ * @param props - the callbacks the post reports through.
+ * @returns the mutation that asks for them.
+ */
 const useBackfill = ({ onSuccess, onError }: UsePost<PostBackfillResponse> = {}) => {
     const token = Session.useContext().session?.token
 

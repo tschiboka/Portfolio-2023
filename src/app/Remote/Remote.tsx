@@ -9,6 +9,13 @@ type RemoteProps = {
     path: string
 }
 
+/**
+ * The remote screen.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Remote path="/remote" />
+ */
 export const Remote = ({ path }: RemoteProps) => (
     <Screen title="tschiboka | Remote" path={path} loginRequired variant="app" pageName="Remote">
         <Main>

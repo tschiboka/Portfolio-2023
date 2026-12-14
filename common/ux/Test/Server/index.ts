@@ -1,5 +1,6 @@
 export { MockBuilder, MockEntitiesBuilder } from '@common-mocks/MockBuilder'
-export { RequestBuilder, HttpMethods, getHandlerUrl } from './RequestBuilder'
+export { RequestBuilder } from './RequestBuilder'
+export { HttpMethods } from './RequestBuilder.types'
 export { Server } from './Server'
 export type { MockBuilderType } from '@common-mocks/MockBuilder'
 export type { Buildable, RequestBuilderResult } from './RequestBuilder.types'

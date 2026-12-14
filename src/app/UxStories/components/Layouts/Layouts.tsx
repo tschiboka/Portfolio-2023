@@ -1,5 +1,4 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { CSSProperties } from 'react'
 import {
     Box,
     Code,
@@ -22,35 +21,20 @@ import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
 import { LayoutsCode } from './Layouts.code'
 import { LayoutsConstants } from './Layouts.constants'
+import { LayoutsData } from './Layouts.data'
+import { LayoutsStyles } from './Layouts.styles'
 import { StoryNav } from '../StoryNav'
 import './Layouts.styles.css'
 
-const cell = (height?: number): CSSProperties => ({
-    padding: '8px 16px',
-    background: 'var(--black-3)',
-    border: '1px solid var(--accent-dark-3)',
-    borderRadius: 6,
-    minHeight: height,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-})
-
-const wrapItems = [
-    'React',
-    'TypeScript',
-    'CSS',
-    'Node',
-    'Jest',
-    'Vite',
-    'ESLint',
-    'Prettier',
-    'Git',
-    'Docker',
-]
-
 type LayoutsProps = { path: string }
 
+/**
+ * The layout story: boxes, grids, stacks, splits and the regions around them.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Layouts path={path} />
+ */
 export const Layouts = ({ path }: LayoutsProps) => (
     <Screen
         title="tschiboka | Layouts"
@@ -158,16 +142,16 @@ export const Layouts = ({ path }: LayoutsProps) => (
                 <Heading as="h3">Direction</Heading>
                 <Heading as="h4">Vertical</Heading>
                 <Stack.Vertical gap="8">
-                    <span style={cell()}>First</span>
-                    <span style={cell()}>Second</span>
-                    <span style={cell()}>Third</span>
+                    <span style={LayoutsStyles.getCellStyle()}>First</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Second</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Third</span>
                 </Stack.Vertical>
                 <Code language="tsx" content={LayoutsCode.Stack.vertical} />
                 <Heading as="h4">Horizontal</Heading>
                 <Stack.Horizontal gap="8">
-                    <span style={cell()}>Left</span>
-                    <span style={cell()}>Centre</span>
-                    <span style={cell()}>Right</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Left</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Centre</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Right</span>
                 </Stack.Horizontal>
                 <Code language="tsx" content={LayoutsCode.Stack.horizontal} />
                 <Code language="tsx" content={LayoutsCode.Stack.default} />
@@ -178,9 +162,9 @@ export const Layouts = ({ path }: LayoutsProps) => (
                             <CodeText>gap=&quot;{gap}&quot;</CodeText>
                         </Paragraph>
                         <Stack.Horizontal gap={gap}>
-                            <span style={cell()}>A</span>
-                            <span style={cell()}>B</span>
-                            <span style={cell()}>C</span>
+                            <span style={LayoutsStyles.getCellStyle()}>A</span>
+                            <span style={LayoutsStyles.getCellStyle()}>B</span>
+                            <span style={LayoutsStyles.getCellStyle()}>C</span>
                         </Stack.Horizontal>
                     </div>
                 ))}
@@ -200,9 +184,25 @@ export const Layouts = ({ path }: LayoutsProps) => (
                                 padding: 8,
                             }}
                         >
-                            <span style={cell(LayoutsConstants.cellHeights.short)}>Short</span>
-                            <span style={cell(LayoutsConstants.cellHeights.tall)}>Tall</span>
-                            <span style={cell(LayoutsConstants.cellHeights.mid)}>Mid</span>
+                            <span
+                                style={LayoutsStyles.getCellStyle(
+                                    LayoutsConstants.cellHeights.short,
+                                )}
+                            >
+                                Short
+                            </span>
+                            <span
+                                style={LayoutsStyles.getCellStyle(
+                                    LayoutsConstants.cellHeights.tall,
+                                )}
+                            >
+                                Tall
+                            </span>
+                            <span
+                                style={LayoutsStyles.getCellStyle(LayoutsConstants.cellHeights.mid)}
+                            >
+                                Mid
+                            </span>
                         </Stack.Horizontal>
                     </div>
                 ))}
@@ -221,16 +221,16 @@ export const Layouts = ({ path }: LayoutsProps) => (
                                 padding: 8,
                             }}
                         >
-                            <span style={cell()}>A</span>
-                            <span style={cell()}>B</span>
-                            <span style={cell()}>C</span>
+                            <span style={LayoutsStyles.getCellStyle()}>A</span>
+                            <span style={LayoutsStyles.getCellStyle()}>B</span>
+                            <span style={LayoutsStyles.getCellStyle()}>C</span>
                         </Stack.Horizontal>
                     </div>
                 ))}
                 <Code language="tsx" content={LayoutsCode.Stack.justify} />
                 <Heading as="h3">Wrap</Heading>
                 <Stack.Horizontal gap="8" wrap>
-                    {wrapItems.map((item) => (
+                    {LayoutsData.wrapItems.map((item) => (
                         <Pill key={item} label={item} color="accent" />
                     ))}
                 </Stack.Horizontal>
@@ -248,8 +248,8 @@ export const Layouts = ({ path }: LayoutsProps) => (
                     style={{ border: '1px dashed var(--black-4)', padding: 12 }}
                 >
                     <Stack.Horizontal gap="12" align="center">
-                        <span style={cell()}>Logo</span>
-                        <span style={{ ...cell(), flex: 1 }}>Nav</span>
+                        <span style={LayoutsStyles.getCellStyle()}>Logo</span>
+                        <span style={{ ...LayoutsStyles.getCellStyle(), flex: 1 }}>Nav</span>
                     </Stack.Horizontal>
                     <Stack.Horizontal gap="24" className="layouts-nested">
                         <Sidebar>Sidebar</Sidebar>
@@ -269,9 +269,9 @@ export const Layouts = ({ path }: LayoutsProps) => (
                 </Paragraph>
                 <Heading as="h3">Basic</Heading>
                 <Inline gap="8">
-                    <span style={cell()}>One</span>
-                    <span style={cell()}>Two</span>
-                    <span style={cell()}>Three</span>
+                    <span style={LayoutsStyles.getCellStyle()}>One</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Two</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Three</span>
                 </Inline>
                 <Code language="tsx" content={LayoutsCode.Inline.basic} />
                 <Heading as="h3">Wrap</Heading>
@@ -288,8 +288,8 @@ export const Layouts = ({ path }: LayoutsProps) => (
                     align="center"
                     style={{ border: '1px dashed var(--black-4)', padding: 8 }}
                 >
-                    <span style={{ ...cell(), fontSize: 24 }}>Big</span>
-                    <span style={{ ...cell(), fontSize: 12 }}>Small</span>
+                    <span style={{ ...LayoutsStyles.getCellStyle(), fontSize: 24 }}>Big</span>
+                    <span style={{ ...LayoutsStyles.getCellStyle(), fontSize: 12 }}>Small</span>
                 </Inline>
                 <Code language="tsx" content={LayoutsCode.Inline.align} />
             </Section>
@@ -305,7 +305,7 @@ export const Layouts = ({ path }: LayoutsProps) => (
                 <Heading as="h3">Basic</Heading>
                 <Grid columns={3} gap="8">
                     {['A', 'B', 'C', 'D', 'E', 'F'].map((item) => (
-                        <span key={item} style={cell()}>
+                        <span key={item} style={LayoutsStyles.getCellStyle()}>
                             {item}
                         </span>
                     ))}
@@ -318,8 +318,8 @@ export const Layouts = ({ path }: LayoutsProps) => (
                             <CodeText>columns={`{${cols}}`}</CodeText>
                         </Paragraph>
                         <Grid columns={cols} gap="8">
-                            {Arrays.times(LayoutsConstants.cellCount, (i) => (
-                                <span key={i} style={cell()}>
+                            {Arrays.generate(LayoutsConstants.cellCount, (i) => (
+                                <span key={i} style={LayoutsStyles.getCellStyle()}>
                                     {i + 1}
                                 </span>
                             ))}
@@ -329,8 +329,8 @@ export const Layouts = ({ path }: LayoutsProps) => (
                 <Code language="tsx" content={LayoutsCode.Grid.columns} />
                 <Heading as="h3">Row &amp; Column Gap</Heading>
                 <Grid columns={3} rowGap="16" columnGap="4">
-                    {Arrays.times(LayoutsConstants.cellCount, (i) => (
-                        <span key={i} style={cell()}>
+                    {Arrays.generate(LayoutsConstants.cellCount, (i) => (
+                        <span key={i} style={LayoutsStyles.getCellStyle()}>
                             {i + 1}
                         </span>
                     ))}
@@ -345,8 +345,8 @@ export const Layouts = ({ path }: LayoutsProps) => (
                     override at their min-width.
                 </Paragraph>
                 <Grid columns={{ base: 1, sm: 2, md: 3, lg: 4 }} gap="8">
-                    {Arrays.times(LayoutsConstants.responsiveCellCount, (i) => (
-                        <span key={i} style={cell()}>
+                    {Arrays.generate(LayoutsConstants.responsiveCellCount, (i) => (
+                        <span key={i} style={LayoutsStyles.getCellStyle()}>
                             {i + 1}
                         </span>
                     ))}
@@ -367,8 +367,8 @@ export const Layouts = ({ path }: LayoutsProps) => (
                 <Heading as="h3">Basic</Heading>
                 <Split
                     gap="16"
-                    left={<div style={cell()}>Left pane</div>}
-                    right={<div style={cell()}>Right pane</div>}
+                    left={<div style={LayoutsStyles.getCellStyle()}>Left pane</div>}
+                    right={<div style={LayoutsStyles.getCellStyle()}>Right pane</div>}
                 />
                 <Code language="tsx" content={LayoutsCode.Split.basic} />
                 <Heading as="h3">Ratios</Heading>
@@ -380,8 +380,8 @@ export const Layouts = ({ path }: LayoutsProps) => (
                         <Split
                             ratio={ratio}
                             gap="16"
-                            left={<div style={cell()}>Left</div>}
-                            right={<div style={cell()}>Right</div>}
+                            left={<div style={LayoutsStyles.getCellStyle()}>Left</div>}
+                            right={<div style={LayoutsStyles.getCellStyle()}>Right</div>}
                         />
                     </div>
                 ))}
@@ -396,15 +396,15 @@ export const Layouts = ({ path }: LayoutsProps) => (
                     <CodeText>gap</CodeText> where possible.
                 </Paragraph>
                 <Heading as="h3">Vertical</Heading>
-                <div style={cell()}>Above</div>
+                <div style={LayoutsStyles.getCellStyle()}>Above</div>
                 <Spacer size="24" />
-                <div style={cell()}>Below — 24px gap</div>
+                <div style={LayoutsStyles.getCellStyle()}>Below — 24px gap</div>
                 <Code language="tsx" content={LayoutsCode.Spacer.vertical} />
                 <Heading as="h3">Horizontal</Heading>
                 <div style={{ display: 'flex' }}>
-                    <span style={cell()}>Left</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Left</span>
                     <Spacer size="32" axis="horizontal" />
-                    <span style={cell()}>Right — 32px gap</span>
+                    <span style={LayoutsStyles.getCellStyle()}>Right — 32px gap</span>
                 </div>
                 <Code language="tsx" content={LayoutsCode.Spacer.horizontal} />
             </Section>

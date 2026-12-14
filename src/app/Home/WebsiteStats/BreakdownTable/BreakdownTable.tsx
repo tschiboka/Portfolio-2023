@@ -19,6 +19,13 @@ type BreakdownTableProps = {
     onRefresh: VoidFunction
 }
 
+/**
+ * The activity table: its filters, its sorting and the feed it reads.
+ *
+ * @param props - the controller, the rows, and the refresh the section offers.
+ * @example
+ * <BreakdownTable controller={controller} data={rows} isLoading={false} onRefresh={refresh} />
+ */
 export const BreakdownTable = ({
     controller,
     data,

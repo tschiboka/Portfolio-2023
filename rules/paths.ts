@@ -16,7 +16,7 @@ export const PathRanks = {
 }
 
 /** How many `../` steps a parent-relative specifier opens with. */
-const depthOf = (source: string): number => {
+const getDepth = (source: string): number => {
     const segments = source.split('/')
     const first = segments.findIndex((segment) => segment !== '..')
 
@@ -30,10 +30,10 @@ const isAlias = (source: string): boolean =>
  * The rank a specifier's path carries. The import rule asks this first for an asset suffix and
  * returns `PathRanks.Assets` itself, so the rank below never decides that case.
  */
-export const pathRankOf = (source: string): number => {
+export const getPathRank = (source: string): number => {
     if (source === '.' || source.startsWith('./')) return PathRanks.SameDirectory
     if (source === '..' || source.startsWith('../'))
-        return PathRanks.ParentRelative + depthOf(source) - 1
+        return PathRanks.ParentRelative + getDepth(source) - 1
     if (isAlias(source)) return PathRanks.Aliased
     if (source.startsWith(AliasMarker)) return PathRanks.ExternalScoped
 

@@ -142,14 +142,14 @@ describe('CanvasHooks.useCanvas', () => {
         })
     })
 
-    describe('line()', () => {
+    describe('drawLine()', () => {
         it('should not throw when ctx is undefined (no-op)', () => {
             const { canvas } = createMockCanvas({ ctx: null })
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
             expect(() =>
-                result.current.line({
+                result.current.drawLine({
                     start: { x: { value: 0 }, y: { value: 0 } },
                     end: { x: { value: 10 }, y: { value: 10 } },
                     config: { color: Const.Color.Error[0] },
@@ -163,7 +163,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: { x: { value: 10 }, y: { value: 20 } },
                 end: { x: { value: 100 }, y: { value: 150 } },
                 config: { color: Const.Color.Error[0], width: 3 },
@@ -183,7 +183,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: {
                     x: { value: 50, type: 'pc' },
                     y: { value: 50, type: 'pc' },
@@ -205,7 +205,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: { x: { value: 0 }, y: { value: 0 } },
                 end: { x: { value: 10 }, y: { value: 10 } },
                 config: {},
@@ -220,7 +220,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: { x: { value: 0 }, y: { value: 0 } },
                 end: { x: { value: 10 }, y: { value: 10 } },
                 config: {},
@@ -235,7 +235,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 config: { color: Const.Color.Success[0] },
             })
 
@@ -249,7 +249,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: {
                     x: { value: 50, type: 'pc' },
                     y: { value: 30 },
@@ -266,14 +266,14 @@ describe('CanvasHooks.useCanvas', () => {
         })
     })
 
-    describe('circle()', () => {
+    describe('drawCircle()', () => {
         it('should not throw when ctx is undefined (no-op)', () => {
             const { canvas } = createMockCanvas({ ctx: null })
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
             expect(() =>
-                result.current.circle({
+                result.current.drawCircle({
                     start: { x: { value: 50 }, y: { value: 50 } },
                     radius: 25,
                     config: { color: Const.Color.Error[0] },
@@ -287,7 +287,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.circle({
+            result.current.drawCircle({
                 start: { x: { value: 100 }, y: { value: 50 } },
                 radius: 30,
                 config: { color: Const.Color.Error[0], width: 2 },
@@ -308,7 +308,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.circle({
+            result.current.drawCircle({
                 start: { x: { value: 100 }, y: { value: 50 } },
                 radius: 30,
                 config: { color: Const.Color.Success[0], fill: true, width: 5 },
@@ -324,7 +324,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.circle({
+            result.current.drawCircle({
                 start: { x: { value: 0 }, y: { value: 0 } },
                 radius: 10,
                 config: {},
@@ -340,7 +340,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.circle({
+            result.current.drawCircle({
                 start: { x: { value: 0 }, y: { value: 0 } },
                 radius: 10,
                 config: {},
@@ -355,7 +355,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.circle({
+            result.current.drawCircle({
                 start: {
                     x: { value: 50, type: 'pc' },
                     y: { value: 25, type: 'pc' },
@@ -380,7 +380,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.circle({
+            result.current.drawCircle({
                 radius: 15,
                 config: { color: Const.Color.Error[0] },
             })
@@ -400,7 +400,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: { x: { value: 42 }, y: { value: 99 } },
                 end: { x: { value: 0 }, y: { value: 0 } },
                 config: {},
@@ -415,7 +415,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: {
                     x: { value: 150, type: 'pc' },
                     y: { value: -10, type: 'pc' },
@@ -433,7 +433,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: {
                     x: { value: 0, type: 'pc' },
                     y: { value: 0, type: 'pc' },
@@ -451,7 +451,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: {
                     x: { value: 100, type: 'pc' },
                     y: { value: 100, type: 'pc' },
@@ -469,7 +469,7 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: { x: {}, y: {} },
                 end: { x: { value: 0 }, y: { value: 0 } },
                 config: {},
@@ -492,8 +492,8 @@ describe('CanvasHooks.useCanvas', () => {
             expect(typeof c.radius).toBe('number')
             expect(typeof c.centre.x).toBe('number')
             expect(typeof c.centre.y).toBe('number')
-            expect(typeof c.line).toBe('function')
-            expect(typeof c.circle).toBe('function')
+            expect(typeof c.drawLine).toBe('function')
+            expect(typeof c.drawCircle).toBe('function')
         })
 
         it('should return line and circle as callable functions', () => {
@@ -501,8 +501,8 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            expect(typeof result.current.line).toBe('function')
-            expect(typeof result.current.circle).toBe('function')
+            expect(typeof result.current.drawLine).toBe('function')
+            expect(typeof result.current.drawCircle).toBe('function')
         })
     })
 
@@ -517,12 +517,12 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.line({
+            result.current.drawLine({
                 start: { x: { value: 0 }, y: { value: 0 } },
                 end: { x: { value: 10 }, y: { value: 10 } },
                 config: { color: Const.Color.Error[0] },
             })
-            result.current.line({
+            result.current.drawLine({
                 start: { x: { value: 20 }, y: { value: 20 } },
                 end: { x: { value: 30 }, y: { value: 30 } },
                 config: { color: Const.Color.Accent[0] },
@@ -542,12 +542,12 @@ describe('CanvasHooks.useCanvas', () => {
             const ref = makeRef(canvas)
             const { result } = renderHook(() => CanvasHooks.useCanvas(ref))
 
-            result.current.circle({
+            result.current.drawCircle({
                 start: { x: { value: 50 }, y: { value: 50 } },
                 radius: 10,
                 config: { color: Const.Color.Error[0] },
             })
-            result.current.circle({
+            result.current.drawCircle({
                 start: { x: { value: 100 }, y: { value: 100 } },
                 radius: 20,
                 config: { color: Const.Color.Accent[0], fill: true },

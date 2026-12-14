@@ -4,6 +4,12 @@ import { Paths } from '@common-utils'
 import { Box, Button, Figure, Heading, Paragraph, Stack } from '@common-ux'
 import '../Home.styles.scss'
 
+/**
+ * The dashboard a guest lands on.
+ *
+ * @example
+ * <GuestHome />
+ */
 export const GuestHome = () => {
     const navigate = useNavigate()
 

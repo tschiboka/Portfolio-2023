@@ -6,7 +6,7 @@ let instances: MockObserver[] = []
 const reset = (): void => void (instances = [])
 
 /** The observer created most recently, which the test drives. */
-const latest = (): MockObserver => instances[0]
+const getLatest = (): MockObserver => instances[0]
 
 class IntersectionObserverMock {
     observe = vi.fn()
@@ -56,7 +56,7 @@ const viewports: Record<'portrait' | 'landscape' | 'mobile' | 'desktop', Viewpor
 
 export const BrowserTestUtils = {
     reset,
-    latest,
+    getLatest,
     createElement,
     writeText,
     execCommand,

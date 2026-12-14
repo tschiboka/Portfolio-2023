@@ -2,9 +2,23 @@ import type { Dictionary } from '@common-utils'
 import type { ButtonProps } from './Button.types'
 import './Button.styles.css'
 
-const commonKeys = new Set(['as', 'variant', 'size', 'className', 'ariaLabel', 'style', 'children'])
-
+/**
+ * The button a screen presses, drawn as a `<button>` or as a link where it navigates.
+ *
+ * @param props - the label, the variant and size, and what a press does.
+ * @example
+ * <Button variant="secondary" size="sm">Cancel</Button>
+ */
 export const Button = (props: ButtonProps) => {
+    const commonKeys = new Set([
+        'as',
+        'variant',
+        'size',
+        'className',
+        'ariaLabel',
+        'style',
+        'children',
+    ])
     const { children, variant = 'primary', size = 'md', className, ariaLabel, style } = props
     const cls = ['btn', size === 'sm' ? 'btn--sm' : 'standalone-btn', variant, className ?? '']
         .filter(Boolean)

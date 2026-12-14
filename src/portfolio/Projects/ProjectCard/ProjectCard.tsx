@@ -21,6 +21,13 @@ type ProjectCardProps = {
     project: Project
 }
 
+/**
+ * One project's card: what it is, the badges it carries, and where it can be reached.
+ *
+ * @param props - the project to show.
+ * @example
+ * <ProjectCard project={project} />
+ */
 export const ProjectCard = ({
     project: { title, image, description, badges, url, github, blog, year, openInNewTab, type },
 }: ProjectCardProps) => (

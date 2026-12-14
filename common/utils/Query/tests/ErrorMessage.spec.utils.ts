@@ -4,9 +4,9 @@ import type { ErrorResponse } from '../MergeStatus.types'
 
 const FALLBACK = 'Something went wrong'
 
-const axiosError = (data?: ErrorResponse): AxiosError<ErrorResponse> =>
+const buildAxiosError = (data?: ErrorResponse): AxiosError<ErrorResponse> =>
     ({
         response: isDefined(data) ? { data } : undefined,
     }) as AxiosError<ErrorResponse>
 
-export const ErrorMessageTestUtils = { FALLBACK, axiosError }
+export const ErrorMessageTestUtils = { FALLBACK, buildAxiosError }

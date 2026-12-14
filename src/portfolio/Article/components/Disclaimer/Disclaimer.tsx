@@ -4,6 +4,12 @@ import { Paths } from '@common-utils'
 import { Button, Link, Paragraph, Section } from '@common-ux'
 import './Disclaimer.scss'
 
+/**
+ * The note that closes an article: an invitation to correct it, and the way to the contact page.
+ *
+ * @example
+ * <Disclaimer />
+ */
 export const Disclaimer = () => (
     <Section className="Disclaimer">
         <img src={faceImg} alt="Profile Photo" />

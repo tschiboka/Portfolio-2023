@@ -5,44 +5,23 @@ import { Code, CodeText, Form, Heading, Main, Paragraph, Section } from '@common
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
 import { FormsCode } from './Forms.code'
+import { FormsDefaults } from './Forms.defaults'
+import { FormsOptions } from './Forms.options'
 import { StoryNav } from '../StoryNav'
 import type { DemoForm } from './Forms.types'
 
-const defaults: DemoForm = {
-    name: '',
-    email: '',
-    password: '',
-    age: '',
-    dob: '',
-    dobNative: '',
-    bio: '',
-    description: '',
-    role: 'user',
-    hasParent: false,
-    terms: false,
-    framework: '',
-    language: '',
-}
-
-const frameworkOptions = [
-    { label: 'React', value: 'react' },
-    { label: 'Vue', value: 'vue' },
-    { label: 'Angular', value: 'angular' },
-    { label: 'Svelte', value: 'svelte' },
-    { label: 'Solid', value: 'solid' },
-]
-
-const languageOptions = [
-    { label: 'TypeScript', value: 'typescript' },
-    { label: 'JavaScript', value: 'javascript' },
-    { label: 'Python', value: 'python' },
-    { label: 'Rust', value: 'rust' },
-    { label: 'Go', value: 'go' },
-]
-
 type FormsProps = { path: string }
 
+/**
+ * The form story: every field the library offers, bound and validated.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Forms path={path} />
+ */
 export const Forms = ({ path }: FormsProps) => {
+    const { defaults } = FormsDefaults
+    const { frameworkOptions, languageOptions } = FormsOptions
     const { control, setValue } = useForm<DemoForm>({ defaultValues: defaults })
     const [revealPassword, setRevealPassword] = useState(false)
 

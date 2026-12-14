@@ -9,6 +9,13 @@ import { Breadcrumb, VersionBadge } from './components'
 import type { FooterProps } from './Footer.types'
 import './Footer.scss'
 
+/**
+ * The page footer: identity, breadcrumb, social links and the release badge.
+ *
+ * @param props - the route the breadcrumb reads, the visit count it shows, and the page's info.
+ * @example
+ * <Footer path={path} visitsPreLoaded={0} visitCount={0} info={info} />
+ */
 export const Footer = ({ path, visitsPreLoaded, visitCount, info }: FooterProps) => {
     const date = new Date()
     const year = date.getFullYear()

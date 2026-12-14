@@ -13,5 +13,9 @@ export const SettingsConstants = {
             min: DateTime.Units.Ms.fromMin(30),
             max: DateTime.Units.Ms.fromHour(24),
         },
+        sessionHeartbeatInMs: {
+            min: DateTime.Units.Ms.fromHour(1),
+            max: DateTime.Units.Ms.fromDay(),
+        },
     },
 } as const

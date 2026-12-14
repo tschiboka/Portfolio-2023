@@ -2,24 +2,24 @@ import { resolve } from 'node:path'
 import { ErrorMessage } from '../NoDeepImport.constants'
 
 /** A real path, so the rule's barrel lookup runs against this repository. */
-const inRepo = (relative: string) => resolve(relative)
+const resolveInRepo = (relative: string) => resolve(relative)
 
 /** A case the rule must accept, naming the file the import is written in. */
-const caseFor = (relative: string) => ({
+const buildCase = (relative: string) => ({
     name: `should not throw for ${relative}`,
     code: "import { Home } from './Home'",
-    filename: inRepo(relative),
+    filename: resolveInRepo(relative),
 })
 
 /** The specifier a statement names, so a fixed case can state what it becomes. */
-const sourceOf = (code: string): string => /from '([^']+)'/.exec(code)?.[1] ?? ''
+const getSource = (code: string): string => /from '([^']+)'/.exec(code)?.[1] ?? ''
 
 /** A case the rule must reject, naming the barrel the import should have reached. */
-const problemFor = (relative: string, code: string, barrel: string) => ({
+const buildProblem = (relative: string, code: string, barrel: string) => ({
     name: `should throw for ${relative} reaching past ${barrel}`,
     code,
-    filename: inRepo(relative),
-    output: code.replace(`'${sourceOf(code)}'`, `'${barrel}'`),
+    filename: resolveInRepo(relative),
+    output: code.replace(`'${getSource(code)}'`, `'${barrel}'`),
     errors: [{ message: [ErrorMessage, `Import "${barrel}" instead.`].join(' ') }],
 })
 
@@ -28,6 +28,6 @@ const problemFor = (relative: string, code: string, barrel: string) => ({
  * one the rule accepts, one it rejects with the barrel it names.
  *
  * @example
- * NoDeepImportTestUtils.caseFor('src/app/Probe.ts')
+ * NoDeepImportTestUtils.buildCase('src/app/Probe.ts')
  */
-export const NoDeepImportTestUtils = { inRepo, caseFor, problemFor }
+export const NoDeepImportTestUtils = { resolveInRepo, buildCase, buildProblem }

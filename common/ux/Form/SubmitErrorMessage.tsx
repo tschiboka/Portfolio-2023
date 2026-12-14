@@ -7,6 +7,13 @@ type SubmitErrorMessageProps = AccessibleProps & {
     variant?: 'success' | 'error' | 'info' | 'warning'
 }
 
+/**
+ * The message a form shows after a submit, drawn only when there is one.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <SubmitErrorMessage text="Wrong password" />
+ */
 export const SubmitErrorMessage = ({
     text,
     variant = 'error',

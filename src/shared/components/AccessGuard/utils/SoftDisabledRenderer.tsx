@@ -14,6 +14,13 @@ type SoftDisabledRendererProps = {
     actions?: GuardAction[]
 }
 
+/**
+ * Shows its children, opening a popup that says why the action is unavailable.
+ *
+ * @param props - the children, the popup's wording, and the actions it offers.
+ * @example
+ * <SoftDisabledRenderer message="This needs a subscription">Download</SoftDisabledRenderer>
+ */
 export const SoftDisabledRenderer = ({
     children,
     title = 'Not Available',

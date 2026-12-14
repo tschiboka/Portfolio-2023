@@ -3,11 +3,15 @@ import { TypistContext } from './Typist.context'
 import { TypistDefaults } from './Typist.defaults'
 import { TypistQueries } from './Typist.queries'
 import { EditorReducer } from './Editor'
-import type { ReactNode } from 'react'
-import type { RoundResponse, TypistContextValues } from './Typist.types'
+import type { RoundResponse, TypistProviderProps, TypistContextValues } from './Typist.types'
 
-type TypistProviderProps = { children: ReactNode }
-
+/**
+ * Holds the editor's state, and posts a round whenever one starts from idle or ends; the editor and the
+ * heads-up display read it through `TypistContext`.
+ *
+ * @param props - the tree the provider wraps.
+ * @returns the context provider, with the round's posting state beside it.
+ */
 export const TypistProvider = ({ children }: TypistProviderProps) => {
     const [editorState, dispatch] = useReducer(EditorReducer, TypistDefaults.initialState)
     const prevStatusRef = useRef(editorState.status)

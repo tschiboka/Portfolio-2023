@@ -158,15 +158,17 @@ await submit.Do.click()`,
 
     protected require(selector: string): HTMLElement // querySelector + throw
 }`,
-        testError: `export const TestError = {
-    notFound: (context: string, detail?: string) => Error
-    navigation: (expected: string, actual?: string) => Error
+        testError: `export class Accessor {
+    static readonly Errors = {
+        notFound: (context: string, detail?: string) => Error
+        navigation: (expected: string, actual?: string) => Error
+    }
 }
 
-// TestError.notFound('Form("Login").Input("Email")')
+// Accessor.Errors.notFound('Form("Login").Input("Email")')
 // → Form("Login").Input("Email"): not found
 
-// TestError.navigation('/api/home', '/api/login')
+// Accessor.Errors.navigation('/api/home', '/api/login')
 // → Expected navigation to "/api/home", actual: "/api/login"`,
         mockBuilder: `const user = MockBuilder({ id: 1, name: 'John', role: 'admin' })
     .modify({ role: 'user' })

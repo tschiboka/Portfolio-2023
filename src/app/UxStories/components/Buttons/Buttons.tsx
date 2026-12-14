@@ -8,6 +8,13 @@ import { StoryNav } from '../StoryNav'
 
 type ButtonsProps = { path: string }
 
+/**
+ * The button story: every button the library offers, in its variants.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Buttons path={path} />
+ */
 export const Buttons = ({ path }: ButtonsProps) => (
     <Screen
         title="tschiboka | Buttons"

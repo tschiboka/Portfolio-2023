@@ -3,7 +3,7 @@ import { BaseSyntheticEvent, useState } from 'react'
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
 import { Form, Heading, LoadingIndicator, Main, Paragraph, Section } from '@common-ux'
-import { ClientMessage, errorMessage } from '@common-utils'
+import { ClientMessage, Query } from '@common-utils'
 import { MessageAcknowledgement } from './MessageAcknowledgement'
 import { ContactConstants } from './Contact.constants'
 import { ContactFormData } from './Contact.types'
@@ -16,6 +16,13 @@ type ContactProps = {
     path: string
 }
 
+/**
+ * The contact screen: the form, and the acknowledgement a sent message is answered with.
+ *
+ * @param props - the page's name and path, which the screen shell takes.
+ * @example
+ * <Contact pageName="Contact" path="/contact" />
+ */
 export const Contact = ({ pageName, path }: ContactProps) => {
     const [submitErrorMessage, setSubmitErrorMessage] = useState('')
     const [showMessageAck, setShowMessageAck] = useState(false)
@@ -36,7 +43,9 @@ export const Contact = ({ pageName, path }: ContactProps) => {
             setShowMessageAck(true)
         },
         onError: (error) =>
-            setSubmitErrorMessage(errorMessage(error, ClientMessage.Failure.Send('message'))),
+            setSubmitErrorMessage(
+                Query.getErrorMessage(error, ClientMessage.Failure.Send('message')),
+            ),
     })
 
     const submitHandler = (data: ContactFormData, event?: BaseSyntheticEvent) => {

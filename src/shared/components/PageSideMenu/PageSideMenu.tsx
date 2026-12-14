@@ -8,13 +8,18 @@ import { BiSolidUpArrowSquare } from 'react-icons/bi'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button, CounterBadge, SideMenu } from '@common-ux'
 import { LikeQueries, VisitQueries } from '@shared-queries'
-import { QueryKey } from '@common-utils'
+import { Query } from '@common-utils'
+import { PageSideMenuUtils } from './PageSideMenu.utils'
 import { ShareMenu } from '../ShareMenu'
 import type { SideMenuItem } from '@common-ux'
 import './PageSideMenu.css'
 
-const scrollToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-
+/**
+ * The side menu an article carries: likes, visits, sharing, and the way back to the top.
+ *
+ * @example
+ * <PageSideMenu />
+ */
 export const PageSideMenu = () => {
     const [visible, setVisible] = useState(true)
     const [shareMenuVisible, setShareMenuVisible] = useState(false)
@@ -54,7 +59,9 @@ export const PageSideMenu = () => {
                             onSuccess: () => {
                                 setLiked(true)
                                 void queryClient.invalidateQueries({
-                                    queryKey: QueryKey.Likes.byFilters({ path: pathname }).build(),
+                                    queryKey: Query.QueryKey.Likes.byFilters({
+                                        path: pathname,
+                                    }).build(),
                                 })
                             },
                         },
@@ -64,7 +71,7 @@ export const PageSideMenu = () => {
         {
             icon: <BiSolidUpArrowSquare />,
             label: 'Go to the Top of the Page',
-            onClick: scrollToTop,
+            onClick: PageSideMenuUtils.scrollToTop,
         },
     ]
 

@@ -1,7 +1,8 @@
 ﻿import express from 'express'
-import { ApiResponder, isTruthy } from '@common-utils'
+import { Server, isTruthy } from '@common-utils'
 import { CategoryService } from './Category.service'
-import { UsersAuth, UsersMiddleware } from '../Users'
+import { UsersAuth } from '../Users'
+import { AuthMiddleware } from '../Auth'
 import type {
     GetCategoriesReq,
     GetCategoriesRes,
@@ -9,22 +10,25 @@ import type {
     PostCategoryRes,
 } from './Category.types'
 
-const { auth } = UsersMiddleware
-
-const router = express.Router()
-
-// GET /api/categories — the requesting user's categories (optionally parents only).
-router.get('/', [auth], async (req: GetCategoriesReq, res: GetCategoriesRes) => {
-    const user = await UsersAuth.user.getCurrent(req)
-    const categories = await CategoryService.list(user, isTruthy(req.query.isParent))
-    ApiResponder.ok(res, { data: categories })
-})
-
-// POST /api/categories — create a category for the requesting user.
-router.post('/', [auth], async (req: PostCategoryReq, res: PostCategoryRes) => {
-    const user = await UsersAuth.user.getCurrent(req)
-    await CategoryService.create(user, req.body)
-    ApiResponder.created(res)
-})
-
-export { router as CategoryRouter }
+export const CategoryRouter = express
+    .Router()
+    // The requesting user's categories, optionally parents only.
+    .get(
+        '/',
+        [AuthMiddleware.authenticate],
+        async (req: GetCategoriesReq, res: GetCategoriesRes) => {
+            const user = await UsersAuth.user.getCurrent(req)
+            const categories = await CategoryService.list(user, isTruthy(req.query.isParent))
+            Server.ApiResponder.ok(res, { data: categories })
+        },
+    )
+    // Creates a category for the requesting user.
+    .post(
+        '/',
+        [AuthMiddleware.authenticate],
+        async (req: PostCategoryReq, res: PostCategoryRes) => {
+            const user = await UsersAuth.user.getCurrent(req)
+            await CategoryService.create(user, req.body)
+            Server.ApiResponder.created(res)
+        },
+    )

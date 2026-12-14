@@ -1,1 +1,2 @@
-export { FigureAccessor, Figure } from './Figure'
+export { Figure } from './Figure'
+export { FigureAccessor } from './Figure.accessor'

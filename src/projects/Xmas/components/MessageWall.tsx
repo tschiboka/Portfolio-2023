@@ -5,6 +5,13 @@ import { MessageWallColumns } from './MessageWall.columns'
 import { XmasTransformers } from '../Xmas.transformers'
 import type { MessageWallProps } from './MessageWall.types'
 
+/**
+ * Every message the wall holds, shown to an admin only.
+ *
+ * @param props - the messages to list.
+ * @example
+ * <MessageWall messages={messages} />
+ */
 export const MessageWall = ({ messages }: MessageWallProps) =>
     messages ? (
         <AccessGuard

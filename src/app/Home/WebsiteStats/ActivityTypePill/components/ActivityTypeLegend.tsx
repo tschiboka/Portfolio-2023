@@ -8,7 +8,13 @@ type ActivityTypeLegendProps = {
     summary?: ActivityFeedContext
 }
 
-/** The four types with their counts, when the feed reports them. */
+/**
+ * Every activity type as a pill, with its count where the feed reports one.
+ *
+ * @param props - the summary the counts are read from, where there is one.
+ * @example
+ * <ActivityTypeLegend summary={summary} />
+ */
 export const ActivityTypeLegend = ({ summary }: ActivityTypeLegendProps) => (
     <Inline gap="12" wrap className="ActivityTypeLegend">
         {Object.entries(ActivityTypePillConstants.types).map(([type, { color, summaryKey }]) => {

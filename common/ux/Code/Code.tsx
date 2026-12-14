@@ -13,6 +13,13 @@ type CodeProps = AccessibleProps & {
     highlightRow?: [number]
 }
 
+/**
+ * A code block with its file name, language and a copy control.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <Code language="ts" content={source} fileName="Example.ts" />
+ */
 export const Code = ({ fileName, language, content, ariaLabel, className, style }: CodeProps) => {
     const [showCopyMessage, setShowCopyMessage] = useState(false)
     return (

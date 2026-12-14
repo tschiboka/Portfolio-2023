@@ -37,7 +37,7 @@ const formatRecursive = (value: number, units: readonly Unit[], index = 0): stri
  * Numbers.Counter.format(-100)        // "0"
  * ```
  */
-export const formatCompactCount = (input: number): string => {
+const formatCompactCount = (input: number): string => {
     const value = Math.floor(input)
 
     if (!isFiniteNumber(value) || value <= 0) return '0'
@@ -45,6 +45,12 @@ export const formatCompactCount = (input: number): string => {
     return formatRecursive(value, UNITS)
 }
 
+/**
+ * A count drawn short, `1500` as `1.5K`, so a badge stays one line wide.
+ *
+ * @example
+ * Numbers.Counter.format(1500000) // '1.5M'
+ */
 export const Counter = {
     format: formatCompactCount,
 }

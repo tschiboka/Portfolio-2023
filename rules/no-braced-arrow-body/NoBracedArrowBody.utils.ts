@@ -10,7 +10,7 @@ import type { Nullable } from '../../common/utils/Generics/Generics.types.js'
  * A lone `return` belongs to `arrow-body-style`, and a lone `throw` or directive string has no
  * expression form, so each keeps the braces that carry it.
  */
-export const unwrappableStatementOf = <Statement extends StatementLike>(body: {
+export const getUnwrappableStatement = <Statement extends StatementLike>(body: {
     body: Statement[]
 }): Nullable<Statement> => {
     const [statement, ...others] = body.body

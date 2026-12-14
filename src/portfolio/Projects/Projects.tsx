@@ -13,6 +13,13 @@ type ProjectsProps = {
     path: string
 }
 
+/**
+ * The projects index: every project, filtered by language and by kind.
+ *
+ * @param props - the page's name and path, which the screen shell takes.
+ * @example
+ * <Projects pageName="Projects" path="/projects" />
+ */
 export const Projects = ({ pageName, path }: ProjectsProps) => {
     const [selectedLanguages, setSelectedLanguages] = useState<Set<string>>(new Set())
     const [selectedFilter, setSelectedFilter] = useState<string>(ProjectsDefaults.defaultFilter)

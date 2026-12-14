@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ApiError, DateTime } from '@common-utils'
+import { Server, DateTime } from '@common-utils'
 import { UsersMocks } from './Users.mocks'
 import { UsersAuth } from '../Users.auth'
 import { SettingsConstants } from '../../Settings'
@@ -8,7 +8,7 @@ describe('buildRegistration', () => {
     it('should refuse an undefined expiry', () =>
         expect(() =>
             UsersAuth.token.buildRegistration(UsersMocks.registrationToken.build(), undefined),
-        ).toThrow(ApiError))
+        ).toThrow(Server.ApiError))
 
     it('should refuse an expiry below the floor', () =>
         expect(() =>
@@ -16,7 +16,7 @@ describe('buildRegistration', () => {
                 UsersMocks.registrationToken.build(),
                 SettingsConstants.fieldLimits.registrationTokensExpireInMs.min - 1,
             ),
-        ).toThrow(ApiError))
+        ).toThrow(Server.ApiError))
 
     it('should stamp the issue time plus the expiry', () => {
         const issued = Math.floor(DateTime.Units.Ms.toSec(Date.now()))

@@ -11,11 +11,11 @@ const Eslint = {
         },
         create(context) {
             /** The source a member was written from, so a shaped row compares what the author typed. */
-            const textOf = (node: TypeLike): string =>
+            const getText = (node: TypeLike): string =>
                 context.sourceCode.getText(node as unknown as Rule.Node)
 
             const check = (node: Rule.Node): void => {
-                const shape = AliasShapes.find(({ matches }) => matches(node as UnionNode, textOf))
+                const shape = AliasShapes.find(({ matches }) => matches(node as UnionNode, getText))
                 if (!shape) return
 
                 context.report({ message: shape.message, node })

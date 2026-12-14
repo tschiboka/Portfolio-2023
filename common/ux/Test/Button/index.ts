@@ -1,1 +1,3 @@
-export { ButtonAccessor, LinkButtonAccessor, Button } from './Button'
+export { Button } from './Button'
+export { ButtonAccessor } from './Button.accessor'
+export { LinkButtonAccessor } from './LinkButton.accessor'

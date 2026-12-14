@@ -1,6 +1,13 @@
 import type { TypographyProps } from './Typography.types'
 import './Typography.styles.css'
 
+/**
+ * The type primitive every text component is built from.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <Typography />
+ */
 export const Typography = ({
     as: Element = 'span',
     id,

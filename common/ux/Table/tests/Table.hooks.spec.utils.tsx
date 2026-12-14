@@ -11,7 +11,7 @@ const { useTableController } = TableHooks
 const { filterDefs } = TableHooksMocks
 
 /** Renders the controller without a router (URL persistence disabled). */
-const setup = (overrides?: Partial<Parameters<typeof useTableController<Filters>>[0]>) => {
+const buildSetup = (overrides?: Partial<Parameters<typeof useTableController<Filters>>[0]>) => {
     const toParams = vi.fn()
     const { result } = renderHook(() => useTableController<Filters>({ ...overrides, toParams }))
     return { result, toParams }
@@ -29,10 +29,10 @@ const useRouterProbe = (onSearch: (search: string) => void) => {
 
 /** Renders one or more controllers inside a single MemoryRouter, capturing the live URL and a
  * `setUrl` handle to simulate external navigation (back/forward, manual URL edits). */
-const setupWithUrl = (initialSearch = '', count: 1 | 2 = 1) => {
+const mountWithUrl = (initialSearch = '', count: 1 | 2 = 1) => {
     const state: UrlState = { search: initialSearch, setUrl: () => undefined }
 
-    const wrapper = ({ children }: { children: ReactNode }) => {
+    const wrapWithRouter = ({ children }: { children: ReactNode }) => {
         const Probe = () => {
             const { setUrl } = useRouterProbe((search) => (state.search = search))
             useEffect(() => void (state.setUrl = setUrl))
@@ -46,7 +46,7 @@ const setupWithUrl = (initialSearch = '', count: 1 | 2 = 1) => {
         )
     }
 
-    const controllers = Arrays.times(count, (index) => {
+    const controllers = Arrays.generate(count, (index) => {
         const namespace = count === 2 ? `table${index}` : undefined
         const { result } = renderHook(
             () =>
@@ -55,7 +55,7 @@ const setupWithUrl = (initialSearch = '', count: 1 | 2 = 1) => {
                     urlPersistence: namespace ? { namespace } : {},
                     toParams: vi.fn(),
                 }),
-            { wrapper },
+            { wrapper: wrapWithRouter },
         )
         return result
     })
@@ -63,4 +63,4 @@ const setupWithUrl = (initialSearch = '', count: 1 | 2 = 1) => {
     return { controllers, state }
 }
 
-export const TableHooksTestUtils = { setup, setupWithUrl }
+export const TableHooksTestUtils = { buildSetup, mountWithUrl }

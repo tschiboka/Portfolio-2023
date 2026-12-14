@@ -82,6 +82,13 @@ export default tseslint.config(
         files: ['**/*.{ts,tsx}'],
         rules: { curly: ['error', 'multi'] },
     },
+    // A line opening with `(` or `[` continues the expression above it — the call it looks like it
+    // follows never happened. This is the check that catches a missing semicolon in this style.
+    {
+        files: ['**/*.{ts,tsx,js,cjs,mjs}'],
+        ignores: styleFiles,
+        rules: { 'no-unexpected-multiline': 'error' },
+    },
     {
         files: ['**/*.{ts,tsx}'],
         ignores: [

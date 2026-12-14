@@ -1,1 +1,2 @@
-export { BoxAccessor, Box } from './Box'
+export { Box } from './Box'
+export { BoxAccessor } from './Box.accessor'

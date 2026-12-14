@@ -1,4 +1,4 @@
-﻿import { ApiTransformers, Paging } from '@common-utils'
+﻿import { Transformer, Paging } from '@common-utils'
 import { LogRepository } from './Log.repository'
 import type {
     GetLogQuery,
@@ -13,7 +13,7 @@ export const LogService = {
     /** Returns the full log table for the admin UI. */
     table: async (): Promise<GetLogTableResponse> => {
         const logs = await LogRepository.find()
-        return { table: logs.map(ApiTransformers.toApiResource<Log>) }
+        return { table: logs.map(Transformer.Api.toApiResource<Log>) }
     },
     /** Returns a paginated, sorted and projected page of logs. */
     paged: async (query: GetLogQuery): Promise<GetLogResponse> => {
@@ -26,7 +26,7 @@ export const LogService = {
         const logs = await LogRepository.findPaged(sortString, skip, limit, select)
         const total = await LogRepository.count()
 
-        return { log: logs.map(ApiTransformers.toApiResource<Log>), total }
+        return { log: logs.map(Transformer.Api.toApiResource<Log>), total }
     },
     /** Deletes a batch of logs by ids. */
     remove: async (ids: string[]): Promise<DeleteLogResponse> => {

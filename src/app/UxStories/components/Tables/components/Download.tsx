@@ -1,10 +1,15 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { TablesMocks } from '../Tables.mocks'
 import { TablesCode } from '../Tables.code'
 import type { Row } from '../Tables.types'
 
-const { rows } = TablesMocks
-
+/**
+ * The table story for downloading the rows it holds.
+ *
+ * @example
+ * <Download />
+ */
 export const Download = () => (
     <>
         <Heading as="h2" id="download">
@@ -28,7 +33,7 @@ export const Download = () => (
             <Table<Row>
                 title="Single Download"
                 ariaLabel="Table with single download button"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -50,7 +55,7 @@ export const Download = () => (
             <Table<Row>
                 title="Labelled Download"
                 ariaLabel="Table with labelled download button"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -76,7 +81,7 @@ export const Download = () => (
             <Table<Row>
                 title="Multiple Formats"
                 ariaLabel="Table with multi-format download"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -101,7 +106,7 @@ export const Download = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table with download but no title"
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },

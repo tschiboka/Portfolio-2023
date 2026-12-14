@@ -22,11 +22,12 @@ import { SearchInput } from './SearchInput'
 import { Section } from './Section'
 import { SideMenu } from './SideMenu'
 import { Table } from './Table'
+import { Toast } from './Toast'
 import { Toggle } from './Toggle'
 import { Typography } from './Typography'
 import { Server, MockBuilder, RequestBuilder, HttpMethods } from './Server'
 
-export { Accessor, TestError } from './Accessor'
+export { Accessor } from './Accessor'
 export { Harness } from './Harness'
 export { Server, MockBuilder, RequestBuilder, HttpMethods } from './Server'
 export const Test = {
@@ -52,6 +53,7 @@ export const Test = {
     Section,
     SideMenu,
     Table,
+    Toast,
     Toggle,
     Typography,
     Server,

@@ -4,6 +4,13 @@ import { TableDropdown } from '../TableInputs'
 import type { TablePagination as TablePaginationProps } from '../Table.types'
 import './TablePagination.styles.css'
 
+/**
+ * The pager a table shows beneath it: the window of pages, and the way to move it.
+ *
+ * @param props - the page being read, how many there are, and what a move runs.
+ * @example
+ * <TablePagination pageNumber={1} totalPages={3} onPageChange={go} />
+ */
 export const TablePagination = ({
     pageNumber,
     totalPages,

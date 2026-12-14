@@ -3,12 +3,18 @@ import { Code, CodeText, Heading, Main, Paragraph, Pill, Section, Stack } from '
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
 import { PillsCode } from './Pills.code'
+import { PillsData } from './Pills.data'
 import { StoryNav } from '../StoryNav'
-
-const colors = ['accent', 'error', 'success', 'warning', 'orange', 'purple', 'gray'] as const
 
 type PillsProps = { path: string }
 
+/**
+ * The pill story: every colour and variant the pill is drawn in.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Pills path={path} />
+ */
 export const Pills = ({ path }: PillsProps) => (
     <Screen
         title="tschiboka | Pills"
@@ -52,7 +58,7 @@ export const Pills = ({ path }: PillsProps) => (
                     <CodeText>purple</CodeText> and <CodeText>gray</CodeText>.
                 </Paragraph>
                 <Stack.Horizontal gap="8" style={{ flexWrap: 'wrap' }}>
-                    {colors.map((c) => (
+                    {PillsData.colors.map((c) => (
                         <Pill key={c} label={c.toUpperCase()} color={c} />
                     ))}
                 </Stack.Horizontal>
@@ -69,13 +75,13 @@ export const Pills = ({ path }: PillsProps) => (
                 </Paragraph>
                 <Heading as="h3">Outlined (default)</Heading>
                 <Stack.Horizontal gap="8" style={{ flexWrap: 'wrap' }}>
-                    {colors.map((c) => (
+                    {PillsData.colors.map((c) => (
                         <Pill key={c} label={c.toUpperCase()} color={c} variant="outlined" />
                     ))}
                 </Stack.Horizontal>
                 <Heading as="h3">Solid</Heading>
                 <Stack.Horizontal gap="8" style={{ flexWrap: 'wrap' }}>
-                    {colors.map((c) => (
+                    {PillsData.colors.map((c) => (
                         <Pill key={c} label={c.toUpperCase()} color={c} variant="solid" />
                     ))}
                 </Stack.Horizontal>

@@ -4,6 +4,14 @@ import type { ReactNode } from 'react'
 import type { Dictionary } from '@common-utils'
 import type { RenderCellArgs } from './Table.types'
 
+/**
+ * What one cell shows: the column's own renderer where it has one, its value otherwise.
+ *
+ * @template TData - the row's shape.
+ * @template TContext - what the column's renderer is handed beside the cell.
+ * @param props - the column, its row, the row's index, the whole data and the context.
+ * @returns the content the cell renders.
+ */
 const getCellContent = <TData extends Dictionary<ReactNode>, TContext>({
     col,
     row,
@@ -18,6 +26,15 @@ const getCellContent = <TData extends Dictionary<ReactNode>, TContext>({
     return isDefined(value) && value !== '' ? value : (col.defaultValue ?? '-')
 }
 
+/**
+ * The columns the grid must lay out, once the extra ones are counted.
+ *
+ * @param colCount - the columns the caller declared.
+ * @param hasBreakpoints - whether a responsive column is added.
+ * @param hasActions - whether the actions column is added.
+ * @param hasSelection - whether the checkbox column is added.
+ * @returns the total the grid spans.
+ */
 const getTotalCols = (
     colCount: number,
     hasBreakpoints: boolean,

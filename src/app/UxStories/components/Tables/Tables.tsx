@@ -25,6 +25,13 @@ type TablesProps = {
     path: string
 }
 
+/**
+ * The table story index: every table feature, one story each.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <Tables path={path} />
+ */
 export const Tables = ({ path }: TablesProps) => (
     <Screen
         title="tschiboka | Tables"

@@ -1,6 +1,6 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { FaBook, FaShuffle } from 'react-icons/fa6'
-import { shuffleArray } from '@common-utils'
+import { Arrays } from '@common-utils'
 import { LetterWheel } from '../LetterWheel'
 
 type GameControlsProps = {
@@ -9,13 +9,20 @@ type GameControlsProps = {
     setExtraWordsOpen: (open: boolean) => void
 }
 
+/**
+ * The row under the board: the extra-words button, the letter wheel, and the shuffle.
+ *
+ * @param props - the tray's letters and the setters these controls answer to.
+ * @example
+ * <GameControls inputLetters={letters} setInputLetters={setLetters} setExtraWordsOpen={setOpen} />
+ */
 export const GameControls = ({
     inputLetters,
     setInputLetters,
     setExtraWordsOpen,
 }: GameControlsProps) => {
     const handleShuffle = () => {
-        const shuffled = shuffleArray(inputLetters.split('')).join('')
+        const shuffled = Arrays.shuffleArray(inputLetters.split('')).join('')
         setInputLetters(shuffled)
     }
 

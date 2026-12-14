@@ -1,3 +1,4 @@
+/* eslint-disable standards/single-local-type, standards/exactly-one-export -- the type and the helpers share one exported name, so they cannot be split across files */
 import type { Optional } from '@common-utils'
 
 /** Helper functions over {@link Option} collections. */
@@ -39,7 +40,6 @@ export const Option = {
 }
 
 /** A selectable choice: a display label paired with a value. */
-// eslint-disable-next-line standards/single-local-type -- merges with `Option` above into one exported name, so the two cannot be split across files.
 export type Option<T = string> = {
     value: T
     label: string

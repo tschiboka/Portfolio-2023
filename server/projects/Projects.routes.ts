@@ -4,6 +4,7 @@ import { TypistRouter } from './Typist'
 import { GymRouter } from './Gym'
 import { LevelRouter, WordRouter } from './WordDuelArena/transport/http/routes'
 
+/** The projects' mounts: each project's own paths, under `/projects`. */
 export const ProjectsRoutes = {
     register: (app: Application) => {
         app.use('/projects/xmas_2025', XmasRouter)

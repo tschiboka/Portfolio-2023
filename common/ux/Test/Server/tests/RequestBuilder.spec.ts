@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiMessage, Functions, HttpStatus } from '@common-utils'
+import { Server, ApiMessage, Functions } from '@common-utils'
 import { TestMocks } from '@common-mocks'
 import { RequestBuilderMocks } from './RequestBuilder.mocks'
 import { RequestBuilderTestUtils } from './RequestBuilder.spec.utils'
@@ -16,7 +16,7 @@ describe('RequestBuilder', () => {
         it('should answer the declared response', async () => {
             const result = await run(post())
 
-            expect(result?.response?.status).toBe(HttpStatus.OK)
+            expect(result?.response?.status).toBe(Server.HttpStatus.OK)
             expect(await result?.response?.json()).toEqual(answered.build())
         })
 
@@ -26,22 +26,22 @@ describe('RequestBuilder', () => {
         })
 
         it('should honour the declared status', async () => {
-            const result = await run(post({ status: HttpStatus.CREATED }))
-            expect(result?.response?.status).toBe(HttpStatus.CREATED)
+            const result = await run(post({ status: Server.HttpStatus.CREATED }))
+            expect(result?.response?.status).toBe(Server.HttpStatus.CREATED)
         })
     })
 
     describe('request', () => {
         it('should answer when the body sent is the body required', async () => {
             const result = await run(post({ request: payload }), payload.build())
-            expect(result?.response?.status).toBe(HttpStatus.OK)
+            expect(result?.response?.status).toBe(Server.HttpStatus.OK)
         })
 
         it('should answer 400 when the body carries an unexpected field', async () => {
             const body = { ...payload.build(), unexpectedField: TestMocks.otherUserId }
             const result = await run(post({ request: payload }), body)
 
-            expect(result?.response?.status).toBe(HttpStatus.BAD_REQUEST)
+            expect(result?.response?.status).toBe(Server.HttpStatus.BAD_REQUEST)
             expect(await result?.response?.json()).toEqual({
                 message: ApiMessage.invalid('request body'),
             })
@@ -49,12 +49,12 @@ describe('RequestBuilder', () => {
 
         it('should answer 400 when the body is missing a field', async () => {
             const result = await run(post({ request: payload }), otherPayload.build())
-            expect(result?.response?.status).toBe(HttpStatus.BAD_REQUEST)
+            expect(result?.response?.status).toBe(Server.HttpStatus.BAD_REQUEST)
         })
 
         it('should answer any body when no request is declared', async () => {
             const result = await run(post(), otherPayload.build())
-            expect(result?.response?.status).toBe(HttpStatus.OK)
+            expect(result?.response?.status).toBe(Server.HttpStatus.OK)
         })
 
         it('should report both bodies when the body does not match', async () => {
@@ -88,7 +88,7 @@ describe('RequestBuilder', () => {
         it('should answer the first call only', async () => {
             const handler = post({ once: true })
 
-            expect((await run(handler))?.response?.status).toBe(HttpStatus.OK)
+            expect((await run(handler))?.response?.status).toBe(Server.HttpStatus.OK)
             expect(await run(handler)).toBeNull()
         }))
 
@@ -119,7 +119,7 @@ describe('RequestBuilder', () => {
 
             held.release()
 
-            expect((await pending)?.response?.status).toBe(HttpStatus.OK)
+            expect((await pending)?.response?.status).toBe(Server.HttpStatus.OK)
         }))
 
     describe('updateResponse', () => {
@@ -146,12 +146,12 @@ describe('RequestBuilder', () => {
     describe('reject', () => {
         it('should answer the given status with the given response', async () => {
             const rejected = RequestBuilder({ path, method: HttpMethods.POST, response: answered })
-                .reject(HttpStatus.BAD_REQUEST, otherAnswered)
+                .reject(Server.HttpStatus.BAD_REQUEST, otherAnswered)
                 .build()
 
             const result = await run(rejected)
 
-            expect(result?.response?.status).toBe(HttpStatus.BAD_REQUEST)
+            expect(result?.response?.status).toBe(Server.HttpStatus.BAD_REQUEST)
             expect(await result?.response?.json()).toEqual(otherAnswered.build())
         })
 
@@ -161,11 +161,11 @@ describe('RequestBuilder', () => {
                 method: HttpMethods.POST,
                 response: answered,
             })
-            original.reject(HttpStatus.BAD_REQUEST, otherAnswered)
+            original.reject(Server.HttpStatus.BAD_REQUEST, otherAnswered)
 
             const result = await run(original.build())
 
-            expect(result?.response?.status).toBe(HttpStatus.OK)
+            expect(result?.response?.status).toBe(Server.HttpStatus.OK)
             expect(await result?.response?.json()).toEqual(answered.build())
         })
     })

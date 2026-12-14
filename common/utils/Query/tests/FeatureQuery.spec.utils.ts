@@ -1,12 +1,13 @@
-import axios from 'axios'
 import { isFunction } from '@common-utils'
+import { ApiClient } from '../ApiClient'
 import type { AxiosRequestConfig } from 'axios'
 import type { MockInstance } from 'vitest'
 import type { FeatureQueryBuilt } from '../FeatureQuery.types'
-import type { CacheKey } from '../QueryKey'
+import type { CacheKey } from '../QueryKey.types'
 import type { PathKey } from '../../Paths/Path.types'
 
-const mockedAxios = axios as unknown as {
+/** The one client every request goes through — an axios instance, spied one verb at a time. */
+const mockedAxios = ApiClient.instance as unknown as {
     get: MockInstance
     post: MockInstance
     put: MockInstance
@@ -42,7 +43,7 @@ const runMutation = <TPayload>(options: { mutationFn?: unknown }, payload: TPayl
 const AxiosVerbs = { Post: 'post', Put: 'put', Patch: 'patch' } as const
 
 /** The axios method a mutation verb calls. */
-const axiosVerbOf = (verb: keyof typeof AxiosVerbs) => AxiosVerbs[verb]
+const getAxiosVerb = (verb: keyof typeof AxiosVerbs) => AxiosVerbs[verb]
 
 export const FeatureQueryTestUtils = {
     mockedAxios,
@@ -53,5 +54,5 @@ export const FeatureQueryTestUtils = {
     callConfig,
     runGet,
     runMutation,
-    axiosVerbOf,
+    getAxiosVerb,
 }

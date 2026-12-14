@@ -10,17 +10,24 @@ import {
     Section,
     Text,
 } from '@common-ux'
+import { Table } from '@common-ux/Table/Table'
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
-import { Table } from '@common-ux/Table/Table'
 import { TestAccessorCode } from './TestAccessor.code'
-import { TestAccessorColumns } from './TestAccessor.columns'
 import { TestAccessorData } from './TestAccessor.data'
 import { StoryNav } from '../StoryNav'
+import type { NameSpaceRow, NamespaceGuideRow } from './TestAccessor.types'
 import './TestAccessor.styles.css'
 
 type TestAccessorProps = { path: string }
 
+/**
+ * The test accessor story: the queries and actions a spec drives a component through.
+ *
+ * @param props - the page's path, which the story shell takes.
+ * @example
+ * <TestAccessor path="/ux-stories/test-accessor" />
+ */
 export const TestAccessor = ({ path }: TestAccessorProps) => (
     <Screen
         title="tschiboka | Test Accessor"
@@ -118,9 +125,9 @@ export const TestAccessor = ({ path }: TestAccessorProps) => (
                 </Heading>
                 <Heading as="h3">Namespaces</Heading>
                 <Paragraph>3 authored + 2 derived:</Paragraph>
-                <Table
-                    columns={TestAccessorColumns.nameSpace}
-                    data={TestAccessorData.nameSpace}
+                <Table<NameSpaceRow>
+                    columns={TestAccessorData.nameSpace}
+                    data={TestAccessorData.nameSpace as unknown as NameSpaceRow[]}
                     rowAriaLabel="Accessor namespace"
                 />
                 <Heading as="h3">
@@ -232,9 +239,9 @@ export const TestAccessor = ({ path }: TestAccessorProps) => (
                         },
                     ]}
                 />
-                <Table
-                    columns={TestAccessorColumns.namespaceGuide}
-                    data={TestAccessorData.namespaceGuide}
+                <Table<NamespaceGuideRow>
+                    columns={TestAccessorData.namespaceGuide}
+                    data={TestAccessorData.namespaceGuide as unknown as NamespaceGuideRow[]}
                     rowAriaLabel="Namespace guide"
                 />
                 <Heading as="h3">Enforcement</Heading>
@@ -429,7 +436,7 @@ export const TestAccessor = ({ path }: TestAccessorProps) => (
                     <CodeText>Wait</CodeText> proxies see the merged result automatically.
                 </Paragraph>
                 <Code language="ts" content={TestAccessorCode.Constraints.inheritance} />
-                <Heading as="h3">TestError</Heading>
+                <Heading as="h3">Accessor.Errors</Heading>
                 <Code language="ts" content={TestAccessorCode.Internals.testError} />
                 <Heading as="h3">MockBuilder</Heading>
                 <Code language="ts" content={TestAccessorCode.Internals.mockBuilder} />

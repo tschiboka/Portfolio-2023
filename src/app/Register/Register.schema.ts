@@ -39,7 +39,8 @@ const schema: ObjectSchema<RegistrationFormData> = yup.object({
         .string()
         .required(ValidationMessage.Required('email'))
         .min(email.min, ValidationMessage.Bound('email', email.min, 'characters', 'at least'))
-        .max(email.max, ValidationMessage.Bound('email', email.max, 'characters', 'under')),
+        .max(email.max, ValidationMessage.Bound('email', email.max, 'characters', 'under'))
+        .matches(Regexp.Email, ValidationMessage.Invalid('email')),
     password: passwordRules.reduce(
         (schema, { pattern, subject }) =>
             schema.matches(pattern, ValidationMessage.Allowed('password', subject, 'contains')),

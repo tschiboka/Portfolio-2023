@@ -10,7 +10,13 @@ type ActivityDetailsModalProps = {
     onClose: VoidFunction
 }
 
-/** The detail dialogue: the payload a row carries, or the line saying it carries none. */
+/**
+ * The detail dialogue: the payload a row carries, or the line saying it carries none.
+ *
+ * @param props - the row to open, and the setter that closes it.
+ * @example
+ * <ActivityDetailsModal row={row} onClose={close} />
+ */
 export const ActivityDetailsModal = ({ row, onClose }: ActivityDetailsModalProps) => {
     const msgDetails = ActivityDetailsModalUtils.getMessageDetails(row)
     const errDetails = ActivityDetailsModalUtils.getErrorDetails(row)

@@ -1,2 +1,2 @@
-export { HeadingAccessor, Heading } from './Heading'
-export type { HeadingLevel } from './Heading.types'
+export { Heading } from './Heading'
+export { HeadingAccessor } from './Heading.accessor'

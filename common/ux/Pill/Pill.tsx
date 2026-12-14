@@ -9,6 +9,13 @@ type PillProps = AccessibleProps &
         variant?: PillVariant
     }
 
+/**
+ * A short label marking a row, a status or a category.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <Pill label="Draft" color="warning" />
+ */
 export const Pill = ({
     label,
     color = 'accent',

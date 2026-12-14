@@ -28,6 +28,9 @@ in the file with a ticketed disable.
 - [x] `Objects.tryParse` - text it reads, the shape the caller names, and nothing for no text, empty text or text that will not parse
 - [x] `Predicate.isKeyOf` - a key of the map, anything else, and a key inherited from `Object`
 - [x] `RequestBuilder.reject` - the status and response it is given, and the original left answering its own
+- [ ] `Url.Params.withQuery` - a path with params, a path with none, and params that serialise to an empty string
+- [ ] `ApiClient` - a 401 firing the registered handler, a 200 leaving it alone, and the handler it holds being replaced rather than duplicated
+- [ ] `Regexp.prefixWord` - a value that opens with the word, one that contains it later, and a word carrying regex-special characters
 
 A ticketed disable is deliberate: the file states its own gap, and the rule keeps
 reporting anything new. Narrowing the scope would hide both, and a later ticket would

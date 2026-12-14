@@ -21,14 +21,14 @@ const { selectionRows, allFeaturesData, allPaginationRows, paginationColumns, so
 const {
     getSelectionRowId,
     selectionActions,
-    allFeaturesStatusPill,
-    allFeaturesStatusVariant,
-    allFeaturesRowVariant,
+    renderAllFeaturesStatusPill,
+    getAllFeaturesStatusVariant,
+    getAllFeaturesRowVariant,
     allFeaturesActions,
     sortRows,
 } = TablesConfig
 
-const { text, select } = TableFilterConfig
+const { buildText, buildSelect } = TableFilterConfig
 
 export const MultipleSelectionDemo = () => {
     const [selected, setSelected] = useState<string[]>([])
@@ -232,8 +232,8 @@ export const AllFeaturesCombinedDemo = () => {
         {
             header: 'Status',
             accessor: 'status',
-            cell: allFeaturesStatusPill,
-            variant: allFeaturesStatusVariant,
+            cell: renderAllFeaturesStatusPill,
+            variant: getAllFeaturesStatusVariant,
             isSortable: true,
         },
         { header: 'Department', accessor: 'department', defaultValue: 'N/A', breakpoint: 'lg' },
@@ -282,7 +282,7 @@ export const AllFeaturesCombinedDemo = () => {
                     return next
                 })
             }
-            rowVariant={allFeaturesRowVariant}
+            rowVariant={getAllFeaturesRowVariant}
             selection={{
                 getRowId: (row) => row.id,
                 selectedRowIds: selected,
@@ -513,16 +513,16 @@ const CONTROLLER_DEMO_COLUMNS: TableColumns<AllFeaturesRow> = [
     {
         header: 'Status',
         accessor: 'status',
-        cell: allFeaturesStatusPill,
-        variant: allFeaturesStatusVariant,
+        cell: renderAllFeaturesStatusPill,
+        variant: getAllFeaturesStatusVariant,
         isSortable: true,
     },
     { header: 'Department', accessor: 'department', defaultValue: 'N/A', breakpoint: 'lg' },
 ]
 
 const CONTROLLER_DEMO_FILTERS = {
-    name: text({ label: 'Name', placeholder: 'Search name…' }),
-    role: select({
+    name: buildText({ label: 'Name', placeholder: 'Search name…' }),
+    role: buildSelect({
         label: 'Role',
         options: [
             { label: 'Admin', value: 'admin' },
@@ -530,7 +530,7 @@ const CONTROLLER_DEMO_FILTERS = {
             { label: 'Viewer', value: 'viewer' },
         ],
     }),
-    status: select({
+    status: buildSelect({
         label: 'Status',
         options: [
             { label: 'Active', value: 'active' },

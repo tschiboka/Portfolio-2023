@@ -67,6 +67,12 @@ export const stories: StoryEntry[] = [
         description: 'Structured test utility layer for consistent component testing.',
     },
     {
+        label: 'Toasts',
+        path: '/api/ux-stories/toasts',
+        description:
+            'Transient messages, the stack that holds them, and the queue that raises them.',
+    },
+    {
         label: 'Toggles',
         path: '/api/ux-stories/toggles',
         description: 'Switch control with icon label, controlled state, and keyboard access.',

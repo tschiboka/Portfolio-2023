@@ -1,10 +1,9 @@
 import { Control, Controller, Path } from 'react-hook-form'
 import { Const } from '@common-ux/Const'
 import { FieldValues } from './Form.types'
+import { TextAreaConstants } from './TextArea.constants'
 import type { AccessibleProps } from '../index.types'
 import './Form.styles.css'
-
-export const DEFAULT_TEXTAREA_ROWS = 3
 
 type TextAreaProps<TFieldValues extends FieldValues = FieldValues> = AccessibleProps & {
     name: Path<TFieldValues>
@@ -14,11 +13,19 @@ type TextAreaProps<TFieldValues extends FieldValues = FieldValues> = AccessibleP
     rows?: number
 }
 
+/**
+ * A multi-line input bound to the form's control, with its own label and error.
+ *
+ * @template T - the form's field values, which the field names its own from.
+ * @param props - what the element is given.
+ * @example
+ * <TextArea name="notes" control={control} maxLength={500} />
+ */
 export const TextArea = <T extends FieldValues>({
     name,
     control,
     maxLength,
-    rows = DEFAULT_TEXTAREA_ROWS,
+    rows = TextAreaConstants.rows,
     ariaLabel,
     className,
     style,

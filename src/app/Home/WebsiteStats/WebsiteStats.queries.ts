@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 import { useQuery } from '@tanstack/react-query'
-import { Query, QueryKey } from '@common-utils'
+import { Query } from '@common-utils'
 import { Session } from '@shared-context'
 import type { GetActivityFeedQuery, GetActivityFeedResponse } from '@common-types'
 import type { ErrorResponse } from '@common-utils'
@@ -9,7 +9,12 @@ type UseGetActivityFeedProps = {
     params: GetActivityFeedQuery
 }
 
-/** Reads a page of the activity feed for the website stats table. */
+/**
+ * A page of the activity feed, as the table asked for it.
+ *
+ * @param props - the filters, the sort and the page it asks for.
+ * @returns the query that fetches them.
+ */
 const useGetActivityFeed = ({ params }: UseGetActivityFeedProps) => {
     const token = Session.useContext().session?.token
     const request = Query.FeatureQuery()
@@ -20,7 +25,9 @@ const useGetActivityFeed = ({ params }: UseGetActivityFeedProps) => {
         .build()
 
     return useQuery<GetActivityFeedResponse, AxiosError<ErrorResponse>>({
-        ...request.Get<GetActivityFeedResponse>(QueryKey.ActivityFeed.byFilters(params).build()),
+        ...request.Get<GetActivityFeedResponse>(
+            Query.QueryKey.ActivityFeed.byFilters(params).build(),
+        ),
     })
 }
 

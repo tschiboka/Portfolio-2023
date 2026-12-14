@@ -7,12 +7,12 @@ import type { Nullable } from '../../common/utils/Generics/Generics.types.js'
 const KnownFamilies = new Set<string>(ColorFamilies)
 const KnownColours = new Set<string>(ColorTokens)
 
-const asNode = (value: unknown): Nullable<AstNode> =>
+const toNode = (value: unknown): Nullable<AstNode> =>
     isObject(value) && 'type' in value ? (value as AstNode) : null
 
 /** The string a node carries, or `null` when it carries none. */
 export const getString = (node: unknown): Nullable<string> => {
-    const value = asNode(node)
+    const value = toNode(node)
 
     return isDefined(value) && value.type === 'Literal' && isString(value.value)
         ? value.value
@@ -26,7 +26,7 @@ export const isShorthand = (node: object): boolean => 'shorthand' in node && nod
 export const isObjectPattern = (node: object): boolean => {
     if (!('parent' in node)) return false
 
-    const parent = asNode(node.parent)
+    const parent = toNode(node.parent)
 
     return isDefined(parent) && parent.type === 'ObjectPattern'
 }
@@ -47,7 +47,7 @@ export const isKnownColour = (name: string): boolean => {
 
 /** The name a property carries — `color` from `color:` or from `"color":` — or `null`. */
 export const getPropertyName = (node: object): Nullable<string> => {
-    const key = asNode('key' in node ? node.key : null)
+    const key = toNode('key' in node ? node.key : null)
 
     if (isNull(key)) return null
     if (key.type === 'Identifier') return isString(key.name) ? key.name : null

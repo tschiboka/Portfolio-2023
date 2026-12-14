@@ -7,6 +7,13 @@ import type { FilterDefinitions } from './TableFilter'
 import type { SortDirection, TableControl, TableState, UseTableConfig } from './Table.hooks.types'
 import type { TableBreakpoint, TableFilteringInput } from './Table.types'
 
+/**
+ * The filters a table opens with, every one of them unset.
+ *
+ * @template TFilters - the filter shape the table declares.
+ * @param filterDefs - the filters it may show, or nothing where it shows none.
+ * @returns one empty value per declared filter.
+ */
 const getDefaultFilters = <TFilters extends Dictionary>(
     filterDefs?: FilterDefinitions<TFilters>,
 ): TFilters => {
@@ -16,6 +23,14 @@ const getDefaultFilters = <TFilters extends Dictionary>(
     )
 }
 
+/**
+ * The table's behaviour: its filters, its sort, its params and the handlers it renders from.
+ *
+ * @template TFilters - the filter shape the table declares.
+ * @template TParams - the params the table reads from the URL.
+ * @param props - the filter definitions, the sorting config, and the column set.
+ * @returns the controller the table renders from.
+ */
 const useTableController = <TFilters extends Dictionary, TParams = unknown>({
     filters: filterDefs,
     sorting: sortingConfig,
@@ -61,12 +76,14 @@ const useTableController = <TFilters extends Dictionary, TParams = unknown>({
 
     // Two-way sync: when the URL changes externally (back/forward, nav, manual URL edits)
     // without a `commit`, mirror the URL-derived state back in. Our own persist echo already
-    // matches `state`, so `statesEqual` makes this a no-op for it. `prev` is read functionally
+    // matches `state`, so `compareStates` makes this a no-op for it. `prev` is read functionally
     // so `state` is not a dependency.
     useEffect(() => {
         if (!urlPersistence.enabled || !urlState) return
         // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is the external source of truth being mirrored in
-        setState((prev) => (TableUrlPersistenceUtils.statesEqual(prev, urlState) ? prev : urlState))
+        setState((prev) =>
+            TableUrlPersistenceUtils.compareStates(prev, urlState) ? prev : urlState,
+        )
     }, [urlState, urlPersistence.enabled, urlPersistence])
 
     const { sorting: sort, pagination } = state
@@ -153,6 +170,12 @@ const useTableController = <TFilters extends Dictionary, TParams = unknown>({
     }
 }
 
+/**
+ * Which of the table's breakpoints the viewport is below.
+ *
+ * @param breakpoints - the breakpoints the columns declare.
+ * @returns whether one is hidden, and the set of them.
+ */
 const useHiddenBreakpoints = (breakpoints: TableBreakpoint[]) => {
     const isHidden = (bp: TableBreakpoint) => window.innerWidth < Const.Breakpoint[bp]
     const getHidden = () => new Set(breakpoints.filter(isHidden))

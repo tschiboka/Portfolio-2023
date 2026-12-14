@@ -1,12 +1,10 @@
 ﻿import express from 'express'
-import { ApiResponder } from '@common-utils'
+import { Server } from '@common-utils'
 import { MuscleGroupOptions } from './MuscleGroup.options'
 import type { GetMuscleGroupOptionsRes, GetMuscleGroupReq } from './MuscleGroup.types'
 
-const router = express.Router()
-
-router.get('/', (_: GetMuscleGroupReq, res: GetMuscleGroupOptionsRes) =>
-    ApiResponder.ok(res, { muscleGroups: MuscleGroupOptions }),
-)
-
-export { router as MuscleGroupRouter }
+export const MuscleGroupRouter = express
+    .Router()
+    .get('/', (_: GetMuscleGroupReq, res: GetMuscleGroupOptionsRes) =>
+        Server.ApiResponder.ok(res, { muscleGroups: MuscleGroupOptions }),
+    )

@@ -1,1 +1,2 @@
-export { TypographyAccessor, Typography } from './Typography'
+export { Typography } from './Typography'
+export { TypographyAccessor } from './Typography.accessor'

@@ -1,6 +1,5 @@
 ﻿import type { ObjectId } from 'mongodb'
 import type { Document } from 'mongoose'
-import type { Request } from 'express'
 import type {
     GetSessionResponse,
     GetUserResponse,
@@ -56,13 +55,6 @@ export type TokenInput = {
     token: string
 }
 
-/** The JWT payload a signed auth token carries. */
-export type UserToken = {
-    id?: string
-    isAdmin: boolean
-    [key: string]: unknown
-}
-
 /** The registration fields embedded in a confirmation token. */
 export type RegistrationPayload = {
     fullName: string
@@ -73,9 +65,6 @@ export type RegistrationPayload = {
     active: boolean
     verified: boolean
 }
-
-/** An Express request carrying the authenticated user payload attached by the `auth` guard. */
-export type AuthedRequest = Request & { user?: UserToken }
 
 // /api/user
 export type GetUsersReq = TypedRequest

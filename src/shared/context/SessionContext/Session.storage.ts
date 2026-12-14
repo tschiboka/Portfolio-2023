@@ -2,19 +2,35 @@ import { Storage } from '@common-utils'
 import { Session } from './SessionContext.types'
 import type { Nullable } from '@common-utils'
 
+/**
+ * The key the session is persisted under, beside the shape that sits in it.
+ */
 const APP_KEY = 'tschiboka'
 
+/**
+ * Reads the stored session back.
+ *
+ * @returns the stored session, or `null` where nothing is stored.
+ */
 const readSession = (): Nullable<Session> => {
     const storage = Storage.get<{ session?: Session }>(APP_KEY)
     return storage?.session ?? null
 }
 
+/**
+ * Writes the session in beside whatever the storage already holds.
+ *
+ * @param session - the session to keep, or `null` to drop the one stored.
+ */
 const writeSession = (session: Nullable<Session>): void =>
     void Storage.update<{ session?: Session }>(APP_KEY, (prev) => ({
         ...prev,
         ...(session ? { session } : {}),
     }))
 
+/**
+ * Drops the session from the storage, leaving everything else it holds in place.
+ */
 const removeSession = (): void =>
     void Storage.update<{ session?: Session }>(APP_KEY, (prev) => {
         if (!prev) return {}

@@ -1,6 +1,12 @@
 import type { SpacerProps } from './Spacer.types'
 
-/** Explicit spacing primitive for non-Stack contexts. Prefer Stack gap where possible. */
+/**
+ * Spacing set explicitly, where a stack's gap cannot reach.
+ *
+ * @param props - how much space, and along which axis.
+ * @example
+ * <Spacer size={24} />
+ */
 export const Spacer = ({ size, axis = 'vertical', ariaLabel }: SpacerProps) => (
     <div
         aria-hidden={ariaLabel ? undefined : true}

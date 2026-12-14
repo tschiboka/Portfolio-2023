@@ -5,24 +5,30 @@ import type { UserEvent } from '@testing-library/user-event'
 import type { Dictionary, Nullish } from '@common-utils'
 import type { Scope } from './Accessor.types'
 
-// Unified error factory — all accessor errors use this format: "Context: not found (detail)"
-export const TestError = {
-    notFound: (context: string, detail?: string): Error =>
-        new Error(`${context}: not found${detail ? ` (${detail})` : ''}`),
-    multiple: (context: string, detail: string): Error =>
-        new Error(`${context}: more than one match (${detail})`),
-    notRendered: (context: string): Error =>
-        new Error(`${context}: call Render() before using the harness`),
-    conflicting: (context: string, detail: string): Error => new Error(`${context}: ${detail}`),
-    failed: (context: string, error: unknown): Error =>
-        new Error(`${context}: ${isError(error) ? error.message : String(error)}`),
-    navigation: (expected: string, actual?: string): Error =>
-        new Error(
-            `Expected navigation to "${expected}", actual: ${actual ? `"${actual}"` : 'none'}`,
-        ),
-}
-
+/**
+ * The base every test accessor extends, and the queries every screen it reaches carries.
+ *
+ * @example
+ * class PillAccessor extends Accessor {}
+ */
 export class Accessor {
+    // Every accessor error, in one vocabulary: "Context: not found (detail)".
+    static readonly Errors = {
+        notFound: (context: string, detail?: string): Error =>
+            new Error(`${context}: not found${detail ? ` (${detail})` : ''}`),
+        multiple: (context: string, detail: string): Error =>
+            new Error(`${context}: more than one match (${detail})`),
+        notRendered: (context: string): Error =>
+            new Error(`${context}: call Render() before using the harness`),
+        conflicting: (context: string, detail: string): Error => new Error(`${context}: ${detail}`),
+        failed: (context: string, error: unknown): Error =>
+            new Error(`${context}: ${isError(error) ? error.message : String(error)}`),
+        navigation: (expected: string, actual?: string): Error =>
+            new Error(
+                `Expected navigation to "${expected}", actual: ${actual ? `"${actual}"` : 'none'}`,
+            ),
+    }
+
     static screen = screen // centralised RTL screen — for portaled/global queries
     protected element: HTMLElement // root DOM element this accessor is bound to
     protected scope: Scope // within(element) — scoped queries
@@ -42,7 +48,7 @@ export class Accessor {
     }
 
     constructor(element: Nullish<HTMLElement>, context = 'Accessor') {
-        if (!element) throw TestError.notFound(context)
+        if (!element) throw Accessor.Errors.notFound(context)
         this.element = element
         this.scope = within(element)
         this.context = context
@@ -56,7 +62,7 @@ export class Accessor {
     // querySelector + throw if null — for elements that must exist
     protected require(selector: string): HTMLElement {
         const el = this.element.querySelector(selector)
-        if (!el) throw TestError.notFound(this.context, selector)
+        if (!el) throw Accessor.Errors.notFound(this.context, selector)
         return el as HTMLElement
     }
 

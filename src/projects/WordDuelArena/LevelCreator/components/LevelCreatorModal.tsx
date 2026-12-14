@@ -1,6 +1,7 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { isEmpty, Query, QueryKey } from '@common-utils'
+import { isEmpty, Query } from '@common-utils'
 import { LoadingIndicator } from '@common-ux'
 import { Level, LevelWord, WordUtils, FrequencyType } from '@projects/WordDuelArena/common'
 import { LevelCreatorSchema } from '../LevelCreator.schema'
@@ -15,6 +16,13 @@ type LevelCreatorModalProps = {
     setModalOpen: (open: boolean) => void
 }
 
+/**
+ * The editor for one level: how it will look, the words it can be built from, and the save that posts it.
+ *
+ * @param props - the level being edited, and the setter that closes it.
+ * @example
+ * <LevelCreatorModal levelName={levelName} setModalOpen={setModalOpen} />
+ */
 export const LevelCreatorModal = ({ levelName, setModalOpen }: LevelCreatorModalProps) => {
     const queryClient = useQueryClient()
 
@@ -25,9 +33,9 @@ export const LevelCreatorModal = ({ levelName, setModalOpen }: LevelCreatorModal
     const { mutate: postLevel, ...postLevelResponse } = LevelCreatorQueries.usePost({
         onSuccess: () => {
             setModalOpen(false)
-            void queryClient.invalidateQueries({ queryKey: QueryKey.LevelNames.build() })
+            void queryClient.invalidateQueries({ queryKey: Query.QueryKey.LevelNames.build() })
             void queryClient.invalidateQueries({
-                queryKey: QueryKey.Level.byId(levelName).build(),
+                queryKey: Query.QueryKey.Level.byId(levelName).build(),
             })
         },
     })
@@ -74,14 +82,14 @@ export const LevelCreatorModal = ({ levelName, setModalOpen }: LevelCreatorModal
         }
     }, [error])
 
-    const averageFrequency = () => {
+    const getAverageFrequency = () => {
         if (isEmpty(selectedWords)) return 0
         const total = selectedWords.reduce((sum, word) => sum + word.frequency, 0)
         return total / selectedWords.length
     }
 
-    const avgDifficulty = () => {
-        const avgFreq = averageFrequency() // 0–100%
+    const getAverageDifficulty = () => {
+        const avgFreq = getAverageFrequency() // 0–100%
         const rawDifficulty = (100 - avgFreq) / LevelCreatorConstants.difficultyScale // e.g., 77 / 10 = 7.7
         return Math.round(
             Math.max(1, Math.min(LevelCreatorConstants.difficultyScale, rawDifficulty)),
@@ -100,7 +108,7 @@ export const LevelCreatorModal = ({ levelName, setModalOpen }: LevelCreatorModal
         const level: Level = {
             name: levelName,
             targetWords: selectedWords.map((word) => word.word),
-            difficulty: avgDifficulty(),
+            difficulty: getAverageDifficulty(),
         }
         postLevel(level)
     }
@@ -108,8 +116,8 @@ export const LevelCreatorModal = ({ levelName, setModalOpen }: LevelCreatorModal
     return (
         <div className="level-creator-modal">
             <h1>
-                Level: {levelName} [{averageFrequency().toFixed(0)}%|
-                {avgDifficulty()}]
+                Level: {levelName} [{getAverageFrequency().toFixed(0)}%|
+                {getAverageDifficulty()}]
             </h1>
             <LevelPreview selectedWords={selectedWords} />
             <div className="wheel-container">

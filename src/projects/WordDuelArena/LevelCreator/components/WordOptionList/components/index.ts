@@ -1,0 +1,1 @@
+export { WordOption } from './WordOption'

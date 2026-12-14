@@ -75,10 +75,11 @@ different API payload.
 
 **Errors**
 
-- Never inline `error.response?.data?.message ?? 'some literal'`. Use `errorMessage(error, fallback)` from `@common-utils`, typed `AxiosError<ErrorResponse>`.
+- Never inline `error.response?.data?.message ?? 'some literal'`. Use `getErrorMessage(error, fallback)` from `@common-utils`, typed `AxiosError<ErrorResponse>`.
 - Server message primary, FE message fallback — that is why `ErrorResponse.message` is optional.
 - Never fall back to `error.message`; that is axios's own text and it leaks library wording to a user.
 - The fallback is always a `ClientMessage` call, never a handwritten sentence. If the catalogue lacks the verb, add it there.
+- The queue raises every failure it catches. A request whose caller shows the failure another way — a form's own error, say — calls `skipToast()` so the queue adds none: on the `FeatureQuery` chain, or as the `RequestBuilder` setter.
 - `ErrorResponse` comes from `@common-utils`, never from `common/types`. Both exist; that copy does not match `FeatureQuery`'s generics, and the wrong one fails inside the builder.
 - `ErrorResponse` is the exception to type-only-last: the `AxiosError<ErrorResponse>` generic sits with the other imports, so a type-only import is correct.
 

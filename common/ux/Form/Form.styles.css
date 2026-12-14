@@ -546,6 +546,16 @@ form input[type='checkbox']:checked {
 }
 
 /* Messages */
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 form .loading-indicator {
     margin: 1.5rem 0;
     font-size: var(--font-md);

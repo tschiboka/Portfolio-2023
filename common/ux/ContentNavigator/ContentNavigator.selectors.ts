@@ -3,10 +3,17 @@ import { Arrays, Browser, hasLength } from '@common-utils'
 import type { RefObject } from 'react'
 import type { Nullable } from '@common-utils'
 import type { VisibilityEntry } from '@common-utils/Browser'
+import type { Heading } from './ContentNavigator.types'
 
 /** How far down the page a heading counts as scrolled past, so it opens its section. */
 const HEADER_OFFSET = 100
 
+/**
+ * The headings the viewport is currently showing.
+ *
+ * @param entries - the headings' visibility entries.
+ * @returns those entries on screen.
+ */
 const getVisibleHeaderEntries = (entries: VisibilityEntry<Element>[]) =>
     entries
         .map(({ element, isVisible }) => ({
@@ -17,13 +24,20 @@ const getVisibleHeaderEntries = (entries: VisibilityEntry<Element>[]) =>
         }))
         .filter(({ text }) => hasLength(text.trim()))
 
+/**
+ * The heading elements the article holds, down to the depth the navigator shows.
+ *
+ * @param contentRef - the element the article is rendered in.
+ * @param depth - how many heading levels to include.
+ * @returns the heading nodes, in reading order.
+ */
 const getHeadingNodes = (
     contentRef: RefObject<Nullable<HTMLDivElement>>,
     depth: number,
 ): Element[] => {
     if (!contentRef.current) return []
 
-    const selectors = Arrays.times(depth, (i) => `h${i + 1}[data-toc]`).join(', ')
+    const selectors = Arrays.generate(depth, (i) => `h${i + 1}[data-toc]`).join(', ')
 
     const nodes = Array.from(contentRef.current.querySelectorAll(selectors))
     const usedSlugs = new Map<string, number>()
@@ -39,6 +53,12 @@ const getHeadingNodes = (
     return nodes
 }
 
+/**
+ * The heading the reader is currently inside.
+ *
+ * @param elems - the headings the article holds.
+ * @returns whichever is active.
+ */
 const getActiveHeaders = (elems: Element[]) => {
     if (!hasLength(elems)) return new Set<number>()
 
@@ -54,8 +74,19 @@ const getActiveHeaders = (elems: Element[]) => {
     return new Set([sectionIndex, ...visibleIndices])
 }
 
+/**
+ * The shallowest heading level the page carries, which is where the tree starts.
+ *
+ * @param headings - the headings the page declares.
+ * @returns the smallest level among them.
+ */
+function minLevel(headings: Heading[]): number {
+    return Math.min(...headings.map((h) => h.level))
+}
+
 export const ContentNavigatorSelectors = {
     getVisibleHeaderEntries,
     getHeadingNodes,
     getActiveHeaders,
+    minLevel,
 }

@@ -13,6 +13,13 @@ type MaybeProps = {
     path: string
 }
 
+/**
+ * The article on functional programming with Monet.js, `Maybe` as a value that may be absent.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <Maybe pageName="Monet.js" path={path} />
+ */
 export const Maybe = ({ pageName, path }: MaybeProps) => {
     const references = getReferenceList(path)
     return (

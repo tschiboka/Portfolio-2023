@@ -3,6 +3,12 @@ import { HeadsUpMetrics } from './HeadsUpMetrics'
 import { LetterBox } from './LetterBox'
 import './HeadsUpDisplay.styles.scss'
 
+/**
+ * The keyboard over the text: every key a round can be typed on, grouped by row.
+ *
+ * @example
+ * <HeadsUpDisplay />
+ */
 export const HeadsUpDisplay = () => {
     const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz'.split('')
     const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')

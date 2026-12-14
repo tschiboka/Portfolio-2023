@@ -4,8 +4,8 @@ export type Canvas = {
     height: number
     radius: number
     centre: Centre
-    line: (line: Line) => void
-    circle: (circle: Circle) => void
+    drawLine: (line: Line) => void
+    drawCircle: (circle: Circle) => void
 }
 
 export type Coord = { value?: number; type?: 'px' | 'pc' }

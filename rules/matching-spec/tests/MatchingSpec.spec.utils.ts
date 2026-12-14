@@ -2,16 +2,16 @@ import { resolve } from 'node:path'
 import { ErrorMessage } from '../MatchingSpec.rules'
 
 /** The message a report must carry, naming the spec the file is expected to have. */
-const messageFor = (specName: string) => [ErrorMessage, `Expected ${specName}.`].join(' ')
+const getMessageFor = (specName: string) => [ErrorMessage, `Expected ${specName}.`].join(' ')
 
 /** A real path, so the rule's existence check runs against this repository. */
-const inRepo = (relative: string) => resolve(relative)
+const resolveInRepo = (relative: string) => resolve(relative)
 
 /** A valid case, naming the file the rule must accept. */
-const caseFor = (relative: string) => ({
+const buildCase = (relative: string) => ({
     name: `should not throw for ${relative}`,
     code: 'export const x = 1',
-    filename: inRepo(relative),
+    filename: resolveInRepo(relative),
 })
 
 /**
@@ -19,6 +19,6 @@ const caseFor = (relative: string) => ({
  * repository, and a valid case naming the file the rule must accept.
  *
  * @example
- * MatchingSpecTestUtils.caseFor('src/app/Admin/Admin.tsx')
+ * MatchingSpecTestUtils.buildCase('src/app/Admin/Admin.tsx')
  */
-export const MatchingSpecTestUtils = { caseFor, inRepo, messageFor }
+export const MatchingSpecTestUtils = { buildCase, resolveInRepo, getMessageFor }

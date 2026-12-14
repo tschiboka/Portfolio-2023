@@ -1,22 +1,19 @@
 ﻿import express from 'express'
-import { ApiResponder } from '@common-utils'
+import { Server } from '@common-utils'
 import { VisitService } from './Visit.service'
 import type { GetVisitReq, GetVisitRes, PostVisitReq, PostVisitRes } from './Visit.types'
 
-const router = express.Router()
-
-// GET /api/visit?path= - per-path count when `path` is given, otherwise the grouped summary.
-router.get('/', async (req: GetVisitReq, res: GetVisitRes) => {
-    const data = req.query.path
-        ? await VisitService.countByPath(req.query.path)
-        : await VisitService.summary()
-    ApiResponder.ok(res, data)
-})
-
-// POST /api/visit - record a visit.
-router.post('/', async (req: PostVisitReq, res: PostVisitRes) => {
-    const data = await VisitService.create(req.body)
-    ApiResponder.created(res, data)
-})
-
-export { router as VisitRouter }
+export const VisitRouter = express
+    .Router()
+    // A per-path count when `path` is given, otherwise the grouped summary.
+    .get('/', async (req: GetVisitReq, res: GetVisitRes) => {
+        const data = req.query.path
+            ? await VisitService.countByPath(req.query.path)
+            : await VisitService.summary()
+        Server.ApiResponder.ok(res, data)
+    })
+    // Records a visit.
+    .post('/', async (req: PostVisitReq, res: PostVisitRes) => {
+        const data = await VisitService.create(req.body)
+        Server.ApiResponder.created(res, data)
+    })

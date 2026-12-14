@@ -1,4 +1,4 @@
-﻿import { ApiResponder, DateTime } from '@common-utils'
+﻿import { Server, DateTime } from '@common-utils'
 import { LikeSchema } from './Like.schema'
 import { LikeRepository } from './Like.repository'
 import { BreakdownModel } from '../Breakdown'
@@ -25,7 +25,7 @@ export const LikeService = {
     /** Records a like and upserts the daily aggregate for fast breakdown queries. */
     create: async (input: LikeInput): Promise<PostLikeResponse> => {
         const { error } = LikeSchema.validate(input)
-        if (error) throw ApiResponder.badRequest(error)
+        if (error) throw Server.ApiResponder.badRequest(error)
 
         const like = LikeRepository.create(input)
         await LikeRepository.save(like)

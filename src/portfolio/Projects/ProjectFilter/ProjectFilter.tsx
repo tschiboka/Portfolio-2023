@@ -16,6 +16,13 @@ type ProjectFilterProps = {
     onClear: VoidFunction
 }
 
+/**
+ * The projects' filters: the languages to keep, the kind to show, and the counts they leave.
+ *
+ * @param props - the chosen language and kind, the two counts, and the handlers that change them.
+ * @example
+ * <ProjectFilter selectedLanguages={chosen} selectedFilter={kind} totalCount={9} filteredCount={3} onToggle={toggle} onFilter={setKind} onClear={clear} />
+ */
 export const ProjectFilter = ({
     selectedLanguages,
     onToggle,

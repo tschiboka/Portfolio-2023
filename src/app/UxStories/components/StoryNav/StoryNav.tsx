@@ -5,6 +5,12 @@ import { Link } from '@common-ux'
 import { stories, STORIES_INDEX_PATH } from '../../UxStories.data'
 import './StoryNav.styles.css'
 
+/**
+ * The menu that moves from one story to the next.
+ *
+ * @example
+ * <StoryNav />
+ */
 export const StoryNav = () => {
     const { pathname } = useLocation()
     const currentIndex = stories.findIndex((s) => s.path === pathname)

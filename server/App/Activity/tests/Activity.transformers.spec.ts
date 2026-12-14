@@ -13,7 +13,7 @@ describe('ActivityTransformers', () => {
     describe('visit', () =>
         it('should map a visit to a feed row with no details', () => {
             const doc = new VisitModel(ActivityMocks.visit.build())
-            const row = ActivityTransformers.visit(doc)
+            const row = ActivityTransformers.toVisitEvent(doc)
 
             expect(row.id).toBe(String(doc._id))
             expect(row.path).toBe('/blog')
@@ -25,7 +25,7 @@ describe('ActivityTransformers', () => {
     describe('like', () =>
         it('should map a like to a feed row dated by its own column', () => {
             const doc = new LikeModel(ActivityMocks.like.build())
-            const row = ActivityTransformers.like(doc)
+            const row = ActivityTransformers.toLikeEvent(doc)
 
             expect(row.path).toBe('/projects')
             expect(row.type).toBe('like')
@@ -35,7 +35,7 @@ describe('ActivityTransformers', () => {
     describe('message', () =>
         it('should carry the message payload as details', () => {
             const doc = new MessageModel(ActivityMocks.message.build())
-            const row = ActivityTransformers.message(doc)
+            const row = ActivityTransformers.toMessageEvent(doc)
             const details = JSON.parse(String(row.details)) as ActivityMessageDetails
 
             expect(row.path).toBe(`message/${String(doc._id)}`)
@@ -48,7 +48,7 @@ describe('ActivityTransformers', () => {
     describe('error', () =>
         it('should name the row after the failing call', () => {
             const doc = new LogModel(ActivityMocks.log.build())
-            const row = ActivityTransformers.error(doc)
+            const row = ActivityTransformers.toErrorEvent(doc)
             const details = JSON.parse(String(row.details)) as ActivityErrorDetails
 
             expect(row.path).toBe(`error/${String(doc.name)}`)
@@ -59,7 +59,7 @@ describe('ActivityTransformers', () => {
     describe('error fallback', () =>
         it('should name an unnamed log unknown', () => {
             const doc = new LogModel(ActivityMocks.log.modify({ name: undefined }).build())
-            const row = ActivityTransformers.error(doc)
+            const row = ActivityTransformers.toErrorEvent(doc)
 
             expect(row.path).toBe('error/unknown')
         }))

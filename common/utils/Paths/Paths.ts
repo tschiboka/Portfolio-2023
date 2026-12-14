@@ -22,6 +22,7 @@ export const Paths = {
             Schedule: 'api/schedule',
             Breakdowns: 'api/breakdowns',
             Activity: 'api/activity',
+            Sandbox: 'api/sandbox',
         },
         Projects: {
             Xmas: 'projects/xmas_2025',
@@ -63,6 +64,7 @@ export const Paths = {
                 Regions: '/api/ux-stories/regions',
                 Tables: '/api/ux-stories/tables',
                 TestAccessor: '/api/ux-stories/test-accessor',
+                Toasts: '/api/ux-stories/toasts',
                 Toggles: '/api/ux-stories/toggles',
                 Typography: '/api/ux-stories/typography',
             },

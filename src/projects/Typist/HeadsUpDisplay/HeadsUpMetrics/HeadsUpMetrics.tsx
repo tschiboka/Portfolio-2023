@@ -3,6 +3,12 @@ import { LetterBox } from '../LetterBox'
 import { TypistContext } from '../../Typist.context'
 import './HeadsUpMetrics.scss'
 
+/**
+ * The round's figures: the combinations it got wrong, its speed, its accuracy and its score.
+ *
+ * @example
+ * <HeadsUpMetrics />
+ */
 export const HeadsUpMetrics = () => {
     const { stats } = TypistContext.Use().editorState
 

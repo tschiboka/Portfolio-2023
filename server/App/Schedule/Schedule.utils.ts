@@ -3,7 +3,14 @@ import { Resend } from 'resend'
 import { isEmpty } from '@common-utils'
 import type { Breakdown, PathBreakdownItem, SectionData } from './Schedule.types'
 
-const renderHeader = () => `
+/** The daily-breakdown email's parts, and the send that posts them. */
+export const ScheduleUtils = {
+    /**
+     * The report's masthead: its title, and the line saying what it is.
+     *
+     * @returns the header's HTML.
+     */
+    RenderHeader: () => `
     <div style="background:#111; color:#eee; padding:24px 20px; border-bottom:1px solid #333;">
         <h2 style="margin:0; font-size:1.53rem; font-weight:700; font-variant:small-caps;">
             <img src="https://tschiboka.com/assets/icons/icon-chart.svg" alt="" width="20" height="20" style="vertical-align:middle; margin-right:8px;" />Daily Breakdown Report
@@ -12,21 +19,31 @@ const renderHeader = () => `
             Automated analytics summary
         </p>
     </div>
-`
-
-const renderFooter = () => `
+`,
+    /**
+     * The line closing the report.
+     *
+     * @returns the footer's HTML.
+     */
+    RenderFooter: () => `
     <p style="margin-top:24px; font-size:0.58rem; color:#888; text-align:center; font-weight:300; font-family:'Fira Code',monospace;">
         tschiboka.com &bull; automated report system
     </p>
-`
+`,
+    /**
+     * The table body: one row per path, with today's count and the all-time total.
+     *
+     * @param today - today's per-path counts.
+     * @param total - the all-time per-path counts.
+     * @returns the rows' HTML, or the empty-state row.
+     */
+    RenderRows: (today: PathBreakdownItem[], total: PathBreakdownItem[]): string => {
+        if (isEmpty(today))
+            return `<tr><td colspan="3" style="padding:8px 0; color:#888; font-style:italic; font-weight:300;">No data today</td></tr>`
 
-const renderRows = (today: PathBreakdownItem[], total: PathBreakdownItem[]) => {
-    if (isEmpty(today))
-        return `<tr><td colspan="3" style="padding:8px 0; color:#888; font-style:italic; font-weight:300;">No data today</td></tr>`
-
-    return today
-        .map(
-            (item) => `
+        return today
+            .map(
+                (item) => `
             <tr>
                 <td style="padding:8px 0; border-bottom:1px solid #222; color:#d8d8d8; font-weight:300;">${item.path}</td>
                 <td style="text-align:right; padding:8px 0; border-bottom:1px solid #222; font-weight:700; color:#eee;">${item.count}</td>
@@ -34,17 +51,23 @@ const renderRows = (today: PathBreakdownItem[], total: PathBreakdownItem[]) => {
                 </td>
             </tr>
         `,
-        )
-        .join('')
-}
+            )
+            .join('')
+    },
+    /**
+     * One section of the report: its two figures, then the per-path table behind them.
+     *
+     * @param title - the section's title, which also picks its icon.
+     * @param data - the section's own counts.
+     * @returns the section's HTML.
+     */
+    RenderSection: (title: string, data: SectionData) => {
+        const iconUrl =
+            title === 'Visits'
+                ? 'https://tschiboka.com/assets/icons/icon-eye.svg'
+                : 'https://tschiboka.com/assets/icons/icon-heart.svg'
 
-const renderSection = (title: string, data: SectionData) => {
-    const iconUrl =
-        title === 'Visits'
-            ? 'https://tschiboka.com/assets/icons/icon-eye.svg'
-            : 'https://tschiboka.com/assets/icons/icon-heart.svg'
-
-    return `
+        return `
     <h3 style="margin:0 0 12px; font-size:1.2rem; font-weight:700; color:#d8d8d8; font-variant:small-caps;">
         <img src="${iconUrl}" alt="" width="16" height="16" style="vertical-align:middle; margin-right:6px;" />${title}
     </h3>
@@ -76,14 +99,13 @@ const renderSection = (title: string, data: SectionData) => {
             </tr>
         </thead>
         <tbody>
-            ${renderRows(data.today, data.total)}
+            ${ScheduleUtils.RenderRows(data.today, data.total)}
         </tbody>
     </table>
 `
-}
-
-/** Branded email signature footer used in automated email templates. */
-const renderSignature = () => `
+    },
+    /** Branded email signature footer used in automated email templates. */
+    RenderSignature: () => `
     <table style="width:100%; margin-top:24px; border-top:1px solid #333; padding-top:16px;">
         <tr>
             <td style="width:84px; vertical-align:top; text-align:center; padding:0; white-space:nowrap;">
@@ -126,48 +148,50 @@ const renderSignature = () => `
             </td>
         </tr>
     </table>
-`
-
-/** Composes the full daily-breakdown report email HTML. */
-const createMessage = (breakdown: Breakdown) => `
+`,
+    /**
+     * Composes the full daily-breakdown report email HTML.
+     *
+     * @param breakdown - the report's own counts.
+     * @returns the email's HTML.
+     */
+    CreateMessage: (breakdown: Breakdown) => `
     <div style="font-family:Roboto, Arial, Helvetica, sans-serif; font-weight:300; background:#111; padding:24px 12px; color:#eee;">
         <div style="max-width:600px; margin:0 auto; background:#0a0a0a; border-radius:10px; overflow:hidden; border:2px solid #222; box-shadow:10px 10px 30px rgba(0,0,0,0.7), -5px -5px 5px rgba(255,255,255,0.02), inset 10px 10px 20px black;">
 
-            ${renderHeader()}
+            ${ScheduleUtils.RenderHeader()}
 
             <div style="padding:20px; background:#0a0a0a; color:#d8d8d8;">
-                ${renderSection('Visits', breakdown.visits)}
+                ${ScheduleUtils.RenderSection('Visits', breakdown.visits)}
                 <hr style="margin:24px 0; border:none; border-top:1px solid #333;" />
-                ${renderSection('Likes', breakdown.likes)}
-                ${renderSignature()}
+                ${ScheduleUtils.RenderSection('Likes', breakdown.likes)}
+                ${ScheduleUtils.RenderSignature()}
             </div>
         </div>
     </div>
-`
+`,
+    /**
+     * Sends an email via Resend; throws when the API key is missing or the send fails.
+     *
+     * @param message - the email's HTML.
+     * @returns what the mail service answered with.
+     * @throws when `RESEND_API_KEY` is unset, or the send is refused.
+     */
+    SendEmail: async (message: string) => {
+        const resendApiKey = process.env.RESEND_API_KEY
+        if (!resendApiKey) throw new Error('RESEND_API_KEY environment variable is not set')
 
-/** Sends an email via Resend; throws when the API key is missing or the send fails. */
-const sendEmail = async (message: string) => {
-    const resendApiKey = process.env.RESEND_API_KEY
-    if (!resendApiKey) throw new Error('RESEND_API_KEY environment variable is not set')
+        const resend = new Resend(resendApiKey)
 
-    const resend = new Resend(resendApiKey)
+        const { data, error } = await resend.emails.send({
+            from: 'Tschiboka <no-reply@tschiboka.com>',
+            to: ['tibi.aki.tivadar@gmail.com'],
+            subject: 'Breakdown Report | tschiboka.com',
+            html: message,
+        })
 
-    const { data, error } = await resend.emails.send({
-        from: 'Tschiboka <no-reply@tschiboka.com>',
-        to: ['tibi.aki.tivadar@gmail.com'],
-        subject: 'Breakdown Report | tschiboka.com',
-        html: message,
-    })
+        if (error) throw new Error(error.message)
 
-    if (error) throw new Error(error.message)
-    return data
-}
-
-export const ScheduleUtils = {
-    RenderHeader: renderHeader,
-    RenderFooter: renderFooter,
-    RenderSection: renderSection,
-    RenderSignature: renderSignature,
-    CreateMessage: createMessage,
-    SendEmail: sendEmail,
+        return data
+    },
 }

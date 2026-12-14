@@ -1,3 +1,9 @@
+/**
+ * The date and time shapes the app reads and writes, as moment tokens.
+ *
+ * @example
+ * DateTime.Format(new Date(), Formats.DisplayDate) // '13/12/2026'
+ */
 export const Formats = {
     DisplayDate: 'DD/MM/YYYY',
     DisplayDateTime: 'DD/MM/YYYY HH:mm',

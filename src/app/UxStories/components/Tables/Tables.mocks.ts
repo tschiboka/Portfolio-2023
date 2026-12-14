@@ -443,7 +443,7 @@ const allFeaturesData: AllFeaturesRow[] = [
     },
 ]
 
-const allPaginationRows: PaginationRow[] = Arrays.times(87, (i) => ({
+const allPaginationRows: PaginationRow[] = Arrays.generate(87, (i) => ({
     id: String(i + 1),
     name: `Item ${i + 1}`,
     value: `${(i + 1) * 10}`,

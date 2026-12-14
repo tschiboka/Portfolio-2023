@@ -8,6 +8,13 @@ type StoppingTestEntropyProps = {
     path: string
 }
 
+/**
+ * Stopping test entropy: keeping a large suite from drifting as it grows.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <StoppingTestEntropy pageName="Stopping Test Entropy" path={path} />
+ */
 export const StoppingTestEntropy = ({ pageName, path }: StoppingTestEntropyProps) => (
     <Article pageName={pageName} path={path} title="Stopping Test Entropy" hasContentNavigator>
         <Section>

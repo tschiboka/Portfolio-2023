@@ -20,6 +20,15 @@ type SearchInputProps<TValue extends string, TFieldValues extends FieldValues> =
     onSelect: (option: SearchInputOption<TValue>) => void
 }
 
+/**
+ * A field that searches a list as it is typed, picking from the options it offers.
+ *
+ * @template TValue - the option values the list is searched by.
+ * @template TFieldValues - the form's field values, which the field names its own from.
+ * @param props - what the element is given.
+ * @example
+ * <SearchInput name="user" options={users} control={control} onSelect={pick} />
+ */
 export const SearchInput = <
     TValue extends string = string,
     TFieldValues extends FieldValues = FieldValues,
@@ -59,7 +68,7 @@ export const SearchInput = <
             setOpen(false)
     }
 
-    const filteredOptions = (text = '') =>
+    const getFilteredOptions = (text = '') =>
         options.filter((option) =>
             (option.label || '')
                 .toUpperCase()
@@ -168,8 +177,9 @@ export const SearchInput = <
                                 className="option-dropdown"
                                 style={{ zIndex: Const.ZIndex.dropdown }}
                             >
-                                {filteredOptions(value) && hasLength(filteredOptions(value)) ? (
-                                    getOptions(filteredOptions(value), value)
+                                {getFilteredOptions(value) &&
+                                hasLength(getFilteredOptions(value)) ? (
+                                    getOptions(getFilteredOptions(value), value)
                                 ) : (
                                     <div className="option">No match in selection</div>
                                 )}

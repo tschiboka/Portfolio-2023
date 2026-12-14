@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Local environment files - never committed, .env.example is the template
+.env
+.env.*
+!.env.example
+
 # Auto-generated version files
 public/version.json
 dist/version.json

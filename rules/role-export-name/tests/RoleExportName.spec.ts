@@ -2,7 +2,8 @@ import { RoleExportNameTestUtils } from './RoleExportName.spec.utils'
 import { Rules } from '../RoleExportName.rules'
 import { ruleTester } from '../../config'
 
-const { messageFor, roleFile, fileName, expectedName, roleCases } = RoleExportNameTestUtils
+const { getMessageFor, buildRoleFile, getFileName, getExpectedName, roleCases } =
+    RoleExportNameTestUtils
 
 ruleTester.run('role-export-name', Rules.Eslint.RoleExportName9, {
     valid: [
@@ -76,25 +77,28 @@ ruleTester.run('role-export-name', Rules.Eslint.RoleExportName9, {
         {
             name: 'should throw for a role file whose name is not the role name',
             code: 'export const blogUtils = 1',
-            filename: roleFile('utils'),
+            filename: buildRoleFile('utils'),
             errors: [
                 {
-                    message: messageFor(fileName('utils'), 'utils', expectedName('utils'), [
-                        'blogUtils',
-                    ]),
+                    message: getMessageFor(
+                        getFileName('utils'),
+                        'utils',
+                        getExpectedName('utils'),
+                        ['blogUtils'],
+                    ),
                 },
             ],
         },
         {
             name: 'should throw for a role file that exports nothing',
             code: '',
-            filename: roleFile('selectors'),
+            filename: buildRoleFile('selectors'),
             errors: [
                 {
-                    message: messageFor(
-                        fileName('selectors'),
+                    message: getMessageFor(
+                        getFileName('selectors'),
                         'selectors',
-                        expectedName('selectors'),
+                        getExpectedName('selectors'),
                         [],
                     ),
                 },
@@ -103,13 +107,13 @@ ruleTester.run('role-export-name', Rules.Eslint.RoleExportName9, {
         {
             name: 'should throw for a role file that exports a default',
             code: 'export default {}',
-            filename: roleFile('controller'),
+            filename: buildRoleFile('controller'),
             errors: [
                 {
-                    message: messageFor(
-                        fileName('controller'),
+                    message: getMessageFor(
+                        getFileName('controller'),
                         'controller',
-                        expectedName('controller'),
+                        getExpectedName('controller'),
                         ['default'],
                     ),
                 },
@@ -119,7 +123,7 @@ ruleTester.run('role-export-name', Rules.Eslint.RoleExportName9, {
             name: 'should throw for a primary file not named after itself',
             code: 'export const BlogPage = 1',
             filename: '/a/Feature/Blog.tsx',
-            errors: [{ message: messageFor('Blog.tsx', 'Blog', 'Blog', ['BlogPage']) }],
+            errors: [{ message: getMessageFor('Blog.tsx', 'Blog', 'Blog', ['BlogPage']) }],
         },
         {
             name: 'should throw for a spec utils file named for the plain role',
@@ -127,7 +131,7 @@ ruleTester.run('role-export-name', Rules.Eslint.RoleExportName9, {
             filename: '/a/Feature/Blog.spec.utils.ts',
             errors: [
                 {
-                    message: messageFor('Blog.spec.utils.ts', 'spec.utils', 'BlogTestUtils', [
+                    message: getMessageFor('Blog.spec.utils.ts', 'spec.utils', 'BlogTestUtils', [
                         'BlogUtils',
                     ]),
                 },
@@ -136,12 +140,15 @@ ruleTester.run('role-export-name', Rules.Eslint.RoleExportName9, {
         {
             name: 'should throw for an umbrella whose name carries the wrong role',
             code: 'export const BlogHandlers = 1',
-            filename: roleFile('mocks'),
+            filename: buildRoleFile('mocks'),
             errors: [
                 {
-                    message: messageFor(fileName('mocks'), 'mocks', expectedName('mocks'), [
-                        'BlogHandlers',
-                    ]),
+                    message: getMessageFor(
+                        getFileName('mocks'),
+                        'mocks',
+                        getExpectedName('mocks'),
+                        ['BlogHandlers'],
+                    ),
                 },
             ],
         },
@@ -151,7 +158,7 @@ ruleTester.run('role-export-name', Rules.Eslint.RoleExportName9, {
             filename: '/a/Feature/Blog.queries.spec.utils.ts',
             errors: [
                 {
-                    message: messageFor(
+                    message: getMessageFor(
                         'Blog.queries.spec.utils.ts',
                         'queries.spec.utils',
                         'BlogQueriesTestUtils',

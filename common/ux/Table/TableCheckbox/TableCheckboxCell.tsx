@@ -9,6 +9,15 @@ type TableCheckboxCellProps<TData extends Dictionary<ReactNode>, TContext> = {
     selection: TableSelection<TData, TContext>
 }
 
+/**
+ * The checkbox one row is selected by.
+ *
+ * @template TData - the type each row holds.
+ * @template TContext - what a cell is given besides the row.
+ * @param props - the row, its meta, and the selection it belongs to.
+ * @example
+ * <TableCheckboxCell row={row} meta={meta} selection={selection} />
+ */
 export const TableCheckboxCell = <TData extends Dictionary<ReactNode>, TContext>({
     row,
     meta,

@@ -16,6 +16,14 @@ const toQueryString = (query: Optional<Dictionary<string>>): string => {
     return s === '' ? '' : `?${s}`
 }
 
+/** Joins a path and its query params, so a caller never concatenates the two itself.
+ * @example
+ * withQuery('/login', { reason: 'expired' }) // '/login?reason=expired'
+ * withQuery('/login', undefined)             // '/login'
+ */
+const withQuery = (path: string, query: Optional<Dictionary<string>>): string =>
+    `${path}${toQueryString(query)}`
+
 /** Return a copy of `params` with `key` set to `value` when it differs from `fallback`;
  * otherwise with `key` removed. Pure — does not mutate the input. Used to keep URLs
  * minimal (values at their default are omitted rather than written).
@@ -37,8 +45,15 @@ const setIfDifferent = (
     return next
 }
 
+/**
+ * The query a URL carries: serialised from an object, read back, and merged into a path.
+ *
+ * @example
+ * Params.withQuery('/search', { term: 'gym' }) // '/search?term=gym'
+ */
 export const Params = {
     build,
     setIfDifferent,
     toQueryString,
+    withQuery,
 }

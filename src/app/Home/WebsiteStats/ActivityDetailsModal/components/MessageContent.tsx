@@ -2,7 +2,13 @@ import { Box, CodeText, Stack, Text } from '@common-ux'
 import { Field } from './Field'
 import type { ActivityMessageDetails } from '@common-types'
 
-/** The body a message row opens: who wrote it, and what they said. */
+/**
+ * The body a message row opens: who wrote it, and what they said.
+ *
+ * @param props - the message details the row carried.
+ * @example
+ * <MessageContent details={details} />
+ */
 export const MessageContent = ({ details }: { details: ActivityMessageDetails }) => (
     <Stack.Vertical gap="8">
         <Field label="Name">

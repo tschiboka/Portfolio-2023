@@ -14,8 +14,6 @@ import { TableUtils } from '../Table.utils'
 import type { Dictionary, Optional } from '@common-utils'
 import './TableBody.styles.css'
 
-const { getTotalCols } = TableUtils
-
 type TableBodyProps<TData extends Dictionary<ReactNode>, TContext> = {
     data: TData[]
     columns: TableColumns<TData, TContext>
@@ -29,6 +27,15 @@ type TableBodyProps<TData extends Dictionary<ReactNode>, TContext> = {
     selection?: TableSelection<TData, TContext>
 }
 
+/**
+ * The rows a table draws, or the empty state where it holds none.
+ *
+ * @template TData - the type each row holds.
+ * @template TContext - what a cell is given besides the row.
+ * @param props - the data, the columns, and how each row behaves.
+ * @example
+ * <TableBody data={rows} columns={columns} hasBreakpoints={false} hiddenColumns={[]} />
+ */
 export const TableBody = <TData extends Dictionary<ReactNode>, TContext>({
     data,
     columns,
@@ -49,7 +56,12 @@ export const TableBody = <TData extends Dictionary<ReactNode>, TContext>({
         )
 
     const hasActions = hasLength(actions)
-    const totalCols = getTotalCols(columns.length, hasBreakpoints, hasActions, !!selection)
+    const totalCols = TableUtils.getTotalCols(
+        columns.length,
+        hasBreakpoints,
+        hasActions,
+        !!selection,
+    )
 
     const rows = data.map((row, index) => {
         const meta = {

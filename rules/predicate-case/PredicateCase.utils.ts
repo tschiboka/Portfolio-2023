@@ -7,7 +7,7 @@ import type { Dictionary, Nullable, Optional } from '../../common/utils/Generics
  * The operator a comparison carries once its sides are put back in reading order, so `0 < x.length`
  * asks the same question as `x.length > 0`.
  */
-const readingOrder = (operator: string, mirrored: boolean): string => {
+const getReadingOrder = (operator: string, mirrored: boolean): string => {
     if (!mirrored) return operator
 
     const mirror: Dictionary<string> = { '>': '<', '<': '>', '>=': '<=', '<=': '>=' }
@@ -32,11 +32,11 @@ export const isLengthMember = (node: Optional<ExpressionLike>): boolean => {
 }
 
 /** The number a literal writes, or `null` where it writes none. */
-export const numberOf = (node: Optional<ExpressionLike>): Nullable<number> =>
+export const getNumber = (node: Optional<ExpressionLike>): Nullable<number> =>
     node?.type === 'Literal' && isNumber(node.value) ? node.value : null
 
 /** The string a literal writes, or `null` where it writes none. */
-export const stringOf = (node: Optional<ExpressionLike>): Nullable<string> =>
+export const getString = (node: Optional<ExpressionLike>): Nullable<string> =>
     node?.type === 'Literal' && isString(node.value) ? node.value : null
 
 /** True when the expression is a `typeof` read. */
@@ -74,10 +74,10 @@ const isNegatedLength = (node: ExpressionLike): boolean =>
  * Reads what a comparison restates, or `null` where it asks something no predicate already names.
  *
  * @example
- * shapeOf('length', '>')      // 'length' — `.length > 0` is `isNonEmpty`
- * shapeOf('length', '>', 3)   // null — a bound, not a predicate
+ * getShape('length', '>')      // 'length' — `.length > 0` is `isNonEmpty`
+ * getShape('length', '>', 3)   // null — a bound, not a predicate
  */
-export const shapeOf = (node: ExpressionLike): Nullable<ShapeKind> => {
+export const getShape = (node: ExpressionLike): Nullable<ShapeKind> => {
     if (isBooleanCall(node)) return 'truthy'
     if (isArrayCall(node)) return 'array'
     if (isNegatedLength(node)) return 'length'
@@ -91,10 +91,10 @@ export const shapeOf = (node: ExpressionLike): Nullable<ShapeKind> => {
     const lengthSide = isLengthMember(left) || mirrored
 
     if (lengthSide) {
-        const literal = numberOf(mirrored ? left : right)
+        const literal = getNumber(mirrored ? left : right)
         if (isNull(literal)) return null
 
-        const op = readingOrder(operator, mirrored)
+        const op = getReadingOrder(operator, mirrored)
         const nonEmpty = (op === '>' && literal === 0) || (op === '>=' && literal === 1)
         const empty = (op === '===' && literal === 0) || (op === '<' && literal === 1)
 
@@ -102,7 +102,7 @@ export const shapeOf = (node: ExpressionLike): Nullable<ShapeKind> => {
     }
 
     if (isTypeofRead(left) || isTypeofRead(right)) {
-        const literal = stringOf(left) ?? stringOf(right)
+        const literal = getString(left) ?? getString(right)
         if (isNull(literal)) return null
 
         return GuardedTypes.includes(literal) ? 'typeof' : null

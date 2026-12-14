@@ -13,7 +13,7 @@ const { filterDefs, defaultSort, defaultPaging } = TableUrlPersistenceMocks
 const useSearchProbeResult = (): string => useLocation().search
 
 /** Renders the hook inside a MemoryRouter, exposing the live search string for assertions. */
-const setup = (options: SetupOptions = {}) => {
+const buildSetup = (options: SetupOptions = {}) => {
     const { initialEntries = ['/'], config, sort = defaultSort, paging = defaultPaging } = options
     // Only default the filter defs when the key is absent — an explicit `undefined`
     // (no filter definitions) must pass through untouched.
@@ -25,7 +25,7 @@ const setup = (options: SetupOptions = {}) => {
         return null
     }
 
-    const wrapper = ({ children }: { children: ReactNode }) => (
+    const wrapWithRouter = ({ children }: { children: ReactNode }) => (
         <MemoryRouter initialEntries={initialEntries}>
             <Probe />
             {children}
@@ -40,7 +40,7 @@ const setup = (options: SetupOptions = {}) => {
                 defaultPaging: paging,
                 config,
             }),
-        { wrapper },
+        { wrapper: wrapWithRouter },
     )
     return { result, search }
 }
@@ -53,4 +53,4 @@ const makeState = (overrides: Partial<TableState<Filters>> = {}): TableState<Fil
     ...overrides,
 })
 
-export const TableUrlPersistenceTestUtils = { setup, makeState }
+export const TableUrlPersistenceTestUtils = { buildSetup, makeState }

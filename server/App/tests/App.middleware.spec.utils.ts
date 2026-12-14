@@ -6,7 +6,7 @@ import { AppMiddleware } from '../App.middleware'
  * An app wired the way `server/index.ts` wires it — router first, error handler after — whose one
  * route throws `error`.
  */
-const appThrowing = (error: Error) => {
+const buildAppThrowing = (error: Error) => {
     const app = App.create()
     app.use(
         express.Router().get('/boom', () => {
@@ -18,4 +18,4 @@ const appThrowing = (error: Error) => {
     return app
 }
 
-export const AppMiddlewareTestUtils = { appThrowing }
+export const AppMiddlewareTestUtils = { buildAppThrowing }

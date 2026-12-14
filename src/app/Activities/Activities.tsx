@@ -6,6 +6,13 @@ type ActivitiesProps = {
     path: string
 }
 
+/**
+ * The activities screen.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Activities path="/activities" />
+ */
 export const Activities = ({ path }: ActivitiesProps) => (
     <Screen
         title="tschiboka | Activities"

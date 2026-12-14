@@ -3,9 +3,16 @@ import { Regexp } from '@common-utils'
 import type { LinkProps } from './Link.types'
 import './Link.styles.css'
 
-const isExternal = (url: string) => Regexp.ExternalUrl.test(url)
-
+/**
+ * A link inside the app or out of it, opening a new tab where it leaves.
+ *
+ * @param props - where it points, and what it shows.
+ * @example
+ * <Link to="/about">About</Link>
+ */
 export const Link = (props: LinkProps) => {
+    const isExternal = (url: string): boolean => Regexp.ExternalUrl.test(url)
+
     const { children, className, style, ariaLabel, title, onClick } = props
     const cls = `link${className ? ` ${className}` : ''}`
 

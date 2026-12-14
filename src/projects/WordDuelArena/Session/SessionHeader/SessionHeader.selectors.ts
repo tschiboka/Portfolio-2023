@@ -11,6 +11,13 @@ type GetCharClassProps = {
     sessionState: WebSocketSessionState
 }
 
+/**
+ * The class a character of the last attempt is drawn with: target, extra, already found, or invalid.
+ *
+ * @param attempt - the last attempt, where there was one.
+ * @param sessionState - the session, read for the words already solved.
+ * @returns the class name that colours the character.
+ */
 const getCharClass = ({ attempt, sessionState }: GetCharClassProps) => {
     if (!attempt) return 'last-attempt-char'
     if (attempt.isTarget) return 'last-attempt-char target'
@@ -34,6 +41,12 @@ const getCharClass = ({ attempt, sessionState }: GetCharClassProps) => {
 type GetHeaderInfoProps = {
     sessionState: WebSocketSessionState
 }
+/**
+ * The points, solved words and momentum share each player holds.
+ *
+ * @param sessionState - the session, read for the match and the level.
+ * @returns both players' figures, or `null` while the session carries no players.
+ */
 const getHeaderInfo = ({ sessionState }: GetHeaderInfoProps) => {
     if (!sessionState?.players || !sessionState.role) return null
 
@@ -77,6 +90,12 @@ const getHeaderInfo = ({ sessionState }: GetHeaderInfoProps) => {
     }
 }
 
+/**
+ * The word each player last attempted.
+ *
+ * @param sessionState - the session, read for the current match.
+ * @returns the player's and the opponent's last attempt.
+ */
 const getLastAttempt = (sessionState: WebSocketSessionState) => {
     const { role } = sessionState
     if (!role) return { player: undefined, opponent: undefined }

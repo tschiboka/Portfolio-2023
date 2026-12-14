@@ -1,5 +1,5 @@
-import axios from 'axios'
-import { apiPathBuilder } from '../Paths'
+import { ApiClient } from './ApiClient'
+import { buildApiPath } from '../Paths'
 import { Objects } from '../Objects'
 import { hasLength, isDefined } from '../Predicate'
 import { Regexp } from '../Regexp'
@@ -7,6 +7,13 @@ import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 import type { PathKey, ServerGroup } from '../Paths'
 import type { Dictionary } from '../Generics'
 
+/**
+ * One request: the path it addresses, the headers and body it carries, and the answer it returns,
+ * so a caller never assembles an Axios config by hand.
+ *
+ * @example
+ * await RequestBuilder.post('Visit').send()
+ */
 export class RequestBuilder {
     private baseUrl: string
     private subpath = ''
@@ -14,6 +21,7 @@ export class RequestBuilder {
     private headers: Dictionary<string> = {}
     private queryParams: Dictionary = {}
     private pathParams: Dictionary<string | number> = {}
+    private isToastSkipped = false
 
     /**
      * Creates a new request builder for the given API path.
@@ -24,7 +32,7 @@ export class RequestBuilder {
     constructor(pathName: PathKey, group: ServerGroup = 'Api') {
         if (!pathName) throw new Error('RequestBuilder: pathName is required')
 
-        this.baseUrl = apiPathBuilder(pathName, group)
+        this.baseUrl = buildApiPath(pathName, group)
     }
 
     // -----------------------
@@ -137,6 +145,17 @@ export class RequestBuilder {
     }
 
     // -----------------------
+    // NOTICE
+    // -----------------------
+    /**
+     * Runs this request without a toast, for a caller that shows the failure itself.
+     */
+    skipToast(): this {
+        this.isToastSkipped = true
+        return this
+    }
+
+    // -----------------------
     // HEADERS
     // -----------------------
     /**
@@ -189,14 +208,19 @@ export class RequestBuilder {
 
         if (hasLength(Object.keys(this.queryParams))) config.params = this.queryParams
 
+        if (this.isToastSkipped) config.skipToast = true
+
         return {
-            get: <T = unknown>() => axios.get<T>(finalUrl, config),
-            post: <T = unknown>(payload?: object) => axios.post<T>(finalUrl, payload, config),
-            put: <T = unknown>(payload?: object) => axios.put<T>(finalUrl, payload, config),
-            patch: <T = unknown>(payload?: object) => axios.patch<T>(finalUrl, payload, config),
-            delete: <T = unknown>() => axios.delete<T>(finalUrl, config),
-            head: <T = unknown>() => axios.head<T>(finalUrl, config),
-            options: <T = unknown>() => axios.options<T>(finalUrl, config),
+            get: <T = unknown>() => ApiClient.instance.get<T>(finalUrl, config),
+            post: <T = unknown>(payload?: object) =>
+                ApiClient.instance.post<T>(finalUrl, payload, config),
+            put: <T = unknown>(payload?: object) =>
+                ApiClient.instance.put<T>(finalUrl, payload, config),
+            patch: <T = unknown>(payload?: object) =>
+                ApiClient.instance.patch<T>(finalUrl, payload, config),
+            delete: <T = unknown>() => ApiClient.instance.delete<T>(finalUrl, config),
+            head: <T = unknown>() => ApiClient.instance.head<T>(finalUrl, config),
+            options: <T = unknown>() => ApiClient.instance.options<T>(finalUrl, config),
         }
     }
 

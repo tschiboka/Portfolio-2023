@@ -8,15 +8,15 @@ import type { Nullable } from '../../common/utils/Generics/Generics.types.js'
 const isLayer = (name: unknown): boolean =>
     isString(name) && (ZIndexTokens as readonly string[]).includes(name)
 
-const asNode = (value: unknown): Nullable<AstNode> =>
+const toNode = (value: unknown): Nullable<AstNode> =>
     isObject(value) && 'type' in value ? (value as AstNode) : null
 
 const isIdentifierNamed = (node: Nullable<AstNode>, name: string): boolean =>
     isDefined(node) && node.type === 'Identifier' && node.name === name
 
 /** The property's key as text, whichever surface produced it — `zIndex` or `"z-index"`. */
-export const keyTextOf = (key: unknown): string => {
-    const node = asNode(key)
+export const getKeyText = (key: unknown): string => {
+    const node = toNode(key)
     if (isNull(node)) return ''
     if (isString(node.name)) return node.name
     if (isString(node.value)) return node.value
@@ -26,23 +26,23 @@ export const keyTextOf = (key: unknown): string => {
 
 /** True for `Const.ZIndex.<layer>` — the only value a TS styles object may carry. */
 export const isConstToken = (value: unknown): boolean => {
-    const node = asNode(value)
+    const node = toNode(value)
     if (isNull(node) || node.type !== 'MemberExpression') return false
 
-    const zIndex = asNode(node.object)
+    const zIndex = toNode(node.object)
     if (isNull(zIndex) || zIndex.type !== 'MemberExpression') return false
 
-    if (!isIdentifierNamed(asNode(zIndex.object), 'Const')) return false
-    if (!isIdentifierNamed(asNode(zIndex.property), 'ZIndex')) return false
+    if (!isIdentifierNamed(toNode(zIndex.object), 'Const')) return false
+    if (!isIdentifierNamed(toNode(zIndex.property), 'ZIndex')) return false
 
-    const layer = asNode(node.property)
+    const layer = toNode(node.property)
 
     return isLayer(node.computed === true ? layer?.value : layer?.name)
 }
 
 /** True for a `var(--z-<layer>)` string naming a real layer. */
 export const isStyleToken = (value: unknown): boolean => {
-    const node = asNode(value)
+    const node = toNode(value)
     if (isNull(node) || node.type !== 'Literal' || !isString(node.value)) return false
 
     const name = Css.getTokenName(node.value)
@@ -58,7 +58,7 @@ export const isShorthand = (node: object): boolean => 'shorthand' in node && nod
 export const isObjectPattern = (node: object): boolean => {
     if (!('parent' in node)) return false
 
-    const parent = asNode(node.parent)
+    const parent = toNode(node.parent)
 
     return isDefined(parent) && parent.type === 'ObjectPattern'
 }

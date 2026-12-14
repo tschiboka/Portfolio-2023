@@ -25,13 +25,30 @@ them.
 
 - **Determine the file type, find the skill that owns it, and load it.** The review
   is against that skill, and every finding cites the rule it breaks.
-- **`AGENTS.md` covers what no skill does** — common UI components, predicates,
-  generics, and the general project conventions. Check it after the skill does.
-- **The registry is not the reviewer's work.** Role suffix, export name, import
-  order, magic values, test naming, barrels and deep imports are `npm run lint`'s.
-  Read the tooling result; never restate it as a finding.
-- **What remains is judgement**: cohesion, placement, intent, the return shape a
-  reader is meant to hold, and whether the file does what its feature requires.
+- **`AGENTS.md` covers what no skill does.** Its decidable rules are already the
+  registry's — `no-raw-semantic-jsx` for common UI, `predicate-case` for
+  predicates, `no-qualified-type` for how a type is referenced. What is left needs
+  a reader: never write one-off generic code, never mutate an argument, and the
+  folder boundary in §1.4.
+- **The registry is not the reviewer's work.** `rules/` is the registry and
+  `npm run lint` is its only authority — role suffix and role comment, export
+  name, file flow, import and export order, barrels, deep imports, duplicate and
+  unused imports, `interface`, raw styling values, loop statements, test naming,
+  magic values. Read the tooling result; never restate it as a finding. A file
+  that fails the gate is reported as **blocked**, not reviewed.
+- **What is left is judgement** — the eight calls [`0009` §5.1](file:///c:/Users/tibia/Desktop/tschiboka/Dev/Portfolios/Portfolio_2023/docs/0009-linting-rules#L1241)
+  keeps for a human, each argued through the owning skill rather than from memory:
+    - `ui` — is everything below the feature root reaching state through the context?
+    - `queries` — do one path's several operations share a subpath?
+    - `types` — does a shared type already express this shape, and has a domain type
+      reached its second consumer without moving to `common/types`?
+    - `table` — is persistence opted out deliberately?
+    - `auth` — does the guard sit closest to what it protects?
+    - `AGENTS.md` — is this one-off generic code, and does anything mutate an
+      argument or shared state?
+- **Cohesion and placement are argued, not listed.** A file can pass every rule and
+  still be the wrong file for the thing it holds; that is a `SHOULD`, and it cites
+  the skill's file structure rather than a rule.
 - **Run the extra-DRY pass.** Look for anything that could be reused, generalised,
   or moved to a shared home. No authoring skill asks this; it is why a review exists.
 - **Never invent a rule.** A finding cites a requirement, a skill, `AGENTS.md`, or
@@ -58,14 +75,16 @@ UNVERIFIED: <what could not be established, or NONE>
 SUFFICIENT: <YES | NO>  <one line — what settles it>
 ```
 
-`SUFFICIENT: NO` names the one thing that would make it yes.
+`SUFFICIENT: NO` names the one thing that would make it yes. A blocked file has
+no result beyond the gate's own output.
 
 ## Workflow
 
 1. Determine the file's type.
 2. Find the skill that owns that type and load it.
-3. Review the file against that skill.
-4. Check the `AGENTS.md` concerns — common UI, predicates, generics.
-5. Run the extra-DRY pass.
-6. Return the result.
-7. Offer `/address` per `MUST` or `SHOULD`, and `/document-done` once sufficient.
+3. Read the gate's result for the file; where it fails, report **blocked** and stop.
+4. Review the file against that skill, for the calls the registry cannot decide.
+5. Check the `AGENTS.md` concerns no rule decides — one-off generic code, mutated arguments, the folder boundary.
+6. Run the extra-DRY pass.
+7. Return the result.
+8. Offer `/address` per `MUST` or `SHOULD`, and `/document-done` once sufficient.

@@ -1,10 +1,23 @@
 import { SessionConstants } from '../../../config/constants'
 import type { Session, Sessions, SessionState } from '../../../WordDuelArena.types'
 
-const sessions: Sessions = {}
+export const SessionRepository = {
+    All: {} as Sessions,
+    Get: (sessionId: string): Session => {
+        if (!SessionRepository.All[sessionId])
+            SessionRepository.All[sessionId] = {
+                id: sessionId,
+                state: SessionRepository.getDefaultState(sessionId),
+                connections: new Set(),
+            }
 
-function getDefaultSessionState(id: string): SessionState {
-    return {
+        return SessionRepository.All[sessionId]
+    },
+    CleanupIfEmpty: (sessionId: string): void => {
+        const session = SessionRepository.All[sessionId]
+        if (session && session.connections.size === 0) delete SessionRepository.All[sessionId]
+    },
+    getDefaultState: (id: string): SessionState => ({
         id,
         players: {
             player1: null,
@@ -14,27 +27,5 @@ function getDefaultSessionState(id: string): SessionState {
         level: null,
         currentMatch: null,
         previousMatches: [],
-    }
-}
-
-function getSession(sessionId: string): Session {
-    if (!sessions[sessionId])
-        sessions[sessionId] = {
-            id: sessionId,
-            state: getDefaultSessionState(sessionId),
-            connections: new Set(),
-        }
-
-    return sessions[sessionId]
-}
-
-function cleanupSessionIfEmpty(sessionId: string): void {
-    const session = sessions[sessionId]
-    if (session && session.connections.size === 0) delete sessions[sessionId]
-}
-
-export const SessionRepository = {
-    All: sessions,
-    Get: getSession,
-    CleanupIfEmpty: cleanupSessionIfEmpty,
+    }),
 }

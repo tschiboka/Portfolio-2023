@@ -6,8 +6,15 @@ import type {
     VisibilityEntry,
 } from './Browser.types'
 
+/** The width below which the layout is drawn as a phone. */
 const MOBILE_BREAKPOINT = 1024
 
+/**
+ * Full-screen control over one element: the ref it reads and the call that asks the browser for it.
+ *
+ * @template T - the element the screen is taken over.
+ * @returns the element's ref, whether it is full-screen, and the call that asks.
+ */
 const useFullScreen = <T extends HTMLElement>() => {
     const ref = useRef<T>(null)
     const [isFullscreen, setIsFullscreen] = useState(false)
@@ -40,9 +47,12 @@ const useFullScreen = <T extends HTMLElement>() => {
 }
 
 /**
- * Returns a referentially stable array that only updates when the
- * contents change (shallow element-by-element comparison).
- * Prevents infinite re-render loops when callers pass a new array reference every render.
+ * The same array, kept by reference until its contents change, so a caller passing a new array
+ * on every render does not re-render on identity alone.
+ *
+ * @template T - the element the list holds.
+ * @param elements - the elements to keep stable.
+ * @returns the last array whose contents changed.
  */
 const useStableElements = <T extends Element>(elements: T[]): T[] => {
     const ref = useRef(elements)
@@ -59,6 +69,7 @@ const useStableElements = <T extends Element>(elements: T[]): T[] => {
 /**
  * Tracks viewport visibility of the given DOM elements via `IntersectionObserver`.
  *
+ * @template T - the element observed.
  * @param elements - DOM elements to observe.
  * @returns An array of {@link VisibilityEntry} objects, one per element, in the same order.
  *
@@ -104,6 +115,11 @@ const useIsVisible = <T extends Element>(elements: T[]): VisibilityEntry<T>[] =>
     return visibility
 }
 
+/**
+ * The screen's orientation, and whether it is a phone holding it.
+ *
+ * @returns the orientation it reads, and the mobile flag that decides the layout.
+ */
 const useOrientation = () => {
     const [orientation, setOrientation] = useState<Orientation>(
         window.innerHeight > window.innerWidth ? 'portrait' : 'landscape',

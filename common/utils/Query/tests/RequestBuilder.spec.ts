@@ -1,19 +1,19 @@
 import * as apiPathBuilderModule from '../../Paths/apiPathBuilder'
-import axios from 'axios'
 import { RequestBuilderTestUtils } from './RequestBuilder.spec.utils'
-import { RequestBuilder } from '..'
+import { ApiClient } from '../ApiClient'
+import { Query } from '..'
 
 const { mockedAxios, TEST_TOKEN, mockApiPathBuilder } = RequestBuilderTestUtils
 
 describe('RequestBuilder', () => {
     beforeEach(() => {
-        vi.spyOn(axios, 'get').mockResolvedValue({ data: {} })
-        vi.spyOn(axios, 'post').mockResolvedValue({ data: {} })
-        vi.spyOn(axios, 'put').mockResolvedValue({ data: {} })
-        vi.spyOn(axios, 'patch').mockResolvedValue({ data: {} })
-        vi.spyOn(axios, 'delete').mockResolvedValue({ data: {} })
-        vi.spyOn(axios, 'head').mockResolvedValue({ data: {} })
-        vi.spyOn(axios, 'options').mockResolvedValue({ data: {} })
+        vi.spyOn(ApiClient.instance, 'get').mockResolvedValue({ data: {} })
+        vi.spyOn(ApiClient.instance, 'post').mockResolvedValue({ data: {} })
+        vi.spyOn(ApiClient.instance, 'put').mockResolvedValue({ data: {} })
+        vi.spyOn(ApiClient.instance, 'patch').mockResolvedValue({ data: {} })
+        vi.spyOn(ApiClient.instance, 'delete').mockResolvedValue({ data: {} })
+        vi.spyOn(ApiClient.instance, 'head').mockResolvedValue({ data: {} })
+        vi.spyOn(ApiClient.instance, 'options').mockResolvedValue({ data: {} })
         mockApiPathBuilder()
     })
 
@@ -21,13 +21,13 @@ describe('RequestBuilder', () => {
 
     describe('constructor', () =>
         it('should throw when pathName is falsy', () =>
-            expect(() => new RequestBuilder('' as never)).toThrow(
+            expect(() => new Query.RequestBuilder('' as never)).toThrow(
                 'RequestBuilder: pathName is required',
             )))
 
     describe('build', () =>
         it('should return all HTTP method helpers', () => {
-            const api = new RequestBuilder('Login').build()
+            const api = new Query.RequestBuilder('Login').build()
             expect(typeof api.get).toBe('function')
             expect(typeof api.post).toBe('function')
             expect(typeof api.put).toBe('function')
@@ -39,7 +39,7 @@ describe('RequestBuilder', () => {
 
     describe('URL resolution', () => {
         it('should build URL with /api prefix by default', async () => {
-            await new RequestBuilder('Login').build().get()
+            await new Query.RequestBuilder('Login').build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 'http://localhost:5000/api/login',
                 expect.any(Object),
@@ -47,7 +47,7 @@ describe('RequestBuilder', () => {
         })
 
         it('should auto-detect project paths and use no /api prefix', async () => {
-            await new RequestBuilder('Gym').build().get()
+            await new Query.RequestBuilder('Gym').build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 'http://localhost:5000/projects/gym',
                 expect.any(Object),
@@ -55,14 +55,14 @@ describe('RequestBuilder', () => {
         })
 
         it('should throw when pathName is falsy', () =>
-            expect(() => new RequestBuilder(undefined as never)).toThrow(
+            expect(() => new Query.RequestBuilder(undefined as never)).toThrow(
                 'RequestBuilder: pathName is required',
             ))
     })
 
     describe('setSubpath', () => {
         it('should append a subpath segment to the URL', async () => {
-            await new RequestBuilder('Gym').setSubpath('/message').build().get()
+            await new Query.RequestBuilder('Gym').setSubpath('/message').build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 'http://localhost:5000/projects/gym/message',
                 expect.any(Object),
@@ -70,7 +70,11 @@ describe('RequestBuilder', () => {
         })
 
         it('should allow chaining multiple setSubpath calls', async () => {
-            await new RequestBuilder('Gym').setSubpath('/level').setSubpath('/name').build().get()
+            await new Query.RequestBuilder('Gym')
+                .setSubpath('/level')
+                .setSubpath('/name')
+                .build()
+                .get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 'http://localhost:5000/projects/gym/level/name',
                 expect.any(Object),
@@ -78,13 +82,13 @@ describe('RequestBuilder', () => {
         })
 
         it('should return this early when subpath is empty', () => {
-            const builder = new RequestBuilder('Gym')
+            const builder = new Query.RequestBuilder('Gym')
             const result = builder.setSubpath('')
             expect(result).toBe(builder)
         })
 
         it('should normalize leading and trailing slashes', async () => {
-            await new RequestBuilder('Gym').setSubpath('message/').build().get()
+            await new Query.RequestBuilder('Gym').setSubpath('message/').build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 'http://localhost:5000/projects/gym/message',
                 expect.any(Object),
@@ -94,7 +98,7 @@ describe('RequestBuilder', () => {
 
     describe('setQuery', () => {
         it('should pass query params in axios config', async () => {
-            await new RequestBuilder('Gym')
+            await new Query.RequestBuilder('Gym')
                 .setSubpath('/message')
                 .setQuery({ userId: '123' })
                 .build()
@@ -106,13 +110,13 @@ describe('RequestBuilder', () => {
         })
 
         it('should not include params when setQuery is not called', async () => {
-            await new RequestBuilder('Login').build().get()
+            await new Query.RequestBuilder('Login').build().get()
             const config = mockedAxios.get.mock.calls[0][1]
             expect(config).not.toHaveProperty('params')
         })
 
         it('should strip null and undefined values', async () => {
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setQuery({ a: 'keep', b: null, c: undefined })
                 .build()
                 .get()
@@ -125,7 +129,7 @@ describe('RequestBuilder', () => {
 
     describe('appendQuery', () => {
         it('should merge additional query params into existing ones', async () => {
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setQuery({ a: '1' })
                 .appendQuery({ b: '2' })
                 .build()
@@ -137,7 +141,7 @@ describe('RequestBuilder', () => {
         })
 
         it('should overwrite existing keys with new values', async () => {
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setQuery({ a: 'old' })
                 .appendQuery({ a: 'new' })
                 .build()
@@ -151,7 +155,7 @@ describe('RequestBuilder', () => {
 
     describe('removeQuery', () =>
         it('should remove specified query params by key', async () => {
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setQuery({ a: '1', b: '2', c: '3' })
                 .removeQuery('a', 'c')
                 .build()
@@ -164,7 +168,7 @@ describe('RequestBuilder', () => {
 
     describe('resetQuery', () =>
         it('should clear all query params', async () => {
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setQuery({ a: '1', b: '2' })
                 .resetQuery()
                 .build()
@@ -175,7 +179,7 @@ describe('RequestBuilder', () => {
 
     describe('withAuthToken', () => {
         it('should set x-auth-token header from the provided token', async () => {
-            await new RequestBuilder('Message').withAuthToken(TEST_TOKEN).build().get()
+            await new Query.RequestBuilder('Message').withAuthToken(TEST_TOKEN).build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 expect.any(String),
                 expect.objectContaining({
@@ -185,13 +189,13 @@ describe('RequestBuilder', () => {
         })
 
         it('should not set a header when no token is provided', async () => {
-            await new RequestBuilder('Login').withAuthToken().build().get()
+            await new Query.RequestBuilder('Login').withAuthToken().build().get()
             const config = mockedAxios.get.mock.calls[0][1]
             expect(config).not.toHaveProperty('headers')
         })
 
         it('should not include headers when withAuthToken is not called', async () => {
-            await new RequestBuilder('Login').build().get()
+            await new Query.RequestBuilder('Login').build().get()
             const config = mockedAxios.get.mock.calls[0][1]
             expect(config).not.toHaveProperty('headers')
         })
@@ -199,7 +203,7 @@ describe('RequestBuilder', () => {
 
     describe('withHeader', () => {
         it('should set a custom header on the request', async () => {
-            await new RequestBuilder('Login').withHeader('x-custom', 'my-value').build().get()
+            await new Query.RequestBuilder('Login').withHeader('x-custom', 'my-value').build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 expect.any(String),
                 expect.objectContaining({
@@ -209,7 +213,7 @@ describe('RequestBuilder', () => {
         })
 
         it('should allow setting multiple custom headers', async () => {
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .withHeader('x-one', '1')
                 .withHeader('x-two', '2')
                 .build()
@@ -225,7 +229,7 @@ describe('RequestBuilder', () => {
 
     describe('removeHeader', () =>
         it('should remove a previously set header', async () => {
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .withHeader('x-one', '1')
                 .withHeader('x-two', '2')
                 .removeHeader('x-one')
@@ -241,19 +245,21 @@ describe('RequestBuilder', () => {
 
     describe('resetHeaders', () =>
         it('should clear all custom headers', async () => {
-            await new RequestBuilder('Login').withHeader('x-one', '1').resetHeaders().build().get()
+            await new Query.RequestBuilder('Login')
+                .withHeader('x-one', '1')
+                .resetHeaders()
+                .build()
+                .get()
             const config = mockedAxios.get.mock.calls[0][1]
             expect(config).not.toHaveProperty('headers')
         }))
 
     describe('setParams', () => {
         it('should replace :key placeholders in the URL', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce(
-                'http://localhost:5000/api/users/:userId',
-            )
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce('http://localhost:5000/api/users/:userId')
 
-            await new RequestBuilder('Login').setParams({ userId: '42' }).build().get()
+            await new Query.RequestBuilder('Login').setParams({ userId: '42' }).build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 'http://localhost:5000/api/users/42',
                 expect.any(Object),
@@ -261,10 +267,10 @@ describe('RequestBuilder', () => {
         })
 
         it('should encode special characters in param values', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce('http://localhost:5000/api/items/:name')
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce('http://localhost:5000/api/items/:name')
 
-            await new RequestBuilder('Login').setParams({ name: 'hello world' }).build().get()
+            await new Query.RequestBuilder('Login').setParams({ name: 'hello world' }).build().get()
             expect(mockedAxios.get).toHaveBeenCalledWith(
                 'http://localhost:5000/api/items/hello%20world',
                 expect.any(Object),
@@ -272,12 +278,12 @@ describe('RequestBuilder', () => {
         })
 
         it('should strip null and undefined param values', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce(
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce(
                 'http://localhost:5000/api/users/:userId/:org',
             )
 
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setParams({ userId: '42', org: null as never })
                 .build()
                 .get()
@@ -290,12 +296,12 @@ describe('RequestBuilder', () => {
 
     describe('appendParams', () => {
         it('should merge additional path params into existing ones', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce(
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce(
                 'http://localhost:5000/api/users/:userId/posts/:postId',
             )
 
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setParams({ userId: '1' })
                 .appendParams({ postId: '99' })
                 .build()
@@ -307,12 +313,10 @@ describe('RequestBuilder', () => {
         })
 
         it('should overwrite existing keys', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce(
-                'http://localhost:5000/api/users/:userId',
-            )
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce('http://localhost:5000/api/users/:userId')
 
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setParams({ userId: 'old' })
                 .appendParams({ userId: 'new' })
                 .build()
@@ -326,10 +330,10 @@ describe('RequestBuilder', () => {
 
     describe('removeParams', () =>
         it('should remove specified path params by key', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce('http://localhost:5000/api/:a/:b/:c')
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce('http://localhost:5000/api/:a/:b/:c')
 
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setParams({ a: '1', b: '2', c: '3' })
                 .removeParams('a', 'c')
                 .build()
@@ -342,12 +346,10 @@ describe('RequestBuilder', () => {
 
     describe('resetParams', () =>
         it('should clear all path params', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce(
-                'http://localhost:5000/api/users/:userId',
-            )
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce('http://localhost:5000/api/users/:userId')
 
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setParams({ userId: '42' })
                 .resetParams()
                 .build()
@@ -360,13 +362,13 @@ describe('RequestBuilder', () => {
 
     describe('HTTP methods', () => {
         it('should call axios.get with url and config', async () => {
-            await new RequestBuilder('Login').build().get()
+            await new Query.RequestBuilder('Login').build().get()
             expect(mockedAxios.get).toHaveBeenCalledTimes(1)
         })
 
         it('should call axios.post with url, payload, and config', async () => {
             const payload = { email: 'a@b.com', password: '123' }
-            await new RequestBuilder('Login').build().post(payload)
+            await new Query.RequestBuilder('Login').build().post(payload)
             expect(mockedAxios.post).toHaveBeenCalledWith(
                 'http://localhost:5000/api/login',
                 payload,
@@ -376,7 +378,7 @@ describe('RequestBuilder', () => {
 
         it('should call axios.put with url, payload, and config', async () => {
             const payload = { candle1: true }
-            await new RequestBuilder('Gym')
+            await new Query.RequestBuilder('Gym')
                 .setSubpath('/candles')
                 .withAuthToken('tok')
                 .build()
@@ -392,7 +394,7 @@ describe('RequestBuilder', () => {
 
         it('should call axios.patch with url, payload, and config', async () => {
             const payload = { name: 'updated' }
-            await new RequestBuilder('Login').build().patch(payload)
+            await new Query.RequestBuilder('Login').build().patch(payload)
             expect(mockedAxios.patch).toHaveBeenCalledWith(
                 'http://localhost:5000/api/login',
                 payload,
@@ -401,7 +403,7 @@ describe('RequestBuilder', () => {
         })
 
         it('should call axios.delete with url and config', async () => {
-            await new RequestBuilder('Login').build().delete()
+            await new Query.RequestBuilder('Login').build().delete()
             expect(mockedAxios.delete).toHaveBeenCalledWith(
                 'http://localhost:5000/api/login',
                 expect.any(Object),
@@ -409,7 +411,7 @@ describe('RequestBuilder', () => {
         })
 
         it('should call axios.head with url and config', async () => {
-            await new RequestBuilder('Login').build().head()
+            await new Query.RequestBuilder('Login').build().head()
             expect(mockedAxios.head).toHaveBeenCalledWith(
                 'http://localhost:5000/api/login',
                 expect.any(Object),
@@ -417,7 +419,7 @@ describe('RequestBuilder', () => {
         })
 
         it('should call axios.options with url and config', async () => {
-            await new RequestBuilder('Login').build().options()
+            await new Query.RequestBuilder('Login').build().options()
             expect(mockedAxios.options).toHaveBeenCalledWith(
                 'http://localhost:5000/api/login',
                 expect.any(Object),
@@ -427,12 +429,12 @@ describe('RequestBuilder', () => {
 
     describe('full builder chain', () => {
         it('should combine setSubpath, setQuery, setParams, withAuthToken, and withHeader', async () => {
-            const mockBuilder = apiPathBuilderModule as { apiPathBuilder: ReturnType<typeof vi.fn> }
-            mockBuilder.apiPathBuilder.mockReturnValueOnce(
+            const mockBuilder = apiPathBuilderModule as { buildApiPath: ReturnType<typeof vi.fn> }
+            mockBuilder.buildApiPath.mockReturnValueOnce(
                 'http://localhost:5000/api/messages/:orgId',
             )
 
-            await new RequestBuilder('Login')
+            await new Query.RequestBuilder('Login')
                 .setSubpath('/inbox')
                 .setParams({ orgId: 'acme' })
                 .setQuery({ userId: '42' })
@@ -454,7 +456,7 @@ describe('RequestBuilder', () => {
         })
 
         it('should return this from every builder method for chaining', () => {
-            const builder = new RequestBuilder('Login')
+            const builder = new Query.RequestBuilder('Login')
             expect(builder.setSubpath('/x')).toBe(builder)
             expect(builder.setParams({})).toBe(builder)
             expect(builder.appendParams({})).toBe(builder)

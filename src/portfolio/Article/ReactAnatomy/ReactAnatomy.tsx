@@ -17,6 +17,13 @@ type ReactAnatomyProps = {
     path: string
 }
 
+/**
+ * A brief anatomy of React: what a component is made of, from its props down to its output.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <ReactAnatomy pageName="Brief React Anatomy" path={path} />
+ */
 export const ReactAnatomy = ({ pageName, path }: ReactAnatomyProps) => {
     const references = getReferenceList(path)
     return (

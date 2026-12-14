@@ -15,6 +15,13 @@ type SessionGameProps = {
     isFullscreen: boolean
 }
 
+/**
+ * The game itself: header, board and controls, with the overlay above them.
+ *
+ * @param props - the full-screen controls the overlay offers.
+ * @example
+ * <SessionGame enterFullScreen={enter} isFullscreen={isFull} />
+ */
 export const SessionGame = ({ enterFullScreen, isFullscreen }: SessionGameProps) => {
     const { level } = SessionHooks.useContext().sessionState || {}
     const levelName = level?.name || ''

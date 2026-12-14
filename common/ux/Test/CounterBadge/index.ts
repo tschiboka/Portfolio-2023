@@ -1,1 +1,2 @@
-export { CounterBadgeAccessor, CounterBadge } from './CounterBadge'
+export { CounterBadge } from './CounterBadge'
+export { CounterBadgeAccessor } from './CounterBadge.accessor'

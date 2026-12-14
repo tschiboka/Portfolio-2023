@@ -1,12 +1,16 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { TablesMocks } from '../Tables.mocks'
 import { TablesConfig } from '../Tables.config'
 import { TablesCode } from '../Tables.code'
 import type { VariantRow } from '../Tables.types'
 
-const { variantRows } = TablesMocks
-const { cellVariantFn, rowVariantFn } = TablesConfig
-
+/**
+ * The table story for its variants: one table, several skins.
+ *
+ * @example
+ * <Variants />
+ */
 export const Variants = () => (
     <>
         <Heading as="h2" id="variants">
@@ -28,7 +32,7 @@ export const Variants = () => (
             </Paragraph>
             <Table<VariantRow>
                 ariaLabel="Table demonstrating static column colour variants"
-                data={variantRows}
+                data={TablesMocks.variantRows}
                 columns={[
                     { header: 'Default', accessor: 'label' },
                     { header: 'Primary', accessor: 'label', variant: 'primary' },
@@ -53,8 +57,8 @@ export const Variants = () => (
             </Paragraph>
             <Table<VariantRow>
                 ariaLabel="Table demonstrating row-level variants"
-                data={variantRows}
-                rowVariant={rowVariantFn}
+                data={TablesMocks.variantRows}
+                rowVariant={TablesConfig.getRowVariant}
                 columns={[
                     { header: 'Label', accessor: 'label' },
                     { header: 'Status', accessor: 'status' },
@@ -74,14 +78,14 @@ export const Variants = () => (
             </Paragraph>
             <Table<VariantRow>
                 ariaLabel="Table demonstrating per-cell dynamic variants"
-                data={variantRows}
+                data={TablesMocks.variantRows}
                 columns={[
                     { header: 'Label', accessor: 'label' },
                     { header: 'Status', accessor: 'status' },
                     {
                         header: 'Description',
                         accessor: 'description',
-                        variant: cellVariantFn,
+                        variant: TablesConfig.getCellVariant,
                     },
                 ]}
                 title="Cell Variants — Dynamic"
@@ -100,15 +104,15 @@ export const Variants = () => (
             </Paragraph>
             <Table<VariantRow>
                 ariaLabel="Table demonstrating variant priority resolution"
-                data={variantRows}
-                rowVariant={rowVariantFn}
+                data={TablesMocks.variantRows}
+                rowVariant={TablesConfig.getRowVariant}
                 columns={[
                     { header: 'Label', accessor: 'label', variant: 'secondary' },
                     { header: 'Status', accessor: 'status' },
                     {
                         header: 'Description',
                         accessor: 'description',
-                        variant: cellVariantFn,
+                        variant: TablesConfig.getCellVariant,
                     },
                 ]}
                 title="Variant Priority"

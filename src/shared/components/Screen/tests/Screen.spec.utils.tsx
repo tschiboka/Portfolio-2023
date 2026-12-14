@@ -3,7 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, waitFor } from '@testing-library/react'
 import { AppProvider, SessionContext, VersionContext } from '@shared-context'
-import { TestError, Server } from '@common-ux/Test'
+import { Accessor, Server } from '@common-ux/Test'
 import { isString, isNonEmpty } from '@common-utils'
 import { ScreenSetupOptions } from './Screen.spec.types'
 import { ScreenMocks } from './Screen.mocks'
@@ -66,7 +66,7 @@ export const ScreenTestUtils = {
             await waitFor(() => {
                 if (!ScreenMocks.navigate.mock.calls.some(([p]: unknown[]) => p === path)) {
                     const actual = ScreenMocks.navigate.mock.lastCall?.[0] as Optional<string>
-                    throw TestError.navigation(path, actual)
+                    throw Accessor.Errors.navigation(path, actual)
                 }
             }),
     },

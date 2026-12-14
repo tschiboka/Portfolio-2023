@@ -2,6 +2,13 @@ import { isObject } from '@common-utils'
 import type { ListProps } from './Typography.types'
 import './Typography.styles.css'
 
+/**
+ * A list, its items given whole or as a recipe.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <List />
+ */
 export const List = ({ as: Element = 'ul', items, size = 'md', ...rest }: ListProps) => {
     const {
         weight,

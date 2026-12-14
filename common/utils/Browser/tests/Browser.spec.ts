@@ -8,7 +8,7 @@ const { copyToClipboard } = Browser
 const { useFullScreen, useIsVisible, useOrientation } = BrowserHooks
 const {
     reset,
-    latest,
+    getLatest,
     createElement,
     writeText,
     execCommand,
@@ -76,7 +76,7 @@ describe('Browser', () => {
 
             renderHook(() => useIsVisible([el1, el2]))
 
-            const observer = latest()
+            const observer = getLatest()
             expect(observer.observe).toHaveBeenCalledTimes(2)
         })
 
@@ -86,7 +86,7 @@ describe('Browser', () => {
 
             const { result } = renderHook(() => useIsVisible([el1, el2]))
 
-            const observer = latest()
+            const observer = getLatest()
 
             act(() =>
                 observer.trigger([
@@ -106,7 +106,7 @@ describe('Browser', () => {
 
             const { result } = renderHook(() => useIsVisible([el1, el2]))
 
-            const observer = latest()
+            const observer = getLatest()
 
             act(() =>
                 observer.trigger([
@@ -132,7 +132,7 @@ describe('Browser', () => {
 
             const { unmount } = renderHook(() => useIsVisible([el1]))
 
-            const observer = latest()
+            const observer = getLatest()
 
             unmount()
 

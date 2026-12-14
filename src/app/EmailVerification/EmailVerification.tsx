@@ -10,6 +10,13 @@ type EmailVerificationProps = {
     path: string
 }
 
+/**
+ * The verification screen: the token in the link, and what came of redeeming it.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <EmailVerification path="/verify-email" />
+ */
 export const EmailVerification = ({ path }: EmailVerificationProps) => {
     const { verificationToken = '' } = useParams()
     const firedToken = useRef('')

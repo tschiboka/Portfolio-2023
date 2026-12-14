@@ -39,7 +39,6 @@ export class WebsiteStatsHarness extends HomeHarness {
         return {
             ...super.Elements,
             table: { via: () => Test.Table(Regexp.prefixWord(BreakdownTableConstants.name)) },
-            errorMessage: { role: 'alert' },
             emptyState: { role: 'status' },
         } satisfies ElementMap
     }

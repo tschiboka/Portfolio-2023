@@ -9,7 +9,7 @@ import type {
     MutationOptions,
     QueryOptions,
 } from './FeatureQuery.types'
-import type { CacheKey } from './QueryKey'
+import type { CacheKey } from './QueryKey.types'
 import type { ErrorResponse } from './MergeStatus.types'
 import type { Dictionary, Optional } from '../Generics'
 import type { PathKey, ServerGroup } from '../Paths'
@@ -29,15 +29,20 @@ export const FeatureQuery = () => {
     let subpath: Optional<string>
     let token: Optional<string>
     let query: Dictionary = {}
+    let skipToast = false
 
-    const buildRequest = () =>
-        new RequestBuilder(path!, group)
+    const buildRequest = () => {
+        const builder = new RequestBuilder(path!, group)
             .setSubpath(subpath ?? '')
             .withAuthToken(token)
             .setQuery(query)
-            .build()
 
-    const mutation =
+        if (skipToast) builder.skipToast()
+
+        return builder.build()
+    }
+
+    const buildMutation =
         <TRequest extends object, TResponse>(verb: 'post' | 'put' | 'patch') =>
         (
             options?: MutationOptions<TRequest, TResponse>,
@@ -72,6 +77,11 @@ export const FeatureQuery = () => {
             query = value
             return featureQuery
         },
+        /** Runs this request without a toast, for a caller that shows the failure itself. */
+        skipToast() {
+            skipToast = true
+            return featureQuery
+        },
         build(): FeatureQueryBuilt {
             if (!isDefined(path)) throw new Error('FeatureQuery: path is required')
 
@@ -93,9 +103,9 @@ export const FeatureQuery = () => {
 
             return {
                 Get,
-                Post: mutation('post'),
-                Put: mutation('put'),
-                Patch: mutation('patch'),
+                Post: buildMutation('post'),
+                Put: buildMutation('put'),
+                Patch: buildMutation('patch'),
                 Delete,
             }
         },

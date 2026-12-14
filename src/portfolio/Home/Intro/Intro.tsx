@@ -7,6 +7,12 @@ import { ProgrammingBuddy } from '../ProgrammingBuddy'
 import { GetToKnowMe } from '../GetToKnowMe'
 import './Intro.scss'
 
+/**
+ * The home page's opening: who this is, and what he does.
+ *
+ * @example
+ * <Intro />
+ */
 export const Intro = () => (
     <>
         <Heading as="h2" className="left">

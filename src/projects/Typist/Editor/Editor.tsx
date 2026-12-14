@@ -7,6 +7,12 @@ import { EditorHandlers } from './Editor.handlers'
 import { TypistContext } from '../Typist.context'
 import './Editor.styles.scss'
 
+/**
+ * The text being typed, with the character under the cursor marked and every mistake left coloured.
+ *
+ * @example
+ * <Editor />
+ */
 export const Editor = () => {
     const { editorState, dispatch, isLoading } = TypistContext.Use()
     const { words } = editorState

@@ -5,6 +5,13 @@ import { Const, Toggle } from '@common-ux'
 import type { SubNavProps } from './SubNav.types'
 import './SubNav.styles.css'
 
+/**
+ * The bar under the header: the section's title, its links, and the theme toggle.
+ *
+ * @param props - the title to show, and the links the section carries.
+ * @example
+ * <SubNav title="Blog" links={links} />
+ */
 export const SubNav = ({ title, links }: SubNavProps) => {
     const { themeMode, setThemeMode, subMenuVisible } = AppHooks.useContext()
 

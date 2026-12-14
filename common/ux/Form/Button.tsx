@@ -12,6 +12,13 @@ type ButtonProps = AccessibleProps & {
     onClick?: VoidFunction
 }
 
+/**
+ * The submit or cancel button a form carries, as the form styles it.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <Button type="submit">Save</Button>
+ */
 export const Button = ({
     children,
     type = 'button',

@@ -2,8 +2,8 @@ import { Description, MessageErrorMessage } from './ValidationMessageSource.cons
 import {
     isMessageProperty,
     isStringLiteral,
-    methodNameOf,
-    messageArgumentOf,
+    getMethodName,
+    getMessageArgument,
 } from './ValidationMessageSource.utils.js'
 import { isNull } from '../../common/utils/Predicate/Predicate.js'
 import type { Node, ObjectExpression } from 'estree'
@@ -30,10 +30,10 @@ const Eslint = {
                 })
 
             const checkCall = (node: CallNode): void => {
-                const method = methodNameOf(node.callee)
+                const method = getMethodName(node.callee)
                 if (isNull(method)) return
 
-                const index = messageArgumentOf(method)
+                const index = getMessageArgument(method)
                 if (isNull(index)) return
 
                 const argument = node.arguments[index]

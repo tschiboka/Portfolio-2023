@@ -1,22 +1,19 @@
-/**
- * BreakdownPreview
- *
- * Renders an exact 1:1 preview of the daily breakdown email template.
- * Used in the Admin panel to visually verify the email HTML before sending.
- *
- * Mirrors the server-side template in:
- *   server/cron/emails/breakdown/breakdown.utils.ts
- *   server/cron/emails/breakdown/breakdown.ts (createMessage)
- *
- * Any changes to the email template must be reflected in BOTH places.
- */
-
 import { Icon } from '@common-ux'
 import { DataSection, Header, Signature } from './components'
 import { BreakdownPreviewConstants } from './BreakdownPreview.constants'
 import { BreakdownPreviewStyles } from './BreakdownPreview.styles'
 import type { BreakdownPreviewProps } from './BreakdownPreview.types'
 
+/**
+ * An exact 1:1 preview of the daily breakdown email, so its HTML can be checked before sending.
+ *
+ * Mirrors `server/cron/emails/breakdown/breakdown.utils.ts` and `createMessage` in `breakdown.ts`;
+ * a change to either template must be made in both.
+ *
+ * @param props - the breakdown the preview is drawn from.
+ * @example
+ * <BreakdownPreview breakdown={breakdown} />
+ */
 export const BreakdownPreview = ({ breakdown }: BreakdownPreviewProps) => (
     <div className="bp-shell" style={BreakdownPreviewStyles.shell}>
         <style>{BreakdownPreviewStyles.responsiveOverrides}</style>

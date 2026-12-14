@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { BaseSyntheticEvent, useState } from 'react'
 import { Screen } from '@shared-components/Screen/Screen'
-import { ClientMessage, isTruthy, Paths, errorMessage } from '@common-utils'
+import { ClientMessage, isTruthy, Paths, Query } from '@common-utils'
 import { Form, Heading, LoadingIndicator, Main, Paragraph, Spacer } from '@common-ux'
 import { RegisterSchema } from './Register.schema'
 import { RegistrationFormData } from './Register.types'
@@ -14,6 +14,13 @@ type RegisterProps = {
     pageName: string
 }
 
+/**
+ * The registration screen: the form, its reveals, and the token it reads from the link.
+ *
+ * @param props - the page's path and name, which the screen shell takes.
+ * @example
+ * <Register path="/register" pageName="Register" />
+ */
 export const Register = ({ path, pageName }: RegisterProps) => {
     const navigate = useNavigate()
 
@@ -39,7 +46,7 @@ export const Register = ({ path, pageName }: RegisterProps) => {
         },
         onError: (error) =>
             setRegistrationErrorMessage(
-                errorMessage(error, ClientMessage.Failure.Create('account')),
+                Query.getErrorMessage(error, ClientMessage.Failure.Create('account')),
             ),
     })
 

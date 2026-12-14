@@ -7,6 +7,7 @@ import express, { Application } from 'express'
 import { ApiMessage } from '@common-utils'
 import { AppMiddleware } from './App.middleware'
 import { AppConstants } from './App.constants'
+import { SettingsService } from './Settings'
 
 /** Application composition root - builds the Express app and (optionally) boots it. */
 export const App = {
@@ -46,6 +47,7 @@ export const App = {
     start: async (): Promise<Application> => {
         const app = App.create()
         await App.Boot.connectDb()
+        await SettingsService.getOrCreate()
         return app
     },
 }

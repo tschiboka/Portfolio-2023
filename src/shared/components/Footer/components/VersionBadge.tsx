@@ -5,14 +5,15 @@ import { Browser, BrowserHooks, DateTime } from '@common-utils'
 import { Version } from '@shared-context'
 import { StatusIcon } from '@shared-components/StatusIcon'
 import { VersionBadgeConstants } from './VersionBadge.constants'
-import type { TableColumns } from '@common-ux'
+import { VersionBadgeColumns } from './VersionBadge.columns'
 import type { VersionRow } from './VersionBadge.types'
 
-const versionColumns: TableColumns<VersionRow> = [
-    { header: '', accessor: 'prop' },
-    { header: '', accessor: 'value' },
-]
-
+/**
+ * The footer's build badge — opens the deployment table, and refreshes the check on the way.
+ *
+ * @example
+ * <VersionBadge />
+ */
 export const VersionBadge = () => {
     const { isStale, build, checkedAt, refresh } = Version.useContext()
     const { isMobile } = BrowserHooks.useOrientation()
@@ -88,7 +89,7 @@ export const VersionBadge = () => {
                     <Table
                         ariaLabel="Build version"
                         className="VersionBadge-table"
-                        columns={versionColumns}
+                        columns={VersionBadgeColumns}
                         data={rows}
                     />
                 </Overlay.Modal>

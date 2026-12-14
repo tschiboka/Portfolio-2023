@@ -15,7 +15,7 @@ export const isGroupName = (name: string): boolean => GroupPattern.test(name)
  * A computed key is only known when the file runs, so it is left alone: a rule that guessed at
  * `[key]` would report correct code.
  */
-export const propertyNameOf = (property: Property): Nullable<string> => {
+export const getPropertyName = (property: Property): Nullable<string> => {
     if (property.computed) return null
     if (property.key.type === 'Identifier') return property.key.name
     if (property.key.type === 'Literal' && isString(property.key.value)) return property.key.value
@@ -27,7 +27,7 @@ export const propertyNameOf = (property: Property): Nullable<string> => {
  * The object a `<Feature>Queries` export declares, or `null` where the statement exports
  * something else.
  */
-export const queriesObjectOf = (statement: ExportNamedDeclaration): Nullable<ObjectExpression> => {
+export const getQueriesObject = (statement: ExportNamedDeclaration): Nullable<ObjectExpression> => {
     const declaration = statement.declaration
     if (declaration?.type !== 'VariableDeclaration') return null
 

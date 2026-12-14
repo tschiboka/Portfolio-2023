@@ -9,9 +9,13 @@ import type { Optional } from '@common-utils'
 import type { AnchorResult, PopupProps } from './Overlay.types'
 import './Overlay.styles.css'
 
-const { ArrowClass, DefaultIcon, ModeClass, SizeStyle, getAnchorPosition, useScrollLock } =
-    PopupUtils
-
+/**
+ * The small panel a control opens, placed against it and closed by a click elsewhere.
+ *
+ * @param props - the control it points at, the title and message it shows, and what a close runs.
+ * @example
+ * <Popup anchorRef={buttonRef} title="Delete visit" message="This cannot be undone." onClose={close} />
+ */
 export const Popup = ({
     ariaLabel,
     className,
@@ -27,7 +31,7 @@ export const Popup = ({
     onClose,
     children,
 }: PopupProps) => {
-    const resolvedIcon = icon ?? DefaultIcon[mode]
+    const resolvedIcon = icon ?? PopupUtils.DefaultIcon[mode]
     const resolvedActions = showClose
         ? [...actions, { label: 'Close', variant: 'secondary' as const, onClick: onClose }]
         : actions
@@ -35,7 +39,7 @@ export const Popup = ({
     const [anchorResult, setAnchorResult] = useState<Optional<AnchorResult>>(undefined)
 
     // Lock scroll FIRST so viewport is stable when we measure
-    useScrollLock()
+    PopupUtils.useScrollLock()
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -48,7 +52,7 @@ export const Popup = ({
     useLayoutEffect(() => {
         const anchorEl = anchorRef?.current
         const popupEl = popupRef.current
-        if (anchorEl && popupEl) setAnchorResult(getAnchorPosition(anchorEl, popupEl))
+        if (anchorEl && popupEl) setAnchorResult(PopupUtils.getAnchorPosition(anchorEl, popupEl))
     }, [anchorRef])
 
     const measureStyle: CSSProperties = {
@@ -69,10 +73,10 @@ export const Popup = ({
                 role="dialog"
                 aria-modal="true"
                 aria-label={ariaLabel ?? title}
-                className={className ?? `Overlay--popup ${ModeClass[mode]}`}
+                className={className ?? `Overlay--popup ${PopupUtils.ModeClass[mode]}`}
                 style={{
                     zIndex: Const.ZIndex.panel,
-                    ...SizeStyle[size],
+                    ...PopupUtils.SizeStyle[size],
                     ...(anchorResult
                         ? { ...anchorResult.style, ...anchorResult.cornerStyle }
                         : measureStyle),
@@ -82,7 +86,7 @@ export const Popup = ({
             >
                 {anchorResult && (
                     <span
-                        className={`Overlay--popup__arrow ${ArrowClass[anchorResult.arrow]}`}
+                        className={`Overlay--popup__arrow ${PopupUtils.ArrowClass[anchorResult.arrow]}`}
                         style={anchorResult.arrowStyle}
                     />
                 )}

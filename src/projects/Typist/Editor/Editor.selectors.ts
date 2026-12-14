@@ -1,6 +1,10 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { TypistEditorState, Keystroke } from '../Typist.types'
 
+/**
+ * What the editor derives from its own state: which keys are control keys, what the cursor expects next,
+ * and where the round's mistakes and its elapsed time lie.
+ */
 export const EditorSelectors = {
     isControlKey: (event: KeyboardEvent) =>
         event.key === 'Escape' || event.key === 'Tab' || event.key === 'Enter',

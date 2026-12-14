@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ContentNavigator } from '@common-ux'
 import { Paths } from '@common-utils'
 import { PageNav, PageMobileMenu, PageSubNav } from '@shared-components/Nav'
-import { Session, AppHooks } from '@shared-context'
+import { Session, SessionUtils, AppHooks } from '@shared-context'
 import { VisitQueries } from '@shared-queries'
 import { ScreenStyles } from './Screen.styles'
 import { ScreenConstants } from './Screen.constants'
@@ -12,6 +12,15 @@ import { Footer } from '../Footer'
 import type { ScreenProps } from './Screen.types'
 import './Screen.css'
 
+/**
+ * The frame every page sits in: navigation, the title, the content, and the footer.
+ *
+ * @param props - the page's title and path, which navigation to use, and what to wrap.
+ * @example
+ * <Screen title="Blog" path="/blog" pageName="Blog" variant="portfolio">
+ *     <Article />
+ * </Screen>
+ */
 export const Screen = ({
     children,
     title,
@@ -28,8 +37,11 @@ export const Screen = ({
 }: ScreenProps) => {
     const { subMenuVisible } = AppHooks.useContext()
     const navigate = useNavigate()
-    const { isAuthenticated, isAuthLoading } = Session.useContext()
+    const location = useLocation()
+    const { pathname } = location
+    const { isAuthenticated, isAuthLoading, hasEnded } = Session.useContext()
 
+    Session.useSessionEnded()
     VisitQueries.usePost(path)
 
     useEffect(() => {
@@ -38,9 +50,11 @@ export const Screen = ({
     }, [title])
 
     useEffect(() => {
-        if (loginRequired && !isAuthLoading && !isAuthenticated)
-            void navigate(Paths.Client.App.Login)
-    }, [loginRequired, isAuthenticated, isAuthLoading, navigate])
+        const onLogin = pathname === Paths.Client.App.Login
+        if (!loginRequired || isAuthLoading || isAuthenticated || onLogin || hasEnded) return
+
+        void navigate(SessionUtils.buildLoginPath(location))
+    }, [loginRequired, isAuthenticated, isAuthLoading, hasEnded, navigate, pathname, location])
 
     const getClassName = () => {
         const classes = ['Screen']

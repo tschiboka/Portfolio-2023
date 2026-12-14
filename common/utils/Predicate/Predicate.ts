@@ -1,5 +1,4 @@
-// `.js` is required: this file is compiled into the Node ESM rules build.
-import { Regexp } from '../Regexp/index.js'
+import { Regexp } from '../Regexp/index.js' // `.js` is required: this file is compiled into the Node ESM rules build.
 import type {
     Defined,
     Dictionary,

@@ -5,6 +5,7 @@ import { ResolveErrorMessage } from '../ResolveErrorMessage'
 import { isUndefined } from '../../Predicate'
 import { ApiMessage } from '../../Messages/ApiMessage'
 import type { Response } from 'express'
+import type { ErrorContext } from '@common-types'
 import type { Dictionary } from '../../Generics'
 
 /**
@@ -13,19 +14,22 @@ import type { Dictionary } from '../../Generics'
  * success methods emit the actual HTTP response.
  */
 export const ApiResponder = {
-    notFound: (resource: string): ApiError =>
-        new ApiError(HttpStatus.NOT_FOUND, ApiMessage.notFound(resource)),
-    badRequest: (input: unknown): ApiError =>
-        new ApiError(HttpStatus.BAD_REQUEST, ResolveErrorMessage(input)),
-    invalidId: (resource: string): ApiError =>
-        new ApiError(HttpStatus.BAD_REQUEST, ApiMessage.invalidId(resource)),
-    forbidden: (): ApiError => new ApiError(HttpStatus.FORBIDDEN, ApiMessage.forbidden()),
-    unauthorized: (reason: string): ApiError => new ApiError(HttpStatus.UNAUTHORIZED, reason),
-    conflict: (message: string): ApiError => new ApiError(HttpStatus.CONFLICT, message),
-    internalServerError: (message = 'Internal Server Error'): ApiError =>
-        new ApiError(HttpStatus.INTERNAL_SERVER_ERROR, message),
-    unavailable: (resource: string): ApiError =>
-        new ApiError(HttpStatus.SERVICE_UNAVAILABLE, ApiMessage.unavailable(resource)),
+    notFound: (resource: string, context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.NOT_FOUND, ApiMessage.notFound(resource), context),
+    badRequest: (input: unknown, context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.BAD_REQUEST, ResolveErrorMessage(input), context),
+    invalidId: (resource: string, context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.BAD_REQUEST, ApiMessage.invalidId(resource), context),
+    forbidden: (context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.FORBIDDEN, ApiMessage.forbidden(), context),
+    unauthorized: (reason: string, context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.UNAUTHORIZED, reason, context),
+    conflict: (message: string, context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.CONFLICT, message, context),
+    internalServerError: (message = 'Internal Server Error', context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.INTERNAL_SERVER_ERROR, message, context),
+    unavailable: (resource: string, context?: ErrorContext): ApiError =>
+        new ApiError(HttpStatus.SERVICE_UNAVAILABLE, ApiMessage.unavailable(resource), context),
     ok: <TData extends Dictionary>(res: Response, data: TData): Response =>
         res.status(HttpStatus.OK).json(data),
     created: (res: Response, data?: Dictionary): Response =>

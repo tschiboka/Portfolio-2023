@@ -1,7 +1,5 @@
-import { UsersMiddleware } from '../Users'
+import { AuthMiddleware } from '../Auth'
 import type { Request, Response, NextFunction } from 'express'
-
-const { auth, admin } = UsersMiddleware
 
 /** Auth helpers for the Schedule feature. */
 export const ScheduleAuth = {
@@ -14,6 +12,6 @@ export const ScheduleAuth = {
         const cronSecret = req.header('x-cron-secret')
         if (cronSecret && cronSecret === process.env.CRON_SECRET) return next()
 
-        auth(req, res, () => admin(req, res, next))
+        AuthMiddleware.authenticate(req, res, () => AuthMiddleware.authorise(req, res, next))
     },
 }

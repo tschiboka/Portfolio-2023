@@ -4,14 +4,13 @@ import type { Optional } from '@common-utils'
 import type { FigureProps, FigureSource } from './Figure.types'
 import './Figure.styles.css'
 
-const buildMedia = (source: FigureSource): Optional<string> => {
-    const { minWidth, maxWidth } = source
-    const conditions: string[] = []
-    if (minWidth) conditions.push(`(min-width: ${minWidth})`)
-    if (maxWidth) conditions.push(`(max-width: ${maxWidth})`)
-    return conditions.join(' and ') || undefined
-}
-
+/**
+ * An image with its caption, offered in as many sizes as it has sources for.
+ *
+ * @param props - what the figure is given.
+ * @example
+ * <Figure src="/shot.png" alt="The dashboard" caption="Signed in" />
+ */
 export const Figure = ({
     src,
     alt,
@@ -25,6 +24,14 @@ export const Figure = ({
     bgColor,
 }: FigureProps) => {
     const cls = `figure figure--${size}${onZoom ? ' figure--zoomable' : ''}${className ? ` ${className}` : ''}`
+
+    const buildMedia = (source: FigureSource): Optional<string> => {
+        const { minWidth, maxWidth } = source
+        const conditions: string[] = []
+        if (minWidth) conditions.push(`(min-width: ${minWidth})`)
+        if (maxWidth) conditions.push(`(max-width: ${maxWidth})`)
+        return conditions.join(' and ') || undefined
+    }
 
     const image = sources ? (
         <picture>

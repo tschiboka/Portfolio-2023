@@ -1,20 +1,24 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { useState } from 'react'
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { isNonEmpty } from '@common-utils'
 import { TablesMocks } from '../Tables.mocks'
-import { TablesCode } from '../Tables.code'
 import { TablesConfig } from '../Tables.config'
+import { TablesCode } from '../Tables.code'
 import type { TableColumns } from '@common-ux'
 import type { Row } from '../Tables.types'
 
-const { rows } = TablesMocks
-const { renderStatus } = TablesConfig
-
+/**
+ * The table story for customising what each column shows.
+ *
+ * @example
+ * <ColumnCustomization />
+ */
 export const ColumnCustomization = () => {
     const [cols, setCols] = useState<TableColumns<Row>>([
         { header: 'Name', accessor: 'name' },
         { header: 'Value', accessor: 'value' },
-        { header: 'Status', accessor: 'status', cell: renderStatus },
+        { header: 'Status', accessor: 'status', cell: TablesConfig.renderStatus },
     ])
     const [colWidths, setColWidths] = useState<Record<number, number>>({})
 
@@ -45,7 +49,7 @@ export const ColumnCustomization = () => {
                     title="Column Customization"
                     key={cols.map((c) => c.header).join(',')}
                     ariaLabel="Table with column resize and reorder"
-                    data={rows}
+                    data={TablesMocks.rows}
                     columns={cols}
                     enableColumnResize
                     enableColumnReorder

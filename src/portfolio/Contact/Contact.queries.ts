@@ -11,9 +11,14 @@ type UsePostProps = {
     onError?: (error: AxiosError<ErrorResponse>) => void
 }
 
-/** Sends a contact message to the API. */
+/**
+ * Sends a contact message to the API.
+ *
+ * @param props - the callbacks the send reports through.
+ * @returns the mutation that posts it.
+ */
 const usePost = ({ onSuccess, onError }: UsePostProps = {}) => {
-    const request = new Query.RequestBuilder('Message').build()
+    const request = new Query.RequestBuilder('Message').skipToast().build()
 
     return useMutation<PostMessageResponse, AxiosError<ErrorResponse>, ContactFormData>({
         mutationFn: (data) =>

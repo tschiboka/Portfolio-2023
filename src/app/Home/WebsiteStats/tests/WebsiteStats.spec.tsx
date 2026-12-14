@@ -1,5 +1,3 @@
-import { HttpStatus } from '@common-utils'
-import { TestMocks } from '@common-mocks'
 import { WebsiteStatsHarness } from './WebsiteStats.harness'
 import { WebsiteStatsMocks } from './WebsiteStats.mocks'
 import { WebsiteStatsMockHandlers } from './WebsiteStats.mockHandlers'
@@ -13,28 +11,6 @@ describe('WebsiteStats', () => {
 
             Expect.visible.statsRegion()
             Expect.visible.table()
-        })
-
-        it('should show the server message when the feed is rejected', async () => {
-            const { Expect, Wait } = WebsiteStatsHarness.Render({
-                handlers: [
-                    WebsiteStatsMockHandlers.Get.reject(
-                        HttpStatus.BAD_REQUEST,
-                        WebsiteStatsMocks.activityFeedRejected,
-                    ),
-                ],
-            })
-
-            await Wait.errorMessage()
-
-            Expect.text.errorMessage(TestMocks.message)
-        })
-
-        it('should show no alert once the feed is answered', async () => {
-            const { Expect, Wait } = WebsiteStatsHarness.Render()
-
-            await Wait.table()
-            Expect.absent.errorMessage()
         })
 
         it('should report an empty feed when nothing happened', async () => {

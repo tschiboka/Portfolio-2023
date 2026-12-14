@@ -1,7 +1,7 @@
 import { waitFor, within } from '@testing-library/react'
 import { isDefined, isFunction } from '@common-utils'
 import { HarnessUtils } from './Harness.utils'
-import { Accessor, TestError } from '../Accessor'
+import { Accessor } from '../Accessor'
 import type { Arrayable, Dictionary, Nullable, Optional, VoidFunction } from '@common-utils'
 import type {
     AccessorRecipe,
@@ -48,7 +48,7 @@ export class Harness extends Accessor {
 
     private assertRendered(): void {
         if (!this.rendered || !document.body.contains(this.rendered))
-            throw TestError.notRendered(this.context)
+            throw Accessor.Errors.notRendered(this.context)
     }
 
     /** Follows one `within` chain, naming the first key that is unknown or repeats. */
@@ -70,7 +70,7 @@ export class Harness extends Accessor {
         const problem = Object.keys(this.Elements)
             .map((key) => this.findWithinProblem(key, [key]))
             .find(isDefined)
-        if (problem) throw TestError.conflicting(this.context, problem)
+        if (problem) throw Accessor.Errors.conflicting(this.context, problem)
     }
 
     /**
@@ -151,11 +151,11 @@ export class Harness extends Accessor {
 
     /** What a spec may assert about a declared element, in jest-dom's vocabulary. */
     get Expect(): HarnessExpect<this> {
-        const element = (entry: ElementEntry, key: string, args: unknown[]) => (): HTMLElement =>
+        const getElement = (entry: ElementEntry, key: string, args: unknown[]) => (): HTMLElement =>
             this.getNode(entry, key, args, 'get') as HTMLElement
         const present = (entry: ElementEntry, key: string, args: unknown[]) => () =>
             this.getNode(entry, key, args, 'query')
-        const value = (args: unknown[]): string => String(args[args.length - 1])
+        const getValue = (args: unknown[]): string => String(args[args.length - 1])
         const check = (name: string, key: string, expectation: string, attempt: VoidFunction) => {
             try {
                 attempt()
@@ -169,7 +169,7 @@ export class Harness extends Accessor {
                 (entry, key) =>
                     (...args: unknown[]) =>
                         check('visible', key, 'the element to be visible', () =>
-                            expect(element(entry, key, args)()).toBeVisible(),
+                            expect(getElement(entry, key, args)()).toBeVisible(),
                         ),
             ),
             absent: this.buildAll(
@@ -183,42 +183,44 @@ export class Harness extends Accessor {
                 (entry, key) =>
                     (...args: unknown[]) =>
                         check('enabled', key, 'the element to be enabled', () =>
-                            expect(element(entry, key, args)()).toBeEnabled(),
+                            expect(getElement(entry, key, args)()).toBeEnabled(),
                         ),
             ),
             disabled: this.buildAll(
                 (entry, key) =>
                     (...args: unknown[]) =>
                         check('disabled', key, 'the element to be disabled', () =>
-                            expect(element(entry, key, args)()).toBeDisabled(),
+                            expect(getElement(entry, key, args)()).toBeDisabled(),
                         ),
             ),
             checked: this.buildAll(
                 (entry, key) =>
                     (...args: unknown[]) =>
                         check('checked', key, 'the element to be checked', () =>
-                            expect(element(entry, key, args)()).toBeChecked(),
+                            expect(getElement(entry, key, args)()).toBeChecked(),
                         ),
             ),
             unchecked: this.buildAll(
                 (entry, key) =>
                     (...args: unknown[]) =>
                         check('unchecked', key, 'the element not to be checked', () =>
-                            expect(element(entry, key, args)()).not.toBeChecked(),
+                            expect(getElement(entry, key, args)()).not.toBeChecked(),
                         ),
             ),
             text: this.buildAll(
                 (entry, key) =>
                     (...args: unknown[]) =>
-                        check('text', key, `the element to have text ${value(args)}`, () =>
-                            expect(element(entry, key, args)()).toHaveTextContent(value(args)),
+                        check('text', key, `the element to have text ${getValue(args)}`, () =>
+                            expect(getElement(entry, key, args)()).toHaveTextContent(
+                                getValue(args),
+                            ),
                         ),
             ),
             class: this.buildAll(
                 (entry, key) =>
                     (...args: unknown[]) =>
-                        check('class', key, `the element to carry class ${value(args)}`, () =>
-                            expect(element(entry, key, args)()).toHaveClass(value(args)),
+                        check('class', key, `the element to carry class ${getValue(args)}`, () =>
+                            expect(getElement(entry, key, args)()).toHaveClass(getValue(args)),
                         ),
             ),
             inputValue: this.buildAll(
@@ -227,9 +229,11 @@ export class Harness extends Accessor {
                         check(
                             'inputValue',
                             key,
-                            `the element to have display value ${value(args)}`,
+                            `the element to have display value ${getValue(args)}`,
                             () =>
-                                expect(element(entry, key, args)()).toHaveDisplayValue(value(args)),
+                                expect(getElement(entry, key, args)()).toHaveDisplayValue(
+                                    getValue(args),
+                                ),
                         ),
             ),
         } as unknown as HarnessExpect<this>
@@ -237,11 +241,11 @@ export class Harness extends Accessor {
 
     /** State that settles later; presence is `Wait`. */
     get WaitFor(): HarnessWaitFor<this> {
-        const element = (entry: ElementEntry, key: string, args: unknown[]) => (): HTMLElement =>
+        const getElement = (entry: ElementEntry, key: string, args: unknown[]) => (): HTMLElement =>
             this.getNode(entry, key, args, 'get') as HTMLElement
         const present = (entry: ElementEntry, key: string, args: unknown[]) => () =>
             this.getNode(entry, key, args, 'query')
-        const value = (args: unknown[]): string => String(args[args.length - 1])
+        const getValue = (args: unknown[]): string => String(args[args.length - 1])
         const wait = async (
             name: string,
             key: string,
@@ -260,7 +264,7 @@ export class Harness extends Accessor {
                 (entry, key) =>
                     async (...args: unknown[]) =>
                         await wait('enabled', key, 'the element to be enabled', () =>
-                            expect(element(entry, key, args)()).toBeEnabled(),
+                            expect(getElement(entry, key, args)()).toBeEnabled(),
                         ),
             ),
             gone: this.buildAll(
@@ -276,9 +280,11 @@ export class Harness extends Accessor {
                         await wait(
                             'inputValue',
                             key,
-                            `the element to have display value ${value(args)}`,
+                            `the element to have display value ${getValue(args)}`,
                             () =>
-                                expect(element(entry, key, args)()).toHaveDisplayValue(value(args)),
+                                expect(getElement(entry, key, args)()).toHaveDisplayValue(
+                                    getValue(args),
+                                ),
                         ),
             ),
         } as unknown as HarnessWaitFor<this>
@@ -335,7 +341,7 @@ export class Harness extends Accessor {
     private resolveWithin(key: string): HTMLElement {
         const entry = this.Elements[key]
         if (!entry || isAccessorRecipe(entry))
-            throw TestError.notFound(this.context, `within "${key}"`)
+            throw Accessor.Errors.notFound(this.context, `within "${key}"`)
         return this.lookUp(entry, key, [], 'get') as HTMLElement
     }
 
@@ -406,7 +412,10 @@ export class Harness extends Accessor {
         this.validateWithin()
         this.assertRendered()
         if (entry.within && entry.scope)
-            throw TestError.conflicting(this.context, 'a recipe cannot set both within and scope')
+            throw Accessor.Errors.conflicting(
+                this.context,
+                'a recipe cannot set both within and scope',
+            )
         if (entry.within) return within(this.resolveWithin(entry.within))
         if (entry.scope === 'screen') return Accessor.screen
         const root = this.Root

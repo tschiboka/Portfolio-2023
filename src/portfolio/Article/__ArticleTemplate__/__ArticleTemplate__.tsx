@@ -21,6 +21,13 @@ type __ArticleTemplate__Props = {
     path: string
 }
 
+/**
+ * The template every article begins from: its title, its navigator and its body.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <__ArticleTemplate__ pageName="Template Header" path={path} />
+ */
 export const __ArticleTemplate__ = ({ pageName, path }: __ArticleTemplate__Props) => (
     //const references = getReferenceList(path);
     <Article pageName={pageName} path={path} title="">

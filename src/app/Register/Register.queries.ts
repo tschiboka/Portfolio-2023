@@ -9,9 +9,14 @@ type UsePostProps = {
     onError?: (error: AxiosError<ErrorResponse>) => void
 }
 
-/** Registers a new user account. */
+/**
+ * Creates the account.
+ *
+ * @param props - the callbacks the registration reports through.
+ * @returns the mutation that posts it.
+ */
 const usePost = ({ onSuccess, onError }: UsePostProps = {}) => {
-    const request = Query.FeatureQuery().path('RegisterUser').build()
+    const request = Query.FeatureQuery().path('RegisterUser').skipToast().build()
 
     return useMutation<PostUserResponse, AxiosError<ErrorResponse>, PostUserRequest>({
         ...request.Post({ onSuccess, onError }),

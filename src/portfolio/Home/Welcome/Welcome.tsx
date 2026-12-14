@@ -6,6 +6,12 @@ import { AppHooks } from '@shared-context'
 import { Heading } from '@common-ux'
 import './Welcome.scss'
 
+/**
+ * The welcome the home page opens with.
+ *
+ * @example
+ * <Welcome />
+ */
 export const Welcome = () => {
     const navigate = useNavigate()
     const { subMenuVisible } = AppHooks.useContext()

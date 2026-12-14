@@ -1,5 +1,6 @@
 import { Application } from 'express'
 import { ServiceHealthRouter } from './ServiceHealth'
+import { SandboxRouter } from './Sandbox'
 import { SettingsRouter } from './Settings'
 import { UsersRouter } from './Users'
 import { CategoryRouter } from './Category'
@@ -11,6 +12,7 @@ import { ActivityRouter } from './Activity'
 import { BreakdownRouter } from './Breakdown'
 import { ScheduleRouter } from './Schedule'
 
+/** The app's mounts: one path per feature router, in the order the server answers them. */
 export const AppRoutes = {
     register: (app: Application) => {
         // Profile website routes
@@ -27,5 +29,7 @@ export const AppRoutes = {
         app.use('/api/user', UsersRouter)
         app.use('/api/log', LogRouter)
         app.use('/api/categories', CategoryRouter)
+        // Test-only: deliberate faults, so the client's failure handling can be shown working.
+        app.use('/api/sandbox', SandboxRouter)
     },
 }

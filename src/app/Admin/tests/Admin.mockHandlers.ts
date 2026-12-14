@@ -1,5 +1,5 @@
 import { RequestBuilder, HttpMethods } from '@common-ux/Test'
-import { HttpStatus } from '@common-utils'
+import { Server } from '@common-utils'
 import { AdminMocks } from './Admin.mocks'
 
 /** POST /api/schedule/daily-breakdown — succeeds with a success flag. */
@@ -13,7 +13,7 @@ const postDailyBreakdown = RequestBuilder({
 const postDailyBreakdownRejected = RequestBuilder({
     path: '/api/schedule/daily-breakdown',
     method: HttpMethods.POST,
-    status: HttpStatus.BAD_REQUEST,
+    status: Server.HttpStatus.BAD_REQUEST,
     response: AdminMocks.dailyBreakdownRejected,
 })
 
@@ -21,7 +21,7 @@ const postDailyBreakdownRejected = RequestBuilder({
 const postDailyBreakdownRejectedNoMessage = RequestBuilder({
     path: '/api/schedule/daily-breakdown',
     method: HttpMethods.POST,
-    status: HttpStatus.BAD_REQUEST,
+    status: Server.HttpStatus.BAD_REQUEST,
     response: AdminMocks.dailyBreakdownRejectedNoMessage,
 })
 

@@ -41,6 +41,13 @@ function toMoment(value: InputValue): Optional<moment.Moment> {
     return loose.isValid() ? loose : undefined
 }
 
+/**
+ * Dates read and written: the format the app shows them in, the value it reads back, and the
+ * moments between them.
+ *
+ * @example
+ * DateTime.Format.to('DisplayDate', '2023-08-06') // '06/08/2023'
+ */
 export const Format = {
     /**
      * Converts a date value to a predefined format string.
@@ -115,5 +122,3 @@ export const Format = {
         return (m ?? toMoment(fallback))?.toISOString() ?? ''
     },
 }
-
-export type { FormatKey }

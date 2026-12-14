@@ -4,16 +4,13 @@ import type { CSSProperties } from 'react'
 import type { GridProps, ResponsiveColumns } from './Grid.types'
 import './Grid.styles.css'
 
-const { selectAlign, selectJustify } = StackSelectors
-
-const isResponsive = (columns: GridProps['columns']): columns is ResponsiveColumns =>
-    isObject(columns) && 'base' in columns
-
-const buildResponsiveClasses = (columns: ResponsiveColumns): string =>
-    Object.entries(columns)
-        .map(([bp, cols]) => (bp === 'base' ? `grid-cols-${cols}` : `grid-cols-${bp}-${cols}`))
-        .join(' ')
-
+/**
+ * The grid a screen lays its blocks out on, with a column count per breakpoint where one is given.
+ *
+ * @param props - the columns, the gap, and what it holds.
+ * @example
+ * <Grid columns={{ base: 1, md: 3 }} gap={16}>...</Grid>
+ */
 export const Grid = ({
     children,
     ariaLabel,
@@ -33,6 +30,14 @@ export const Grid = ({
     onFocus,
     onBlur,
 }: GridProps) => {
+    const isResponsive = (value: GridProps['columns']): value is ResponsiveColumns =>
+        isObject(value) && 'base' in value
+
+    const buildResponsiveClasses = (value: ResponsiveColumns): string =>
+        Object.entries(value)
+            .map(([bp, cols]) => (bp === 'base' ? `grid-cols-${cols}` : `grid-cols-${bp}-${cols}`))
+            .join(' ')
+
     const responsive = isDefined(columns) && isResponsive(columns)
     const cls = ['grid', responsive ? buildResponsiveClasses(columns) : '', className ?? '']
         .filter(Boolean)
@@ -42,8 +47,8 @@ export const Grid = ({
         display: 'grid',
         gridTemplateColumns:
             isDefined(columns) && !responsive ? `repeat(${columns}, 1fr)` : undefined,
-        alignItems: selectAlign(align),
-        justifyItems: selectJustify(justify),
+        alignItems: StackSelectors.selectAlign(align),
+        justifyItems: StackSelectors.selectJustify(justify),
         ...style,
     }
     if (isDefined(gap)) inlineStyle.gap = `${gap}px`

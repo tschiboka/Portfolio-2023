@@ -40,6 +40,13 @@ type GreenRooftopProps = {
     path: string
 }
 
+/**
+ * The Green Rooftop article: an Arduino IoT rooftop project.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <GreenRooftop pageName="Green Rooftop" path={path} />
+ */
 export const GreenRooftop = ({ pageName, path }: GreenRooftopProps) => {
     const references = getReferenceList(path)
     return (

@@ -6,8 +6,8 @@ export const SettingsMocks = MockBuilder<Settings>({
     maxUsers: 10,
     enableMaintenanceMode: false,
     enableUserRegistration: true,
-    enableAutomaticLogoff: false,
     enabledFeatures: [],
     registrationTokensExpireInMs: DateTime.Units.Ms.fromDay(),
     sessionTokensExpireInMs: DateTime.Units.Ms.fromDay(),
+    sessionHeartbeatInMs: DateTime.Units.Ms.fromHour(1),
 })

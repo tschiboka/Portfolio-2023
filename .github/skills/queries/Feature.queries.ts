@@ -6,7 +6,7 @@ import {
     ErrorResponse,
     Query,
     QueryKey,
-    errorMessage,
+    getErrorMessage,
     isTruthy,
 } from '@common-utils'
 import { Session } from '@shared-context'
@@ -72,7 +72,7 @@ const usePostForm = ({ onSuccess, onError, setField }: UsePostForm = {}) => {
             request.post<PostFeatureResponse>(FeatureTransformers.Post(data)),
         onSuccess,
         onError: (error) => {
-            setField?.(errorMessage(error, ClientMessage.Failure.Create('feature')))
+            setField?.(getErrorMessage(error, ClientMessage.Failure.Create('feature')))
             onError?.(error)
         },
     })

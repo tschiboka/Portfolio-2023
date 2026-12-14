@@ -1,3 +1,4 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { useEffect, useState } from 'react'
 import { Submenu } from '../Submenu'
 import { SubmenuUtils } from '../Submenu.utils'
@@ -10,6 +11,13 @@ type SubmenuPanelProps = {
     pageName: string
 }
 
+/**
+ * The panel the open submenu is drawn into, positioned under the parent that opened it.
+ *
+ * @param props - the open submenu, the stack it belongs to, and the page it sits on.
+ * @example
+ * <SubmenuPanel submenu={submenu} submenuStack={stack} setSubmenuStack={setStack} pageName="Home" />
+ */
 export const SubmenuPanel = ({
     submenu,
     submenuStack,

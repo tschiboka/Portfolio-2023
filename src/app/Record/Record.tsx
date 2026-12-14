@@ -6,6 +6,13 @@ type RecordProps = {
     path: string
 }
 
+/**
+ * The record book: the stored records, and the ways to add to or change them.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Record path="/record" />
+ */
 export const Record = ({ path }: RecordProps) => (
     <Screen
         title="tschiboka | View Records"

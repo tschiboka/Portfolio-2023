@@ -1,36 +1,47 @@
 import mongoose from 'mongoose'
-import { SettingsConstants } from './Settings.constants'
+import { SettingsDefaults } from './Settings.defaults'
 import type { ISetting } from './Settings.types'
 
-const schema = new mongoose.Schema<ISetting>({
-    maxUsers: {
-        type: Number,
-        default: SettingsConstants.fieldLimits.maxUsers.min,
-    },
-    enableMaintenanceMode: {
-        type: Boolean,
-        default: false,
-    },
-    enableUserRegistration: {
-        type: Boolean,
-        default: false,
-    },
-    enableAutomaticLogoff: {
-        type: Boolean,
-        default: false,
-    },
-    enabledFeatures: {
-        type: [String],
-        default: [],
-    },
-    registrationTokensExpireInMs: {
-        type: Number,
-        default: SettingsConstants.fieldLimits.registrationTokensExpireInMs.min,
-    },
-    sessionTokensExpireInMs: {
-        type: Number,
-        default: SettingsConstants.fieldLimits.sessionTokensExpireInMs.min,
-    },
-})
-
-export const SettingsModel = mongoose.model<ISetting>('Settings', schema)
+export const SettingsModel = mongoose.model<ISetting>(
+    'Settings',
+    new mongoose.Schema<ISetting>(
+        {
+            singleton: {
+                type: String,
+                default: 'settings',
+                unique: true,
+                immutable: true,
+                select: false,
+            },
+            maxUsers: {
+                type: Number,
+                default: SettingsDefaults.maxUsers,
+            },
+            enableMaintenanceMode: {
+                type: Boolean,
+                default: SettingsDefaults.enableMaintenanceMode,
+            },
+            enableUserRegistration: {
+                type: Boolean,
+                default: SettingsDefaults.enableUserRegistration,
+            },
+            enabledFeatures: {
+                type: [String],
+                default: SettingsDefaults.enabledFeatures,
+            },
+            registrationTokensExpireInMs: {
+                type: Number,
+                default: SettingsDefaults.registrationTokensExpireInMs,
+            },
+            sessionTokensExpireInMs: {
+                type: Number,
+                default: SettingsDefaults.sessionTokensExpireInMs,
+            },
+            sessionHeartbeatInMs: {
+                type: Number,
+                default: SettingsDefaults.sessionHeartbeatInMs,
+            },
+        },
+        { versionKey: false },
+    ),
+)

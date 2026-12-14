@@ -8,6 +8,13 @@ type GymProps = {
     path: string
 }
 
+/**
+ * The gym screen: the routines the reader follows, and the exercises they are built from.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Gym path="/gym" />
+ */
 export const Gym = ({ path }: GymProps) => {
     const { data: routines } = GymQueries.Routines.useGet()
     const { data: exercises } = GymQueries.Exercises.useGet()

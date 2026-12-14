@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Region } from '../Region'
-import { RegionAccessor } from '../../Test/Region/Region'
+import { RegionAccessor } from '../../Test/Region'
 import type { Props } from './Region.spec.types'
 
 const Set = {

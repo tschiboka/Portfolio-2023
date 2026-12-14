@@ -6,6 +6,13 @@ type LoadingIndicatorProps = AccessibleProps & {
     color?: string
 }
 
+/**
+ * The wait a region shows while its content arrives.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <LoadingIndicator show={isLoading} />
+ */
 export const LoadingIndicator = ({
     show,
     color,

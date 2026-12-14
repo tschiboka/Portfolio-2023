@@ -4,11 +4,11 @@ import { TableHooksTestUtils } from './Table.hooks.spec.utils'
 import type { SortDirection } from '../Table.hooks.types'
 
 const { filterDefs } = TableHooksMocks
-const { setup, setupWithUrl } = TableHooksTestUtils
+const { buildSetup, mountWithUrl } = TableHooksTestUtils
 
 describe('useTableController', () => {
     it('should initializ with default filters, sort, and paging', () => {
-        const { result } = setup({ filters: filterDefs })
+        const { result } = buildSetup({ filters: filterDefs })
         expect(result.current.state.filters).toEqual({
             search: undefined,
             min: undefined,
@@ -19,7 +19,7 @@ describe('useTableController', () => {
     })
 
     it('should respect configured default sort and pageSize', () => {
-        const { result } = setup({
+        const { result } = buildSetup({
             sorting: { default: { column: 'name', direction: 'desc' } },
             pagination: { pageSize: 25 },
         })
@@ -28,7 +28,7 @@ describe('useTableController', () => {
     })
 
     it('should apply filters and resets page to 1', () => {
-        const { result } = setup({ filters: filterDefs })
+        const { result } = buildSetup({ filters: filterDefs })
         act(() => result.current.pagination.onPageChange(3))
         act(() => result.current.filtering.onFilter({ search: 'ada', active: true }))
         expect(result.current.state.filters.search).toBe('ada')
@@ -37,7 +37,7 @@ describe('useTableController', () => {
     })
 
     it('should change sort and resets page to 1', () => {
-        const { result } = setup()
+        const { result } = buildSetup()
         act(() => result.current.pagination.onPageChange(2))
         const direction: SortDirection = 'desc'
         act(() => result.current.sorting.onSortChange('created', direction))
@@ -46,13 +46,13 @@ describe('useTableController', () => {
     })
 
     it('should change page without resetting to 1', () => {
-        const { result } = setup()
+        const { result } = buildSetup()
         act(() => result.current.pagination.onPageChange(4))
         expect(result.current.state.pagination.pageNumber).toBe(4)
     })
 
     it('should change pageSize and resets page to 1', () => {
-        const { result } = setup()
+        const { result } = buildSetup()
         act(() => result.current.pagination.onPageChange(3))
         act(() => result.current.pagination.onPageSizeChange(50))
         expect(result.current.state.pagination.pageSize).toBe(50)
@@ -60,7 +60,7 @@ describe('useTableController', () => {
     })
 
     it('should expose filter inputs derived from filter definitions', () => {
-        const { result } = setup({ filters: filterDefs })
+        const { result } = buildSetup({ filters: filterDefs })
         expect(result.current.filtering.inputs).toEqual([
             { key: 'search', label: 'Search', type: 'text' },
             { key: 'min', label: 'Min', type: 'number' },
@@ -69,7 +69,7 @@ describe('useTableController', () => {
     })
 
     it('should call toParams with the current state', () => {
-        const { result, toParams } = setup()
+        const { result, toParams } = buildSetup()
         expect(toParams).toHaveBeenCalledWith(result.current.state)
     })
 })
@@ -80,14 +80,14 @@ describe('useTableController', () => {
 
 describe('useTableController — URL persistence round-trip', () => {
     it('should persist an applied filter to the URL', () => {
-        const { controllers, state } = setupWithUrl()
+        const { controllers, state } = mountWithUrl()
         act(() => controllers[0].current.filtering.onFilter({ search: 'ada' }))
         expect(state.search).toContain('search=ada')
         expect(controllers[0].current.state.filters.search).toBe('ada')
     })
 
     it('should persist sort and paging to the URL, omitting defaults', () => {
-        const { controllers, state } = setupWithUrl()
+        const { controllers, state } = mountWithUrl()
         act(() => controllers[0].current.sorting.onSortChange('name', 'desc'))
         act(() => controllers[0].current.pagination.onPageChange(4))
         expect(state.search).toContain('sortBy=name')
@@ -99,14 +99,14 @@ describe('useTableController — URL persistence round-trip', () => {
     })
 
     it('should hydrate state from the URL on mount', () => {
-        const { controllers } = setupWithUrl('search=grace&sortBy=name&dir=asc&pageNumber=3')
+        const { controllers } = mountWithUrl('search=grace&sortBy=name&dir=asc&pageNumber=3')
         expect(controllers[0].current.state.filters.search).toBe('grace')
         expect(controllers[0].current.state.sorting).toEqual({ column: 'name', direction: 'asc' })
         expect(controllers[0].current.state.pagination.pageNumber).toBe(3)
     })
 
     it('should reset the table when the URL params are cleared externally', () => {
-        const { controllers, state } = setupWithUrl()
+        const { controllers, state } = mountWithUrl()
         act(() => controllers[0].current.filtering.onFilter({ search: 'ada' }))
         expect(state.search).toContain('search=ada')
 
@@ -116,7 +116,7 @@ describe('useTableController — URL persistence round-trip', () => {
     })
 
     it('should keep namespaced tables on one page from colliding', () => {
-        const { controllers, state } = setupWithUrl('', 2)
+        const { controllers, state } = mountWithUrl('', 2)
         act(() => controllers[0].current.filtering.onFilter({ search: 'A' }))
         expect(state.search).toContain('table0.search=A')
 

@@ -13,6 +13,13 @@ type TableDropdownProps = {
     variant?: DropdownVariant
 }
 
+/**
+ * A dropdown drawn as a table input, its options and icon supplied by the column.
+ *
+ * @param props - the choices it offers, and the one it shows.
+ * @example
+ * <TableDropdown options={options} ariaLabel="Sort" onChange={pick} />
+ */
 export const TableDropdown = ({
     options,
     value,

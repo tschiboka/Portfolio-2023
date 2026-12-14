@@ -13,7 +13,7 @@ const Flag = () => {
 }
 
 /** A session whose settings carry `enabledFeatures` exactly as given — an array, a string, nothing. */
-const sessionWith = (enabledFeatures: unknown): Session =>
+const buildSession = (enabledFeatures: unknown): Session =>
     SessionMocks.modify({
         settings: SettingsMocks.modify({ enabledFeatures: enabledFeatures as string[] }).build(),
     }).build()
@@ -29,4 +29,4 @@ const readXmasFlag = (session: Session) => {
     return screen.getByRole('status').textContent
 }
 
-export const AccessGuardHooksTestUtils = { sessionWith, readXmasFlag }
+export const AccessGuardHooksTestUtils = { buildSession, readXmasFlag }

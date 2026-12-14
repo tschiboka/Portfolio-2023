@@ -1,14 +1,18 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { useState, useCallback } from 'react'
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { DateTime, Functions } from '@common-utils'
 import { TablesMocks } from '../Tables.mocks'
-import { TablesCode } from '../Tables.code'
 import { TablesConfig } from '../Tables.config'
+import { TablesCode } from '../Tables.code'
 import type { Row } from '../Tables.types'
 
-const { rows } = TablesMocks
-const { renderStatus } = TablesConfig
-
+/**
+ * The table story for refreshing the feed, and the loading state it shows while it does.
+ *
+ * @example
+ * <RefreshLoading />
+ */
 export const RefreshLoading = () => {
     const [isLoading, setIsLoading] = useState(false)
     const [refreshKey, setRefreshKey] = useState(0)
@@ -44,14 +48,14 @@ export const RefreshLoading = () => {
                     skeleton bars match the number of columns and the current page size.
                 </Paragraph>
                 <Table<Row>
-                    title={`Refresh & Skeleton (${rows.length} rows)`}
+                    title={`Refresh & Skeleton (${TablesMocks.rows.length} rows)`}
                     key={refreshKey}
                     ariaLabel="Table with refresh and skeleton loading"
-                    data={isLoading ? [] : rows}
+                    data={isLoading ? [] : TablesMocks.rows}
                     columns={[
                         { header: 'Name', accessor: 'name' },
                         { header: 'Value', accessor: 'value' },
-                        { header: 'Status', accessor: 'status', cell: renderStatus },
+                        { header: 'Status', accessor: 'status', cell: TablesConfig.renderStatus },
                     ]}
                     isLoading={isLoading}
                     onRefresh={handleRefresh}

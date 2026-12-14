@@ -17,6 +17,13 @@ type CyclicEmailSchedulingProps = {
     path: string
 }
 
+/**
+ * The Cyclic Email Scheduling article: a repeating email sent from a scheduled job.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <CyclicEmailScheduling pageName="Cyclic Email Scheduling" path={path} />
+ */
 export const CyclicEmailScheduling = ({ pageName, path }: CyclicEmailSchedulingProps) => {
     const references = getReferenceList(path)
     return (

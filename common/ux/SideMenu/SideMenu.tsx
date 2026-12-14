@@ -3,6 +3,13 @@ import { Const } from '@common-ux/Const'
 import { SideMenuProps } from './SideMenu.types'
 import './SideMenu.styles.css'
 
+/**
+ * The menu that stands beside the content it navigates.
+ *
+ * @param props - what the element is given.
+ * @example
+ * <SideMenu items={items} onClose={close} />
+ */
 export const SideMenu = ({
     items,
     visible = true,

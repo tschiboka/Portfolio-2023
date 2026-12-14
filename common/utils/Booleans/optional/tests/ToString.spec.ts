@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { toString } from '..'
+import { toString } from '../ToString'
 import type { Optional } from '../../../Generics'
 
 describe('Booleans.Optional.toString', () =>

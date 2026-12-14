@@ -12,7 +12,7 @@ import {
     isNumberLiteral,
     isPatternMethod,
     isRegexLiteral,
-    methodNameOf,
+    getMethodName,
 } from './NoInlineValidationLiteral.utils.js'
 import { isNull, isUndefined } from '../../common/utils/Predicate/Predicate.js'
 import type { Node } from 'estree'
@@ -52,7 +52,7 @@ const Eslint = {
             }
 
             const checkCall = (node: CallNode): void => {
-                const method = methodNameOf(node.callee)
+                const method = getMethodName(node.callee)
                 if (isNull(method)) return
 
                 checkNumericBound(node, method)
@@ -62,7 +62,7 @@ const Eslint = {
             }
 
             const exitCall = (node: CallNode): void => {
-                const method = methodNameOf(node.callee)
+                const method = getMethodName(node.callee)
                 if (isNull(method)) return
                 if (!isComparingMethod(method)) return
 

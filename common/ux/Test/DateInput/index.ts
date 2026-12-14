@@ -1,1 +1,2 @@
-export { DateAccessor, DateInput } from './DateInput'
+export { DateInput } from './DateInput'
+export { DateInputAccessor } from './DateInput.accessor'

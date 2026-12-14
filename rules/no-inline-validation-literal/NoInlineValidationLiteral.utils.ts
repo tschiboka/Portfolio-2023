@@ -12,7 +12,7 @@ import type { Nullable, Optional } from '../../common/utils/Generics/Generics.ty
  * Reads the method a call is made on — `min` from `yup.string().min(8)` — or `null` where the
  * callee is no named member. A computed key cannot be read, so it is left alone.
  */
-export const methodNameOf = (callee: CalleeLike): Nullable<string> => {
+export const getMethodName = (callee: CalleeLike): Nullable<string> => {
     if (callee.type !== 'MemberExpression') return null
     if (callee.computed === true) return null
     if (callee.property?.type !== 'Identifier') return null
@@ -54,7 +54,7 @@ export const isRegexLiteral = (value: Optional<ValueNode>): boolean =>
     value?.type === 'Literal' && (isDefined(value.regex) || isInstanceOf(value.value, RegExp))
 
 /** Reads the number a value writes out, or `null` where it writes none. */
-export const numberValueOf = (value: Optional<ValueNode>): Nullable<number> =>
+export const getNumberValue = (value: Optional<ValueNode>): Nullable<number> =>
     isNumberLiteral(value) ? Number(value?.value) : null
 
 /**
@@ -66,7 +66,7 @@ export const numberValueOf = (value: Optional<ValueNode>): Nullable<number> =>
  * isIdentityBound('max', argumentOf('max(1)')) // false
  */
 export const isIdentityBound = (method: string, value: Optional<ValueNode>): boolean => {
-    const bound = numberValueOf(value)
+    const bound = getNumberValue(value)
 
     return method === 'min' && isDefined(bound) && IdentityBounds.includes(bound)
 }

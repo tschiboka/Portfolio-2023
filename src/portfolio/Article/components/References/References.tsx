@@ -4,6 +4,13 @@ import { Regexp } from '@common-utils'
 import type { ReferencesProps } from './References.types'
 import './References.scss'
 
+/**
+ * The list of sources an article cites, drawn where it ends.
+ *
+ * @param props - the references the article gives.
+ * @example
+ * <References references={references} />
+ */
 export const References = ({ references }: ReferencesProps) => {
     if (references && references.length)
         return (

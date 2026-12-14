@@ -20,6 +20,13 @@ type FigureProps = {
     size?: FigureSize
 }
 
+/**
+ * The article's illustration: caption, optional reference, and a zoom overlay when allowed.
+ *
+ * @param props - the image and its alt text, with the caption, reference and size to show it at.
+ * @example
+ * <Figure image={src} alt="The studio" caption="Where it started" />
+ */
 export const Figure = ({
     image,
     className,

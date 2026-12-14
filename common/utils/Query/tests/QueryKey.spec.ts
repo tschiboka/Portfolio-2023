@@ -1,4 +1,5 @@
-import { CacheKeyBuilder, QueryKey } from '..'
+import { Query } from '..'
+import { CacheKeyBuilder } from '../CacheKeyBuilder'
 import type { Key } from '@common-utils'
 
 describe('CacheKeyBuilder', () => {
@@ -179,21 +180,21 @@ describe('QueryKey', () => {
                 WordFrequencies: 'word-frequencies',
             }),
         )('should expose %s as ["%s"]', (property, baseKey) => {
-            const builder = QueryKey[property as Key<typeof QueryKey>]
+            const builder = Query.QueryKey[property as Key<typeof Query.QueryKey>]
             expect(builder).toBeInstanceOf(CacheKeyBuilder)
             expect(builder.build()).toEqual([baseKey])
         }))
 
     describe('getter freshness', () => {
         it('should return a new builder instance on every access', () => {
-            const a = QueryKey.AppSettings
-            const b = QueryKey.AppSettings
+            const a = Query.QueryKey.AppSettings
+            const b = Query.QueryKey.AppSettings
             expect(a).not.toBe(b)
         })
 
         it('should not affect the next access when chaining on one', () => {
-            const withId = QueryKey.Level.byId('fire')
-            const fresh = QueryKey.Level
+            const withId = Query.QueryKey.Level.byId('fire')
+            const fresh = Query.QueryKey.Level
 
             expect(withId.build()).toEqual(['level', 'fire'])
             expect(fresh.build()).toEqual(['level'])
@@ -202,30 +203,36 @@ describe('QueryKey', () => {
 
     describe('real-world usage patterns', () => {
         it('should build a simple key', () =>
-            expect(QueryKey.AppSettings.build()).toEqual(['app-settings']))
+            expect(Query.QueryKey.AppSettings.build()).toEqual(['app-settings']))
 
         it('should build a key with byId from a string', () =>
-            expect(QueryKey.Level.byId('forest').build()).toEqual(['level', 'forest']))
+            expect(Query.QueryKey.Level.byId('forest').build()).toEqual(['level', 'forest']))
 
         it('should build a key with byId from a number', () =>
-            expect(QueryKey.Level.byId(3).build()).toEqual(['level', 3]))
+            expect(Query.QueryKey.Level.byId(3).build()).toEqual(['level', 3]))
 
         it('should omit the id when byId is undefined', () =>
-            expect(QueryKey.RehydrateSession.byId(undefined).build()).toEqual([
+            expect(Query.QueryKey.RehydrateSession.byId(undefined).build()).toEqual([
                 'rehydrate-session',
             ]))
 
         it('should build a key with a feature', () =>
-            expect(QueryKey.Categories.feature('tree').build()).toEqual(['categories', 'tree']))
+            expect(Query.QueryKey.Categories.feature('tree').build()).toEqual([
+                'categories',
+                'tree',
+            ]))
 
         it('should build a key with byFilters', () => {
             const filters = { difficulty: 'hard' }
-            expect(QueryKey.LevelNames.byFilters(filters).build()).toEqual(['level-names', filters])
+            expect(Query.QueryKey.LevelNames.byFilters(filters).build()).toEqual([
+                'level-names',
+                filters,
+            ])
         })
 
         it('should build a key with feature + byId + byFilters', () => {
             const filters = { includeArchived: true }
-            const result = QueryKey.WordFrequencies.feature('search')
+            const result = Query.QueryKey.WordFrequencies.feature('search')
                 .byId(42)
                 .byFilters(filters)
                 .build()
@@ -233,8 +240,8 @@ describe('QueryKey', () => {
         })
 
         it('should match a partial key as the invalidation pattern', () => {
-            const allLevels = QueryKey.Level.build()
-            const specificLevel = QueryKey.Level.byId('fire').build()
+            const allLevels = Query.QueryKey.Level.build()
+            const specificLevel = Query.QueryKey.Level.byId('fire').build()
 
             expect(specificLevel[0]).toBe(allLevels[0])
             expect(specificLevel.length).toBeGreaterThan(allLevels.length)

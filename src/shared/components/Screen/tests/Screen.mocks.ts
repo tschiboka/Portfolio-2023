@@ -10,7 +10,9 @@ const defaultSessionContext: SessionContextValues = {
     session: undefined,
     isAuthLoading: false,
     isAuthenticated: false,
+    hasEnded: false,
     setSession: vi.fn(),
+    endSession: vi.fn(),
 }
 
 const defaultQueryOptions: DefaultOptions = {

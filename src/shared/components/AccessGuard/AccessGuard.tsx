@@ -5,6 +5,15 @@ import { AccessGuardProps } from './AccessGuard.types'
 import { AccessGuardUtils } from './AccessGuard.utils'
 import { HiddenRenderer, DisabledRenderer, SoftDisabledRenderer, TooltipRenderer } from './utils'
 
+/**
+ * Wraps its children so a guard decides what they become: shown, hidden, disabled, or explained.
+ *
+ * @param props - the children, and the guards that decide their fate.
+ * @example
+ * <AccessGuard guards={[{ when: { type: 'capability', capabilities: ['admin'] }, then: { mode: 'hidden' } }]}>
+ *     <DeleteButton />
+ * </AccessGuard>
+ */
 export const AccessGuard = ({ children, guards }: AccessGuardProps) => {
     const access = AccessGuardHooks.useAccess()
     const activeModeConfig = AccessGuardUtils.resolveGuards(guards, access)

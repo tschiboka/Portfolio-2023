@@ -11,6 +11,13 @@ type LetterWheelProps = {
     inputLetters: string
 }
 
+/**
+ * The wheel of letters the player drags across to spell a word.
+ *
+ * @param props - the letters to lay out around it.
+ * @example
+ * <LetterWheel inputLetters="TRAINED" />
+ */
 export const LetterWheel = ({ inputLetters }: LetterWheelProps) => {
     const containerRef = useRef<HTMLDivElement>(null)
     const wheelRef = useRef<HTMLDivElement>(null)

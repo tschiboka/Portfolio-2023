@@ -5,29 +5,29 @@ import { TableUrlPersistenceTestUtils } from './TableUrlPersistence.spec.utils'
 import { TableUrlPersistenceHooks } from '../TableUrlPersistence.hooks'
 import type { Filters } from './TableUrlPersistence.spec.types'
 
-const { defaultPaging, defaultSort, filterDefs, makeFilterState, nextState } =
+const { defaultPaging, defaultSort, filterDefs, makeFilterState, buildNextState } =
     TableUrlPersistenceMocks
-const { setup } = TableUrlPersistenceTestUtils
+const { buildSetup } = TableUrlPersistenceTestUtils
 
 describe('useTableUrlPersistence', () => {
     describe('enabled', () => {
         it('should be off inside a router when config is omitted (opt-in)', () => {
-            const { result } = setup({ config: undefined })
+            const { result } = buildSetup({ config: undefined })
             expect(result.current.enabled).toBe(false)
         })
 
         it('should be on inside a router when config is declared (even empty)', () => {
-            const { result } = setup({ config: {} })
+            const { result } = buildSetup({ config: {} })
             expect(result.current.enabled).toBe(true)
         })
 
         it('should be true inside a router when config.enabled is true', () => {
-            const { result } = setup({ config: { enabled: true } })
+            const { result } = buildSetup({ config: { enabled: true } })
             expect(result.current.enabled).toBe(true)
         })
 
         it('should be false when config.enabled is false', () => {
-            const { result } = setup({ config: { enabled: false } })
+            const { result } = buildSetup({ config: { enabled: false } })
             expect(result.current.enabled).toBe(false)
         })
     })
@@ -58,7 +58,7 @@ describe('useTableUrlPersistence', () => {
         it('should read filters, sort, and paging from the URL', () => {
             const url =
                 '/?search=ada&min=5&active=true&sortBy=name&dir=desc&pageNumber=3&pageSize=25'
-            const { result } = setup({ initialEntries: [url], config: {} })
+            const { result } = buildSetup({ initialEntries: [url], config: {} })
             expect(result.current.state).toEqual({
                 filters: { search: 'ada', min: 5, active: true },
                 sorting: { column: 'name', direction: 'desc' },
@@ -67,7 +67,7 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should fall back to defaults for missing sort and paging params', () => {
-            const { result } = setup({ initialEntries: ['/'], config: {} })
+            const { result } = buildSetup({ initialEntries: ['/'], config: {} })
             expect(result.current.state).toEqual({
                 filters: makeFilterState(),
                 sorting: defaultSort,
@@ -76,7 +76,7 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should fall back to default paging for non-numeric page/pageSize', () => {
-            const { result } = setup({
+            const { result } = buildSetup({
                 initialEntries: ['/?pageNumber=abc&pageSize=xyz'],
                 config: {},
             })
@@ -84,19 +84,19 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should decode filters through the per-type codec', () => {
-            const { result } = setup({ initialEntries: ['/?active=true'], config: {} })
+            const { result } = buildSetup({ initialEntries: ['/?active=true'], config: {} })
             expect(result.current.state?.filters.active).toBe(true)
         })
 
         it('should omit empty/missing filters', () => {
-            const { result } = setup({ initialEntries: ['/?search='] })
+            const { result } = buildSetup({ initialEntries: ['/?search='] })
             expect(result.current.state?.filters.search).toBeUndefined()
         })
 
         it('should read namespaced params when a namespace is configured', () => {
             const url =
                 '/?ns.search=ada&ns.pageNumber=2&ns.sortBy=created&ns.dir=asc&ns.pageSize=50'
-            const { result } = setup({ initialEntries: [url], config: { namespace: 'ns' } })
+            const { result } = buildSetup({ initialEntries: [url], config: { namespace: 'ns' } })
             expect(result.current.state).toEqual({
                 filters: { search: 'ada', min: undefined, active: false },
                 sorting: { column: 'created', direction: 'asc' },
@@ -105,7 +105,7 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should return empty filters when no filter definitions are given', () => {
-            const { result } = setup({
+            const { result } = buildSetup({
                 filters: undefined,
                 initialEntries: ['/?sortBy=name&pageNumber=4'],
                 config: {},
@@ -118,10 +118,10 @@ describe('useTableUrlPersistence', () => {
 
     describe('persist', () => {
         it('should write filters, sort, and paging to the URL', () => {
-            const { result, search } = setup({})
+            const { result, search } = buildSetup({})
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         filters: makeFilterState('ada', 5, true),
                         sorting: { column: 'name', direction: 'desc' },
                         pagination: { pageNumber: 3, pageSize: 25 },
@@ -138,10 +138,10 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should omit empty filter values and sortBy when there is no column', () => {
-            const { result, search } = setup({})
+            const { result, search } = buildSetup({})
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         filters: makeFilterState(),
                         sorting: { column: '', direction: 'asc' },
                     }),
@@ -154,10 +154,10 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should remove previously-set keys when a value resets to empty', () => {
-            const { result, search } = setup({ initialEntries: ['/?search=ada&min=5'] })
+            const { result, search } = buildSetup({ initialEntries: ['/?search=ada&min=5'] })
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         filters: makeFilterState('', undefined, false),
                     }),
                 ),
@@ -167,10 +167,10 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should remove sortBy when sorting column resets to empty', () => {
-            const { result, search } = setup({ initialEntries: ['/?sortBy=name'] })
+            const { result, search } = buildSetup({ initialEntries: ['/?sortBy=name'] })
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         sorting: { column: '', direction: 'asc' },
                     }),
                 ),
@@ -179,10 +179,10 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should merge unrelated existing params instead of dropping them', () => {
-            const { result, search } = setup({ initialEntries: ['/?tab=recent'] })
+            const { result, search } = buildSetup({ initialEntries: ['/?tab=recent'] })
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         filters: makeFilterState('ada', undefined, false),
                         pagination: { pageNumber: 2, pageSize: 10 },
                     }),
@@ -194,10 +194,10 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should apply a namespace to written keys and omits defaults', () => {
-            const { result, search } = setup({ config: { namespace: 'ns' } })
+            const { result, search } = buildSetup({ config: { namespace: 'ns' } })
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         filters: makeFilterState('ada', undefined, false),
                     }),
                 ),
@@ -211,13 +211,13 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should omit values equal to the defaults and keeps only differences', () => {
-            const { result, search } = setup({
+            const { result, search } = buildSetup({
                 config: {},
                 sort: defaultSort,
                 paging: defaultPaging,
             })
             // Everything at default → clean URL (no sort/paging params).
-            act(() => result.current.persist(nextState({})))
+            act(() => result.current.persist(buildNextState({})))
             expect(search.current).not.toContain('sortBy=')
             expect(search.current).not.toContain('dir=')
             expect(search.current).not.toContain('pageNumber=')
@@ -226,7 +226,7 @@ describe('useTableUrlPersistence', () => {
             // Only the differing values are written.
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         sorting: { column: 'name', direction: 'asc' },
                         pagination: { pageNumber: 3, pageSize: 10 },
                     }),
@@ -239,17 +239,17 @@ describe('useTableUrlPersistence', () => {
         })
 
         it('should replace the current entry when replace is the default', () => {
-            const { result, search } = setup({})
+            const { result, search } = buildSetup({})
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         filters: makeFilterState('one', undefined, false),
                     }),
                 ),
             )
             act(() =>
                 result.current.persist(
-                    nextState({
+                    buildNextState({
                         filters: makeFilterState('two', undefined, false),
                     }),
                 ),

@@ -1,15 +1,18 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { isEmpty } from '@common-utils'
-import { WordConstants } from '@projects/WordDuelArena/common'
+import { SolutionBoardConstants } from './SolutionBoard.constants'
+import { SolutionBoardColumn } from './components'
 import { SolutionBoardUtils } from './SolutionBoard.utils'
-import { SolvedSolutionWord, UnsolvedSolutionWord } from './components'
 import { SessionHooks } from '../../Session.hooks'
-import { PlayableLevelWord } from '../../Session.types'
 import './SolutionBoard.styles.css'
 
-const MAX_WORDS_PER_COLUMN = WordConstants.maxWordsPerLevel / 2
-
+/**
+ * The level's target words, masked until solved, in two columns sized to fit the board.
+ *
+ * @example
+ * <SolutionBoard />
+ */
 export const SolutionBoard = () => {
     const { level } = SessionHooks.useContext().sessionState || {}
     const words = level ? level.targetWords : []
@@ -33,10 +36,11 @@ export const SolutionBoard = () => {
     }, [])
 
     const flatWords = words.flat()
+    const maxWordsPerColumn = SolutionBoardConstants.maxWordsPerColumn
     // eslint-disable-next-line react-hooks/exhaustive-deps -- columns is derived from words on every render; the container sizes are the real inputs
     const columns = {
-        column1: flatWords.filter((_, index) => index < MAX_WORDS_PER_COLUMN),
-        column2: flatWords.filter((_, index) => index >= MAX_WORDS_PER_COLUMN),
+        column1: flatWords.filter((_, index) => index < maxWordsPerColumn),
+        column2: flatWords.filter((_, index) => index >= maxWordsPerColumn),
     }
 
     const columnConfig = useMemo(
@@ -61,33 +65,3 @@ export const SolutionBoard = () => {
         </div>
     )
 }
-
-type SolutionBoardColumnProps = {
-    playableWords: PlayableLevelWord[]
-    width: number
-    letterSize: number
-}
-
-const SolutionBoardColumn = ({
-    playableWords = [],
-    width,
-    letterSize,
-}: SolutionBoardColumnProps) => (
-    <div className="column" style={{ flexBasis: `${width}%` }}>
-        {playableWords.map((playableWord, index) =>
-            playableWord.status === 'UNSOLVED' ? (
-                <UnsolvedSolutionWord
-                    key={playableWord.mask + index}
-                    playableWord={playableWord}
-                    letterSize={letterSize}
-                />
-            ) : (
-                <SolvedSolutionWord
-                    key={playableWord.word + index}
-                    playableWord={playableWord}
-                    letterSize={letterSize}
-                />
-            ),
-        )}
-    </div>
-)

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { Functions, noop } from '..'
+import { Functions } from '..'
 
 describe('Functions.noop', () => {
     it('should return undefined', () => expect(Functions.noop()).toBeUndefined())
@@ -10,7 +10,7 @@ describe('Functions.noop', () => {
     })
 
     it('should be assignable to typed void callbacks', () => {
-        const handler: (pageNumber: number) => void = noop
+        const handler: (pageNumber: number) => void = Functions.noop
         expect(handler(3)).toBeUndefined()
     })
 })

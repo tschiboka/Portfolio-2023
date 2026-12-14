@@ -1,4 +1,4 @@
-﻿import { ApiResponder, DateTime } from '@common-utils'
+﻿import { Server, DateTime } from '@common-utils'
 import { VisitRepository } from './Visit.repository'
 import { VisitSchema } from './Visit.schema'
 import { BreakdownModel } from '../Breakdown'
@@ -26,7 +26,7 @@ export const VisitService = {
     /** Records a visit and upserts the daily aggregate for fast breakdown queries. */
     create: async (input: VisitInput): Promise<PostVisitResponse> => {
         const { error } = VisitSchema.validate(input)
-        if (error) throw ApiResponder.badRequest(error)
+        if (error) throw Server.ApiResponder.badRequest(error)
 
         const visit = VisitRepository.create(input)
         await VisitRepository.save(visit)

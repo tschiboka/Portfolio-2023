@@ -1,12 +1,16 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Pill, Section, Table } from '@common-ux'
 import { TablesMocks } from '../Tables.mocks'
 import { TablesConfig } from '../Tables.config'
 import { TablesCode } from '../Tables.code'
 import type { Row } from '../Tables.types'
 
-const { rows } = TablesMocks
-const { renderStatus } = TablesConfig
-
+/**
+ * The table story for its fundamentals: rows, columns and cells.
+ *
+ * @example
+ * <Fundamentals />
+ */
 export const Fundamentals = () => (
     <>
         <Heading as="h2" id="fundamentals">
@@ -25,7 +29,7 @@ export const Fundamentals = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table without a visible title"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -82,7 +86,7 @@ export const Fundamentals = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Basic table"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -103,7 +107,7 @@ export const Fundamentals = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table with a description"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -124,7 +128,7 @@ export const Fundamentals = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table with description and download"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -137,7 +141,8 @@ export const Fundamentals = () => (
                 title="Description with Download"
             >
                 <Table.Header>
-                    Showing <strong>{rows.length}</strong> rows — click the download icon to export.
+                    Showing <strong>{TablesMocks.rows.length}</strong> rows — click the download
+                    icon to export.
                 </Table.Header>
             </Table>
             <Code language="tsx" content={TablesCode.Fundamentals.descriptionWithDownload} />
@@ -151,7 +156,7 @@ export const Fundamentals = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table with info button"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
@@ -173,11 +178,11 @@ export const Fundamentals = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table with legend"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value' },
-                    { header: 'Status', accessor: 'status', cell: renderStatus },
+                    { header: 'Status', accessor: 'status', cell: TablesConfig.renderStatus },
                 ]}
                 title="Legend"
             >

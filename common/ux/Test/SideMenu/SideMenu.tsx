@@ -1,31 +1,13 @@
 import { render, screen } from '@testing-library/react'
-import { Accessor } from '../Accessor'
+import { SideMenuAccessor } from './SideMenu.accessor'
 import { SideMenu as SideMenuComponent } from '../../SideMenu'
 import type { SideMenuProps } from '../../SideMenu'
 
-class SideMenuAccessor extends Accessor {
-    get Get() {
-        return {
-            ...super.Get,
-            items: () => this.element.querySelectorAll('.SideMenu__item'),
-            item: (title: string) => this.scope.getByTitle(title),
-            badge: () => this.element.querySelector('.SideMenu__badge'),
-            badges: () => this.element.querySelectorAll('.SideMenu__badge'),
-            closeButton: () => this.scope.getByTitle('Close Menu'),
-            highlighted: () => this.element.querySelector('.SideMenu__item--highlighted'),
-        }
-    }
-
-    get Do() {
-        return {
-            ...super.Do,
-            clickItem: async (title: string) => await Accessor.user.click(this.Get.item(title)),
-            close: async () => await Accessor.user.click(this.Get.closeButton()),
-        }
-    }
-}
-
-// Set is static (renders the component), Get/Do are instance-level (require a rendered element)
+/**
+ * The side menu a story opens, and the items it lists.
+ *
+ * @param label - the menu's accessible name, where it has one.
+ */
 export const SideMenu = Object.assign(
     (label?: string): SideMenuAccessor => {
         const element = label

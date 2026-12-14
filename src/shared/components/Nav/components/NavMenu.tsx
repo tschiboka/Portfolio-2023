@@ -6,6 +6,13 @@ import { NavUtils } from '../Nav.utils'
 import { AccessGuard } from '../../AccessGuard'
 import type { NavMenuProps } from './NavMenu.types'
 
+/**
+ * The desktop menu: one list of guarded items, plus the toggle that opens a submenu in place.
+ *
+ * @param props - the items, the current page, and the handlers the menu forwards.
+ * @example
+ * <NavMenu items={items} pageName="Home" onItemClick={handleClick} />
+ */
 export const NavMenu = ({
     items,
     pageName,

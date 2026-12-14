@@ -2,7 +2,7 @@ import { DefaultExportName, ErrorMessage } from './NoDefaultExport.constants.js'
 import { isString } from '../../common/utils/Predicate/Predicate.js'
 import type { Rule } from 'eslint'
 
-const nameOf = (exported: { name?: unknown; value?: unknown }): string =>
+const getName = (exported: { name?: unknown; value?: unknown }): string =>
     isString(exported.name) ? exported.name : isString(exported.value) ? exported.value : ''
 
 const Eslint = {
@@ -18,7 +18,7 @@ const Eslint = {
                 ExportDefaultDeclaration: report,
                 ExportNamedDeclaration(node) {
                     const namesDefault = node.specifiers.some(
-                        ({ exported }) => nameOf(exported) === DefaultExportName,
+                        ({ exported }) => getName(exported) === DefaultExportName,
                     )
                     if (namesDefault) report(node)
                 },

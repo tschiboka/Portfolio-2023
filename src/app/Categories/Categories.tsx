@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Form, Heading, LoadingIndicator, Main, Paragraph, Table } from '@common-ux'
-import { ClientMessage, errorMessage } from '@common-utils'
+import { ClientMessage, Query } from '@common-utils'
 import { Screen } from '@shared-components/Screen/Screen'
 import { CategoriesColumns } from './Categories.columns'
 import { CategoriesConstants } from './Categories.constants'
@@ -18,6 +18,13 @@ import './Categories.styles.scss'
 
 type CategoriesProps = { path: string }
 
+/**
+ * The categories screen: the tree, and the form that adds to it.
+ *
+ * @param props - the page's path, which the screen shell takes.
+ * @example
+ * <Categories path="/categories" />
+ */
 export const Categories = ({ path }: CategoriesProps) => {
     const [showParentInput, setShowParentInput] = useState(false)
     const { data: categories, ...categoriesGetRequest } = CategoriesQueries.useGet()
@@ -137,7 +144,7 @@ export const Categories = ({ path }: CategoriesProps) => {
                         <LoadingIndicator show={categoryPostRequest.isPending} />
                         {categoryPostRequest.error && (
                             <Form.SubmitErrorMessage
-                                text={errorMessage(
+                                text={Query.getErrorMessage(
                                     categoryPostRequest.error,
                                     ClientMessage.Failure.Create('category'),
                                 )}
@@ -145,7 +152,7 @@ export const Categories = ({ path }: CategoriesProps) => {
                         )}
                         {categoriesGetRequest.error && (
                             <Form.SubmitErrorMessage
-                                text={errorMessage(
+                                text={Query.getErrorMessage(
                                     categoriesGetRequest.error,
                                     ClientMessage.Failure.Fetch('categories'),
                                 )}

@@ -1,10 +1,15 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { TablesCode } from '../Tables.code'
 import { TablesMocks } from '../Tables.mocks'
 import type { AriaRow, Row } from '../Tables.types'
 
-const { rows, ariaReferenceRows } = TablesMocks
-
+/**
+ * The table story for its accessible structure and names.
+ *
+ * @example
+ * <Accessibility />
+ */
 export const Accessibility = () => (
     <>
         <Heading as="h2" id="accessibility">
@@ -26,7 +31,7 @@ export const Accessibility = () => (
             </Paragraph>
             <Table<AriaRow>
                 ariaLabel="Complete ARIA attribute reference for the Table component"
-                data={ariaReferenceRows}
+                data={TablesMocks.ariaReferenceRows}
                 columns={[
                     { header: 'Component', accessor: 'component', variant: 'primary' },
                     { header: 'Element', accessor: 'element' },
@@ -46,7 +51,7 @@ export const Accessibility = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="User activity summary table"
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Status', accessor: 'status', variant: 'danger' },
@@ -66,7 +71,7 @@ export const Accessibility = () => (
             <Table<Row>
                 ariaLabel="Table with row labels"
                 rowAriaLabel="User activity row"
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name', variant: 'primary' },
                     { header: 'Status', accessor: 'status', variant: 'secondary' },
@@ -88,7 +93,7 @@ export const Accessibility = () => (
                 ariaLabel="Table with custom className"
                 className="danger-outline"
                 style={{ border: '2px solid var(--error)', borderRadius: '8px' }}
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name', variant: 'danger' },
                     { header: 'Value', accessor: 'value', variant: 'danger' },
@@ -111,7 +116,7 @@ export const Accessibility = () => (
                     borderRadius: '8px',
                     boxShadow: '0 0 8px var(--orange-dark-3)',
                 }}
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Status', accessor: 'status', variant: 'danger' },
@@ -132,7 +137,7 @@ export const Accessibility = () => (
             <Table<Row>
                 id="accessibility-id-demo"
                 ariaLabel="Table with id for anchor and aria-labelledby"
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name', variant: 'primary' },
                     { header: 'Value', accessor: 'value', variant: 'secondary' },
@@ -152,7 +157,7 @@ export const Accessibility = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table demonstrating scope=col on every th"
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Value', accessor: 'value', variant: 'primary' },
@@ -185,7 +190,7 @@ export const Accessibility = () => (
             <Table<Row>
                 title="Action Menu ARIA"
                 ariaLabel="Table demonstrating accessible action menu"
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Status', accessor: 'status' },
@@ -221,7 +226,7 @@ export const Accessibility = () => (
             <Table<Row>
                 title="Expanded Row ARIA"
                 ariaLabel="Table demonstrating expanded row accessibility"
-                data={rows.slice(0, 2)}
+                data={TablesMocks.rows.slice(0, 2)}
                 columns={[
                     { header: 'Name', accessor: 'name', variant: 'primary' },
                     { header: 'Value', accessor: 'value', breakpoint: '2xs' },

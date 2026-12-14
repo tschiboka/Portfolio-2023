@@ -21,6 +21,16 @@ type ArticleProps = {
     hasContentNavigator?: boolean
 }
 
+/**
+ * The shell every article renders inside: its title, its menu, its timestamp, and the likes and
+ * references beneath it.
+ *
+ * @param props - the page, the title, and the body it wraps.
+ * @example
+ * <Article pageName="Git Cheat Sheet" path={path} title="Git Cheat Sheet">
+ *     <Paragraph>The commands worth keeping to hand.</Paragraph>
+ * </Article>
+ */
 export const Article = ({
     pageName,
     path,

@@ -1,6 +1,7 @@
 ﻿import express from 'express'
-import { ApiResponder } from '@common-utils'
+import { Server } from '@common-utils'
 import { SettingsService } from './Settings.service'
+import { AuthMiddleware } from '../Auth'
 import type {
     GetSettingsReq,
     GetSettingsRes,
@@ -8,17 +9,19 @@ import type {
     PostSettingsRes,
 } from './Settings.types'
 
-const router = express.Router()
-
-// GET /api/settings - retrieve the current settings.
-router.get('/', async (req: GetSettingsReq, res: GetSettingsRes) => {
-    const settings = await SettingsService.get()
-    ApiResponder.ok(res, { settings })
-})
-// POST /api/settings - create or update the settings.
-router.post('/', async (req: PostSettingsReq, res: PostSettingsRes) => {
-    const settings = await SettingsService.create(req.body)
-    ApiResponder.created(res, { settings })
-})
-
-export { router as SettingsRouter }
+export const SettingsRouter = express
+    .Router()
+    // The current settings.
+    .get('/', async (req: GetSettingsReq, res: GetSettingsRes) => {
+        const settings = await SettingsService.get()
+        Server.ApiResponder.ok(res, { settings })
+    })
+    // Creates or updates them.
+    .post(
+        '/',
+        [AuthMiddleware.authenticate, AuthMiddleware.authorise],
+        async (req: PostSettingsReq, res: PostSettingsRes) => {
+            const settings = await SettingsService.create(req.body)
+            Server.ApiResponder.created(res, { settings })
+        },
+    )

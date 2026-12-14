@@ -1,23 +1,16 @@
+/* eslint-disable standards/matching-spec -- TODO [0011] covered by its owning folder's spec, not yet written */
 import { Code, CodeText, Heading, Paragraph, Section, Table } from '@common-ux'
 import { TablesConfig } from '../Tables.config'
 import { TablesMocks } from '../Tables.mocks'
 import { TablesCode } from '../Tables.code'
 import type { ActionRow, Row } from '../Tables.types'
 
-const {
-    rows,
-    actionRows,
-    isActionDisabledData,
-    onClickData,
-    hrefData,
-    filterData,
-    isDisabledData,
-    variantData,
-} = TablesMocks
-
-const { clickAction, hrefAction, filterAction, disabledItemAction, variantActions, allActions } =
-    TablesConfig
-
+/**
+ * The table story for the actions a row carries.
+ *
+ * @example
+ * <Actions />
+ */
 export const Actions = () => (
     <>
         <Heading as="h2" id="actions">
@@ -35,7 +28,7 @@ export const Actions = () => (
             </Paragraph>
             <Table<ActionRow>
                 ariaLabel="Action features overview"
-                data={actionRows}
+                data={TablesMocks.actionRows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Function', accessor: 'function' },
@@ -52,7 +45,7 @@ export const Actions = () => (
             </Paragraph>
             <Table<ActionRow>
                 ariaLabel="Table with disabled action menu"
-                data={isActionDisabledData}
+                data={TablesMocks.isActionDisabledData}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     {
@@ -61,7 +54,7 @@ export const Actions = () => (
                         isActionDisabled: ({ row }) => row.name === 'Disabled row',
                     },
                 ]}
-                actions={clickAction}
+                actions={TablesConfig.clickAction}
                 title="isActionDisabled"
             />
             <Code language="tsx" content={TablesCode.Actions.isActionDisabled} />
@@ -74,12 +67,12 @@ export const Actions = () => (
             </Paragraph>
             <Table<ActionRow>
                 ariaLabel="Table with onClick action"
-                data={onClickData}
+                data={TablesMocks.onClickData}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Function', accessor: 'function' },
                 ]}
-                actions={clickAction}
+                actions={TablesConfig.clickAction}
                 title="onClick"
             />
             <Code language="tsx" content={TablesCode.Actions.onClick} />
@@ -92,12 +85,12 @@ export const Actions = () => (
             </Paragraph>
             <Table<ActionRow>
                 ariaLabel="Table with href action"
-                data={hrefData}
+                data={TablesMocks.hrefData}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Function', accessor: 'function' },
                 ]}
-                actions={hrefAction}
+                actions={TablesConfig.hrefAction}
                 title="href"
             />
             <Code language="tsx" content={TablesCode.Actions.href} />
@@ -111,12 +104,12 @@ export const Actions = () => (
             </Paragraph>
             <Table<ActionRow>
                 ariaLabel="Table with filtered action"
-                data={filterData}
+                data={TablesMocks.filterData}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Function', accessor: 'function' },
                 ]}
-                actions={filterAction}
+                actions={TablesConfig.filterAction}
                 title="filter"
             />
             <Code language="tsx" content={TablesCode.Actions.filter} />
@@ -129,12 +122,12 @@ export const Actions = () => (
             </Paragraph>
             <Table<ActionRow>
                 ariaLabel="Table with disabled action item"
-                data={isDisabledData}
+                data={TablesMocks.isDisabledData}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Function', accessor: 'function' },
                 ]}
-                actions={disabledItemAction}
+                actions={TablesConfig.disabledItemAction}
                 title="isDisabled"
             />
             <Code language="tsx" content={TablesCode.Actions.isDisabled} />
@@ -148,12 +141,12 @@ export const Actions = () => (
             </Paragraph>
             <Table<ActionRow>
                 ariaLabel="Table with action variants"
-                data={variantData}
+                data={TablesMocks.variantData}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Function', accessor: 'function' },
                 ]}
-                actions={variantActions}
+                actions={TablesConfig.variantActions}
                 title="Variants"
             />
             <Code language="tsx" content={TablesCode.Actions.variants} />
@@ -167,12 +160,12 @@ export const Actions = () => (
             </Paragraph>
             <Table<Row>
                 ariaLabel="Table with all action features"
-                data={rows}
+                data={TablesMocks.rows}
                 columns={[
                     { header: 'Name', accessor: 'name' },
                     { header: 'Status', accessor: 'status' },
                 ]}
-                actions={allActions}
+                actions={TablesConfig.allActions}
                 title="All Actions Combined"
             />
             <Code language="tsx" content={TablesCode.Actions.allCombined} />

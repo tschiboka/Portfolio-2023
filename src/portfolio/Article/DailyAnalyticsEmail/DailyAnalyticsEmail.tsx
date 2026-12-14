@@ -12,6 +12,13 @@ type DailyAnalyticsEmailProps = {
     path: string
 }
 
+/**
+ * The scheduled analytics pipeline article: gathering figures and emailing them on a timetable.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <DailyAnalyticsEmail pageName="Building a Scheduled Analytics Pipeline" path={path} />
+ */
 export const DailyAnalyticsEmail = ({ pageName, path }: DailyAnalyticsEmailProps) => {
     const references = getReferenceList(path)
     return (

@@ -13,6 +13,13 @@ type ZIndexLayersProps = {
     path: string
 }
 
+/**
+ * De-scrambling z-index: layering a page by named depth rather than by guesswork.
+ *
+ * @param props - the page's name and path, which the article shell takes.
+ * @example
+ * <ZIndexLayers pageName="De-scrambling z-index" path={path} />
+ */
 export const ZIndexLayers = ({ pageName, path }: ZIndexLayersProps) => {
     const references = getReferenceList(path)
     return (

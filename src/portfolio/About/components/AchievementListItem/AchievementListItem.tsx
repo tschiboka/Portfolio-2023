@@ -10,6 +10,13 @@ type AchievementListItemProps = {
     achievement: Achievement
 }
 
+/**
+ * One achievement, its certificate opening in the overlay where it has one.
+ *
+ * @param props - the achievement to show.
+ * @example
+ * <AchievementListItem achievement={achievement} />
+ */
 export const AchievementListItem = ({ achievement }: AchievementListItemProps) => {
     const { setOverlayVisible, setOverlayContent, setMainMenuVisible, setSubMenuVisible } =
         AppHooks.useContext()

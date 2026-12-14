@@ -6,6 +6,12 @@ import { Modal, Navigation } from '@projects/WordDuelArena/common'
 import { ModalAction } from '@projects/WordDuelArena/common/components/Modal/Modal.types'
 import './InvitationModal.styles.css'
 
+/**
+ * The invitation dialog: the link that carries a new session, and the way into it.
+ *
+ * @example
+ * <InvitationModal />
+ */
 export const InvitationModal = () => {
     const navigate = useNavigate()
     const sessionIdRef = useRef(nanoid())

@@ -3,8 +3,14 @@ import { DateTime, Functions, Regexp } from '@common-utils'
 import type { Nullable } from '@common-utils'
 import type { GetVersionResponse } from '../../types'
 
+/** How often the deployed version is asked for, in minutes. */
 const POLL_INTERVAL_MINUTES = 10
 
+/**
+ * Polls for the deployed version, and says whether this page is running an older build.
+ *
+ * @returns whether it is stale, the build it read, when it last checked, and the way to check again.
+ */
 const useVersionCheck = () => {
     const [isStale, setIsStale] = useState(false)
     const [build, setBuild] = useState<Nullable<GetVersionResponse>>(null)

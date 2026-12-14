@@ -1,5 +1,5 @@
 ﻿import mongoose from 'mongoose'
-import { ApiResponder, ApiTransformers, isValidObjectId } from '@common-utils'
+import { Transformer, Server, isValidObjectId } from '@common-utils'
 import { RoutinesRepository } from './Routines.repository'
 import { RoutinesPermissions } from './Routines.permissions'
 import { RoutinesSchema } from './Routines.schema'
@@ -16,7 +16,7 @@ export const RoutinesService = {
     /** Lists the requesting user's own routines plus any system routines. */
     listVisibleTo: async (user: CurrentUser): Promise<GymRoutineResource[]> => {
         const routines = await RoutinesRepository.findVisibleTo(user._id)
-        return routines.map(ApiTransformers.toApiResource<GymRoutineResource>)
+        return routines.map(Transformer.Api.toApiResource<GymRoutineResource>)
     },
     /** Creates a user-owned routine from validated input. */
     create: async (
@@ -28,7 +28,7 @@ export const RoutinesService = {
             source: 'user',
             ownerId: user._id.toString(),
         })
-        if (result.error) throw ApiResponder.badRequest(result.error)
+        if (result.error) throw Server.ApiResponder.badRequest(result.error)
         const { value } = result
 
         const routine = RoutinesRepository.create({
@@ -41,7 +41,7 @@ export const RoutinesService = {
         })
         await RoutinesRepository.save(routine)
 
-        return ApiTransformers.toApiResource<GymRoutineResource>(routine)
+        return Transformer.Api.toApiResource<GymRoutineResource>(routine)
     },
     /** Updates a routine the user is allowed to modify. */
     update: async (
@@ -49,29 +49,29 @@ export const RoutinesService = {
         patch: PatchGymRoutineRequest,
         user: CurrentUser,
     ): Promise<GymRoutineResource> => {
-        if (!isValidObjectId(id)) throw ApiResponder.invalidId('routine')
+        if (!isValidObjectId(id)) throw Server.ApiResponder.invalidId('routine')
 
         const routine = await RoutinesRepository.findById(id)
-        if (!routine) throw ApiResponder.notFound('routine')
+        if (!routine) throw Server.ApiResponder.notFound('routine')
         RoutinesPermissions.requireUserCanModify(routine, user)
 
         const { error } = RoutinesSchema.validate({
             ...(routine.toObject() as RoutineValidationInput),
             ...patch,
         })
-        if (error) throw ApiResponder.badRequest(error)
+        if (error) throw Server.ApiResponder.badRequest(error)
 
         routine.set(patch)
         await RoutinesRepository.save(routine)
 
-        return ApiTransformers.toApiResource<GymRoutineResource>(routine)
+        return Transformer.Api.toApiResource<GymRoutineResource>(routine)
     },
     /** Deletes a routine the user is allowed to modify. */
     remove: async (id: string, user: CurrentUser): Promise<void> => {
-        if (!isValidObjectId(id)) throw ApiResponder.invalidId('routine')
+        if (!isValidObjectId(id)) throw Server.ApiResponder.invalidId('routine')
 
         const routine = await RoutinesRepository.findById(id)
-        if (!routine) throw ApiResponder.notFound('routine')
+        if (!routine) throw Server.ApiResponder.notFound('routine')
 
         RoutinesPermissions.requireUserCanModify(routine, user)
         await RoutinesRepository.delete(routine)

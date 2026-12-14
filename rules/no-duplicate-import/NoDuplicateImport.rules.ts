@@ -1,5 +1,5 @@
 import { ErrorMessage } from './NoDuplicateImport.constants.js'
-import { keyOf } from './NoDuplicateImport.utils.js'
+import { getKey } from './NoDuplicateImport.utils.js'
 import type { Rule } from 'eslint'
 
 const Eslint = {
@@ -13,7 +13,7 @@ const Eslint = {
 
             return {
                 ImportDeclaration(node) {
-                    const key = keyOf(node)
+                    const key = getKey(node)
                     if (seen.has(key)) {
                         context.report({ message: ErrorMessage, node })
 

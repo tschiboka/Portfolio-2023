@@ -1,15 +1,16 @@
 import { vi } from 'vitest'
-import { SettingsMocks, TestMocks, UserMocks } from '@common-mocks'
-import { MockBuilder } from '@common-ux/Test'
+import { MockBuilder, SettingsMocks, TestMocks, UserMocks } from '@common-mocks'
+import type { PostLoginResponse } from '@common-types'
 import type { LoginFormData } from '../Login.types'
 
 const setSession = vi.fn()
 
-const loginSuccess = {
+/** The response a successful sign-in adopts. */
+const loginSuccess = MockBuilder<PostLoginResponse>({
     token: TestMocks.token,
     user: UserMocks.build(),
-    settings: [SettingsMocks.build()],
-}
+    settings: SettingsMocks.build(),
+})
 
 /** The credentials the form is filled with. */
 const credentialsFixture: LoginFormData = {

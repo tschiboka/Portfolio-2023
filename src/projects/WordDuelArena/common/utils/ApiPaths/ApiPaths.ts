@@ -2,6 +2,9 @@
 import { Browser, Url } from '@common-utils'
 import { ApiPathParams } from './ApiPaths.types'
 
+/**
+ * The arena's endpoints, and where each one lives between local and deployed.
+ */
 export class ApiPaths {
     static readonly Paths = {
         SESSION: 'session',

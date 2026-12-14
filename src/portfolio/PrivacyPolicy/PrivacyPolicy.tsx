@@ -9,6 +9,13 @@ type PrivacyPolicyProps = {
     path: string
 }
 
+/**
+ * The privacy policy screen: what the site collects, and what it does with it.
+ *
+ * @param props - the page's name and path, which the screen shell takes.
+ * @example
+ * <PrivacyPolicy pageName="Privacy Policy" path="/privacy-policy" />
+ */
 export const PrivacyPolicy = ({ pageName, path }: PrivacyPolicyProps) => (
     <Screen
         title="tschiboka | Privacy Policy"

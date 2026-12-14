@@ -1,6 +1,12 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { HomeOptions } from './components'
 
+/**
+ * The Word Duel Arena landing screen: what the game is, and the ways into it.
+ *
+ * @example
+ * <Home />
+ */
 export const Home = () => (
     <>
         <h1>Word Duel Arena</h1>
