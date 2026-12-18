@@ -1,4 +1,4 @@
-# Portfolio 2023
+# Tschiboka Hub
 
 Portfolio and personal hub — projects, blog and articles, with the API that backs them.
 React and TypeScript on the front end, Express and Joi on the server.

@@ -13,30 +13,30 @@ A dark theme for Visual Studio Code with aqua, green, and pink accents.
 
 ### TypeScript (TSX)
 
-![TSX Example](https://raw.githubusercontent.com/tschiboka/Portfolio-2023/main/dark/images/tsx_example.png)
+![TSX Example](https://raw.githubusercontent.com/tschiboka/tschiboka-hub/master/dark/images/tsx_example.png)
 
 ### TypeScript
 
-![TypeScript Example](https://raw.githubusercontent.com/tschiboka/Portfolio-2023/main/dark/images/ts_example.png)
+![TypeScript Example](https://raw.githubusercontent.com/tschiboka/tschiboka-hub/master/dark/images/ts_example.png)
 
 ### HTML
 
-![HTML Example](https://raw.githubusercontent.com/tschiboka/Portfolio-2023/main/dark/images/html_example.png)
+![HTML Example](https://raw.githubusercontent.com/tschiboka/tschiboka-hub/master/dark/images/html_example.png)
 
 ### CSS
 
-![CSS Example](https://raw.githubusercontent.com/tschiboka/Portfolio-2023/main/dark/images/css_example.png)
+![CSS Example](https://raw.githubusercontent.com/tschiboka/tschiboka-hub/master/dark/images/css_example.png)
 
 ### JSON
 
-![JSON Example](https://raw.githubusercontent.com/tschiboka/Portfolio-2023/main/dark/images/json_example.png)
+![JSON Example](https://raw.githubusercontent.com/tschiboka/tschiboka-hub/master/dark/images/json_example.png)
 
 ### Python
 
-![Python Example](https://raw.githubusercontent.com/tschiboka/Portfolio-2023/main/dark/images/python_example.png)
+![Python Example](https://raw.githubusercontent.com/tschiboka/tschiboka-hub/master/dark/images/python_example.png)
 
 ### C#
 
-![C# Example](https://raw.githubusercontent.com/tschiboka/Portfolio-2023/main/dark/images/csharp_example.png)
+![C# Example](https://raw.githubusercontent.com/tschiboka/tschiboka-hub/master/dark/images/csharp_example.png)
 
 **Happy coding!**

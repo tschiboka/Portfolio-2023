@@ -66,7 +66,7 @@ const report = (issue, current, accepted) => {
 
 /** True where HEAD already carries a bump the published branch has not seen. */
 const isBumpedAheadOf = (committed) => {
-    const published = readVersion('origin/main:package.json')
+    const published = readVersion('origin/master:package.json')
 
     return published !== null && published !== committed
 }

@@ -1,6 +1,6 @@
 {
-    "name": "portfolio-2023",
-    "version": "4.0.1",
+    "name": "tschiboka-hub",
+    "version": "4.0.2",
     "private": true,
     "authour": "Tivadar Debnar",
     "type": "module",
@@ -8,7 +8,7 @@
         "common",
         "server"
     ],
-    "description": "Tivadar Debnar - Frontend Developer: Portfolio Website with Blog and Articles.",
+    "description": "Tschiboka — Tivadar Debnar's personal hub: site, blog, projects and experiments.",
     "keywords": [
         "portfolio",
         "frontend",
@@ -16,10 +16,10 @@
     ],
     "repository": {
         "type": "git",
-        "url": "https://github.com/tschiboka/Portfolio-2023"
+        "url": "https://github.com/tschiboka/tschiboka-hub"
     },
     "bugs": {
-        "url": "https://github.com/tschiboka/Portfolio-2023/issues"
+        "url": "https://github.com/tschiboka/tschiboka-hub/issues"
     },
     "scripts": {
         "build": "tsc && vite build && node scripts/generate-version.js",

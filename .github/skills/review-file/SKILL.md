@@ -36,7 +36,7 @@ them.
   unused imports, `interface`, raw styling values, loop statements, test naming,
   magic values. Read the tooling result; never restate it as a finding. A file
   that fails the gate is reported as **blocked**, not reviewed.
-- **What is left is judgement** — the eight calls [`0009` §5.1](file:///c:/Users/tibia/Desktop/tschiboka/Dev/Portfolios/Portfolio_2023/docs/0009-linting-rules#L1241)
+- **What is left is judgement** — the eight calls [`0009` §5.1](file:///c:/Users/tibia/Desktop/tschiboka/Dev/tschiboka-hub/docs/0009-linting-rules#L1241)
   keeps for a human, each argued through the owning skill rather than from memory:
     - `ui` — is everything below the feature root reaching state through the context?
     - `queries` — do one path's several operations share a subpath?
