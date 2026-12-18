@@ -3,7 +3,7 @@
     "description": "Express and Mongoose API for the portfolio — session auth, app data, scheduled jobs, and per-project endpoints over HTTP and WebSocket.",
     "main": "index.ts",
     "scripts": {
-        "start": "tsx --env-file=.env index.ts",
+        "start": "tsx --env-file-if-exists=.env index.ts",
         "dev": "tsx watch --env-file=.env index.ts",
         "tsc": "tsc",
         "test": "vitest run"
