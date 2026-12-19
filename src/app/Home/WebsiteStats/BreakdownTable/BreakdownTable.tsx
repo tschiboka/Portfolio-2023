@@ -5,9 +5,9 @@ import { BreakdownTableActions } from './BreakdownTable.actions'
 import { BreakdownTableConstants } from './BreakdownTable.constants'
 import { ActivityTypeLegend } from '../ActivityTypePill'
 import { ActivityDetailsModal } from '../ActivityDetailsModal'
+import type { ActivityFeedContext, PageMeta } from '@api/app'
 import type { TableControl } from '@common-ux'
 import type { Nullable, VoidFunction } from '@common-utils'
-import type { ActivityFeedContext, PageMeta } from '@common-types'
 import type { BreakdownRow } from './BreakdownTable.types'
 
 type BreakdownTableProps = {

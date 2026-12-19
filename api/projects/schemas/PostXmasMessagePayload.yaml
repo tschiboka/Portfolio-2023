@@ -1,0 +1,12 @@
+type: object
+required:
+    - name
+    - message
+    - userId
+properties:
+    name:
+        type: string
+    message:
+        type: string
+    userId:
+        type: string

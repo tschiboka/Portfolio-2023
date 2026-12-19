@@ -1,13 +1,13 @@
-import express from 'express'
 import { Server, Arrays, Strings, isTruthy, isNonEmpty } from '@common-utils'
-import { Keystroke } from '@common-types'
+import { Router } from '@common-utils/Server/Router'
 import { TypistConstants } from './Typist.constants'
 import { WordRepository } from '../WordDuelArena'
-import type { PostRoundReq, PostRoundRes } from './Typist.types'
+import type { Keystroke, PostTypistRoundRequest, PostTypistRoundResponse } from '@api/projects'
 
-export const TypistRouter = express
-    .Router()
-    .post('/round', [], async (req: PostRoundReq, res: PostRoundRes) => {
+export const TypistRouter = Router().post<PostTypistRoundRequest, PostTypistRoundResponse>(
+    '/round',
+    [],
+    async (req, res) => {
         const { keystrokes } = req.body // fully typed now
         const { scoring } = TypistConstants
         const { charsPerWord, msPerMinute, oneDecimal, percentWithOneDecimal, scoreScale } = scoring
@@ -152,4 +152,5 @@ export const TypistRouter = express
                 score: calculateScore(),
             },
         })
-    })
+    },
+)

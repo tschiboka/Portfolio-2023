@@ -2,8 +2,8 @@ import { AxiosError } from 'axios'
 import { useMutation } from '@tanstack/react-query'
 import { Query } from '@common-utils'
 import { ContactTransformers } from './Contact.transformers'
+import type { PostMessageResponse } from '@api/app'
 import type { ErrorResponse } from '@common-utils'
-import type { PostMessageResponse } from '@common-types'
 import type { ContactFormData } from './Contact.types'
 
 type UsePostProps = {

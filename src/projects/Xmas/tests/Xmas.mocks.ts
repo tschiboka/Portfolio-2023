@@ -1,18 +1,17 @@
+import type { UserResource } from '@api/app'
 import type {
-    GetXmasPingResponse,
-    GetXmasMessagesResponse,
-    PostXmasMessageResponse,
     GetXmasCandlesResponse,
+    GetXmasMessagesResponse,
+    GetXmasPingResponse,
+    PostXmasMessageResponse,
     PutXmasCandlesResponse,
-    XmasMessage,
-    User,
-} from '@common-types'
+    XmasMessageResource,
+} from '@api/projects'
 
-const user: User = {
+const user: UserResource = {
     id: 'test-user-id',
     userName: 'TestUser',
     email: 'test@example.com',
-    password: '',
     fullName: 'Test User',
 }
 
@@ -20,20 +19,24 @@ const xmasPing: GetXmasPingResponse = {
     data: { message: 'Xmas API is running' },
 }
 
-const xmasMessages: XmasMessage[] = [
+const xmasMessages: XmasMessageResource[] = [
     {
         _id: '1',
         name: 'TestUser',
         message: 'Merry Christmas!',
+        isRead: false,
         userId: 'test-user-id',
-        createdAt: new Date('2025-12-24T10:00:00Z'),
+        createdAt: '2025-12-24T10:00:00.000Z',
+        updatedAt: '2025-12-24T10:00:00.000Z',
     },
     {
         _id: '2',
         name: 'Friend',
         message: 'Happy holidays!',
+        isRead: false,
         userId: 'other-user-id',
-        createdAt: new Date('2025-12-25T12:00:00Z'),
+        createdAt: '2025-12-25T12:00:00.000Z',
+        updatedAt: '2025-12-25T12:00:00.000Z',
     },
 ]
 

@@ -1,0 +1,5 @@
+type: string
+description: Whether the feature is shown.
+enum:
+    - active
+    - hidden

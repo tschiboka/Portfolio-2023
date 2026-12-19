@@ -16,10 +16,11 @@
         "resolveJsonModule": true,
         "sourceMap": true,
         "paths": {
+            "@api": ["../api"],
+            "@api/*": ["../api/*"],
             "@common-mocks": ["../common/mocks"],
             "@common-mocks/*": ["../common/mocks/*"],
-            "@common-types": ["../common/types"],
-            "@common-types/*": ["../common/types/*"],
+
             "@common-ux": ["../common/ux"],
             "@common-ux/*": ["../common/ux/*"],
             "@common-utils": ["../common/utils"],

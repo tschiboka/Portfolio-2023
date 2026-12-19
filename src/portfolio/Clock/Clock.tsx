@@ -1,7 +1,9 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { useEffect, useState } from 'react'
-import { ClockData, ClockFaceCanvas, ClockUtils } from '.'
+import { ClockFaceCanvas } from './components'
+import { ClockUtils } from './Clock.utils'
 import type { Nullable } from '@common-utils'
+import type { ClockData } from './Clock.types'
 import './Clock.scss'
 
 /**

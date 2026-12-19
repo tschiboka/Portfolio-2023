@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import type { GetVersionResponse } from '@common-types'
-import type { Nullable, VoidFunction } from '@common-utils'
+import type { GetVersionResponse, Nullable, VoidFunction } from '@common-utils'
 
 export type VersionContextValues = {
     isStale: boolean

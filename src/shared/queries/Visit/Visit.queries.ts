@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 import { AxiosError } from 'axios'
 import { detectIncognito } from 'detectincognitojs'
 import { useQuery, useMutation } from '@tanstack/react-query'
-import { GetVisitResponse, GetVisitSummaryResponse, PostVisitResponse } from '@common-types'
 import { Browser, isTruthy, Query } from '@common-utils'
+import type { PostVisitResponse, VisitCount, VisitSummary } from '@api/app'
 
 /**
  * Posts one visit for a path.
@@ -54,10 +54,10 @@ const useRecordVisit = (path: string) => {
 const useGetVisits = (path: string) => {
     const request = new Query.RequestBuilder('Visit').setQuery({ path }).build()
 
-    return useQuery<GetVisitResponse, AxiosError>({
+    return useQuery<VisitCount, AxiosError>({
         queryKey: Query.QueryKey.Visits.byFilters({ path }).build(),
         queryFn: async () => {
-            const res = await request.get<GetVisitResponse>()
+            const res = await request.get<VisitCount>()
             return res.data
         },
         enabled: isTruthy(path),
@@ -72,10 +72,10 @@ const useGetVisits = (path: string) => {
 const useGetVisitSummary = () => {
     const request = new Query.RequestBuilder('Visit').build()
 
-    return useQuery<GetVisitSummaryResponse, AxiosError>({
+    return useQuery<VisitSummary, AxiosError>({
         queryKey: Query.QueryKey.Visits.build(),
         queryFn: async () => {
-            const res = await request.get<GetVisitSummaryResponse>()
+            const res = await request.get<VisitSummary>()
             return res.data
         },
     })

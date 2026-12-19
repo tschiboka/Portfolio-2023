@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info:
+    title: Tschiboka Hub — App API
+    version: 4.1.0
+servers:
+    - url: /
+paths:
+    /:
+        $ref: './paths/ServiceHealth.yaml#/paths/~1'
+    /api/activity/admin:
+        $ref: './paths/Activity/Admin.yaml#/paths/~1api~1activity~1admin'
+    /api/breakdowns/backfill:
+        $ref: './paths/Breakdowns/Backfill.yaml#/paths/~1api~1breakdowns~1backfill'
+    /api/categories:
+        $ref: './paths/Categories.yaml#/paths/~1api~1categories'
+    /api/like:
+        $ref: './paths/Like.yaml#/paths/~1api~1like'
+    /api/log:
+        $ref: './paths/Log.yaml#/paths/~1api~1log'
+    /api/log/{ids}:
+        $ref: './paths/Log/Ids.yaml#/paths/~1api~1log~1{ids}'
+    /api/message:
+        $ref: './paths/Message.yaml#/paths/~1api~1message'
+    /api/sandbox/{case}:
+        $ref: './paths/Sandbox/Case.yaml#/paths/~1api~1sandbox~1{case}'
+    /api/schedule/daily-breakdown:
+        $ref: './paths/Schedule/DailyBreakdown.yaml#/paths/~1api~1schedule~1daily-breakdown'
+    /api/settings:
+        $ref: './paths/Settings.yaml#/paths/~1api~1settings'
+    /api/user:
+        $ref: './paths/User.yaml#/paths/~1api~1user'
+    /api/user/confirm:
+        $ref: './paths/User/Confirm.yaml#/paths/~1api~1user~1confirm'
+    /api/user/login:
+        $ref: './paths/User/Login.yaml#/paths/~1api~1user~1login'
+    /api/user/register:
+        $ref: './paths/User/Register.yaml#/paths/~1api~1user~1register'
+    /api/user/session:
+        $ref: './paths/User/Session.yaml#/paths/~1api~1user~1session'
+    /api/user/{id}:
+        $ref: './paths/User/Id.yaml#/paths/~1api~1user~1{id}'
+    /api/visit:
+        $ref: './paths/Visit.yaml#/paths/~1api~1visit'
+components:
+    securitySchemes:
+        bearerAuth:
+            type: http
+            scheme: bearer
+            bearerFormat: JWT

@@ -1,0 +1,9 @@
+type: object
+required:
+    - likes
+properties:
+    likes:
+        type: object
+        description: Like counts keyed by path; paths without likes are absent.
+        additionalProperties:
+            type: integer

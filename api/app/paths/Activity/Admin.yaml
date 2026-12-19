@@ -1,0 +1,103 @@
+paths:
+    /api/activity/admin:
+        get:
+            operationId: getActivityFeed
+            summary: The paginated, filterable cross-collection activity feed.
+            tags:
+                - activity
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: path
+                  in: query
+                  required: false
+                  description: Case-insensitive substring the event's path must contain.
+                  schema:
+                      type: string
+                - name: type
+                  in: query
+                  required: false
+                  description: Only one kind of event; absent returns every kind.
+                  schema:
+                      $ref: '../../schemas/ActivityType.yaml'
+                - name: dateFrom
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                - name: dateTo
+                  in: query
+                  required: false
+                  description: Inclusive of the whole day.
+                  schema:
+                      type: string
+                - name: sortBy
+                  in: query
+                  required: false
+                  description: Field to sort by; defaults to datetime.
+                  schema:
+                      type: string
+                      enum:
+                          - datetime
+                          - path
+                          - type
+                - name: asc
+                  in: query
+                  required: false
+                  description: '`true` sorts ascending.'
+                  schema:
+                      type: string
+                - name: pageNumber
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                - name: pageSize
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: One page of the activity feed, with its counts per kind.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                    - meta
+                                    - context
+                                properties:
+                                    data:
+                                        type: array
+                                        items:
+                                            $ref: '../../schemas/ActivityEventResource.yaml'
+                                    meta:
+                                        $ref: '../../../common/PageMeta.yaml'
+                                    context:
+                                        $ref: '../../schemas/ActivityFeedContext.yaml'
+                '400':
+                    description: The query is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller is not an admin.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

@@ -1,5 +1,5 @@
+import type { ActivityType } from '@api/app'
 import type { PopupMode } from '@common-ux'
-import type { ActivityType } from '@common-types'
 
 export const ActivityDetailsModalConstants = {
     detailedTitles: {

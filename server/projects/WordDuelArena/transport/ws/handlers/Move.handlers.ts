@@ -1,6 +1,6 @@
 /* eslint-disable standards/matching-spec -- TODO [0013] check the convention */
 import { produce } from 'immer'
-import { MovePayload } from '@common-types'
+import { MovePayload } from '@api/projects'
 import { BroadcastService } from '../Broadcast.service'
 import { markAliveByDevice, MoveService } from '../../../domain/session'
 import { GameConstants, SessionConstants } from '../../../config/constants'

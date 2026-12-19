@@ -1,0 +1,9 @@
+type: object
+required:
+    - value
+    - label
+properties:
+    value:
+        $ref: './DifficultyLevel.yaml'
+    label:
+        type: string

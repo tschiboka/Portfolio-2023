@@ -1,0 +1,38 @@
+type: object
+required:
+    - userName
+    - email
+    - fullName
+properties:
+    id:
+        type: string
+        description: The user's id; present on the session and login responses.
+    userName:
+        type: string
+    email:
+        type: string
+    fullName:
+        type: string
+    isAdmin:
+        type: boolean
+    capabilities:
+        type: array
+        items:
+            type: string
+    avatarId:
+        type: string
+        description: Absent when the user has no avatar.
+    verified:
+        type: boolean
+    active:
+        type: boolean
+    created:
+        type: string
+        format: date-time
+    updated:
+        type: string
+        format: date-time
+    lastLogin:
+        type: string
+        format: date-time
+        description: Absent until the user has logged in.

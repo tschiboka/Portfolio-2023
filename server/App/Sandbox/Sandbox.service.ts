@@ -1,5 +1,5 @@
 import { ApiMessage, Server } from '@common-utils'
-import type { GetSandboxResponse } from '@common-types'
+import type { GetSandboxResponse } from '@api/app'
 
 /**
  * Answers the failure a case names, so the client's interceptor has a real one to classify.
@@ -10,6 +10,12 @@ export const SandboxService = {
     answer: (sandboxCase: string): GetSandboxResponse => {
         if (sandboxCase === 'bad-request')
             throw Server.ApiResponder.badRequest(ApiMessage.badRequest('The request was refused'))
+
+        if (sandboxCase === 'invalid-request')
+            throw Server.ApiResponder.badRequest('request/body/email must be a string', {
+                detail: 'The request body carried a field the schema could not accept.',
+                data: { errors: [{ path: 'email', message: 'must be a string' }] },
+            })
 
         if (sandboxCase === 'forbidden') throw Server.ApiResponder.forbidden()
 

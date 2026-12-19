@@ -1,6 +1,6 @@
 import { Box, CodeText, Stack, Text } from '@common-ux'
 import { Field } from './Field'
-import type { ActivityMessageDetails } from '@common-types'
+import type { ActivityMessageDetails } from '@api/app'
 
 /**
  * The body a message row opens: who wrote it, and what they said.

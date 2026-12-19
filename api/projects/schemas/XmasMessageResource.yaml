@@ -1,0 +1,27 @@
+type: object
+required:
+    - _id
+    - name
+    - message
+    - isRead
+    - userId
+    - createdAt
+    - updatedAt
+properties:
+    _id:
+        type: string
+    name:
+        type: string
+    message:
+        type: string
+    isRead:
+        type: boolean
+    userId:
+        type: string
+        description: The user who wrote the message.
+    createdAt:
+        type: string
+        format: date-time
+    updatedAt:
+        type: string
+        format: date-time

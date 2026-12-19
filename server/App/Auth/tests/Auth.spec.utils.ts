@@ -6,9 +6,12 @@ import { App } from '../../App'
 import { AppMiddleware } from '../../App.middleware'
 import type { Application, Request, Response } from 'express'
 
-/** The app `server/index.ts` builds - router first, error handler after - with a guarded route and an admin one. */
+/**
+ * An app wired the way `server/index.ts` wires it — router first, error handler after — with a
+ * guarded route and an admin one. The contract validator is off: neither route is in the API.
+ */
 const createApp = (): Application => {
-    const application = App.create()
+    const application = App.create({ contract: false })
     application.use(
         express
             .Router()

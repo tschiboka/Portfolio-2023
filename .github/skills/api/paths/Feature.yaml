@@ -1,0 +1,86 @@
+paths:
+    /api/feature:
+        get:
+            operationId: getFeature
+            summary: The current feature.
+            tags:
+                - feature
+            responses:
+                '200':
+                    description: The current feature.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - feature
+                                properties:
+                                    feature:
+                                        $ref: '../schemas/FeatureResource.yaml'
+                '404':
+                    description: No feature exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+        post:
+            operationId: postFeature
+            summary: Replaces the feature.
+            tags:
+                - feature
+            security:
+                - bearerAuth: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../schemas/PostFeaturePayload.yaml'
+            responses:
+                '201':
+                    description: The saved feature.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - feature
+                                properties:
+                                    feature:
+                                        $ref: '../schemas/FeatureResource.yaml'
+                '400':
+                    description: The request body is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller is not an admin.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '409':
+                    description: A feature already exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'

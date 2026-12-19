@@ -30,7 +30,7 @@ const schema = Joi.object({
             .min(UsersConstants.fieldLimits.capability.min)
             .max(UsersConstants.fieldLimits.capability.max),
     ),
-    avatarId: (Joi as unknown as { objectId: (schema: unknown) => Schema }).objectId(Joi as never),
+    avatarId: (Joi as unknown as { objectId: (schema: unknown) => Schema }).objectId(Joi),
     created: Joi.date(),
     updated: Joi.date(),
     lastLogin: Joi.date().optional(),

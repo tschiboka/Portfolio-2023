@@ -1,15 +1,15 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import {
+import { isTruthy, Query } from '@common-utils'
+import { Session } from '@shared-context'
+import type {
     GetXmasCandlesResponse,
     GetXmasMessagesResponse,
     GetXmasPingResponse,
-    PostXmasMessageRequest,
+    PostXmasMessagePayload,
     PostXmasMessageResponse,
-    PutXmasCandlesRequest,
+    PutXmasCandlesPayload,
     PutXmasCandlesResponse,
-} from '@common-types'
-import { isTruthy, Query } from '@common-utils'
-import { Session } from '@shared-context'
+} from '@api/projects'
 import type { VoidFunction } from '@common-utils'
 
 /**
@@ -43,7 +43,7 @@ const usePostMessage = ({ onSuccess }: UsePostMessageProps) => {
 
     return useMutation({
         mutationKey: Query.QueryKey.XmasMessage.build(),
-        mutationFn: async (payload: PostXmasMessageRequest) =>
+        mutationFn: async (payload: PostXmasMessagePayload) =>
             await request.post<PostXmasMessageResponse>(payload),
         onSuccess,
     })
@@ -104,7 +104,7 @@ const usePutCandles = () => {
 
     return useMutation({
         mutationKey: Query.QueryKey.XmasCandles.build(),
-        mutationFn: async (payload: PutXmasCandlesRequest) =>
+        mutationFn: async (payload: PutXmasCandlesPayload) =>
             await request.put<PutXmasCandlesResponse>(payload),
     })
 }

@@ -1,0 +1,17 @@
+type: object
+required:
+    - name
+    - targetWords
+    - difficulty
+properties:
+    name:
+        type: string
+        description: The level's identifier, also used in its URL.
+    targetWords:
+        type: array
+        description: The words a player has to find to clear the level.
+        items:
+            type: string
+    difficulty:
+        type: number
+        description: How hard the level is, on a scale from 1 to 10.

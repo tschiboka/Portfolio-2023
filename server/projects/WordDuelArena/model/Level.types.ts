@@ -1,14 +1,4 @@
 import type { Document } from 'mongoose'
-import type {
-    GetWdaLevelParams,
-    GetWdaLevelsResponse,
-    PostWdaLevelRequest,
-    PostWdaLevelResponse,
-    TypedRequest,
-    TypedResponse,
-    WdaErrorResponse,
-    WdaLevel,
-} from '@common-types'
 
 export type ILevel = Document & {
     name: string
@@ -38,9 +28,3 @@ export type LevelInput = {
     targetWords: string[]
     difficulty: number
 }
-
-export type GetLevelsRes = TypedResponse<GetWdaLevelsResponse | WdaErrorResponse>
-export type GetLevelReq = TypedRequest<{ params: GetWdaLevelParams }>
-export type GetLevelRes = TypedResponse<WdaLevel | WdaErrorResponse>
-export type PostLevelReq = TypedRequest<{ body: PostWdaLevelRequest }>
-export type PostLevelRes = TypedResponse<PostWdaLevelResponse | WdaErrorResponse>

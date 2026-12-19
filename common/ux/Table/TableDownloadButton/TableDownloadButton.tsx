@@ -1,5 +1,4 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
-import { type ReactNode } from 'react'
 import { BsDownload } from 'react-icons/bs'
 import { TableDropdown } from '../TableInputs'
 import type { Dictionary } from '@common-utils'
@@ -15,11 +14,11 @@ import './TableDownloadButton.styles.css'
  * @example
  * <TableDownloadButton download={download} data={rows} />
  */
-export const TableDownloadButton = <TData extends Dictionary<ReactNode>>({
+export const TableDownloadButton = <TData extends Dictionary>({
     download,
     data,
 }: TableDownloadButtonProps<TData>) => {
-    const isSingleDownload = <TData extends Dictionary<ReactNode>>(
+    const isSingleDownload = <TData extends Dictionary>(
         download: TableDownload<TData>,
     ): download is { onDownload: (data: TData[]) => void; label?: string } =>
         !('options' in download)

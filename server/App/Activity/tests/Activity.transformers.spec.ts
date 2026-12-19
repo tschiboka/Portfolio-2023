@@ -5,7 +5,6 @@ import { VisitModel } from '../../Visit'
 import { LikeModel } from '../../Like'
 import { MessageModel } from '../../Message'
 import { LogModel } from '../../Log'
-import type { ActivityErrorDetails, ActivityMessageDetails } from '@common-types'
 
 const { dates } = ActivityMocks
 
@@ -36,7 +35,7 @@ describe('ActivityTransformers', () => {
         it('should carry the message payload as details', () => {
             const doc = new MessageModel(ActivityMocks.message.build())
             const row = ActivityTransformers.toMessageEvent(doc)
-            const details = JSON.parse(String(row.details)) as ActivityMessageDetails
+            const { details } = row
 
             expect(row.path).toBe(`message/${String(doc._id)}`)
             expect(details.name).toBe(ActivityMocks.message.build().name)
@@ -49,7 +48,7 @@ describe('ActivityTransformers', () => {
         it('should name the row after the failing call', () => {
             const doc = new LogModel(ActivityMocks.log.build())
             const row = ActivityTransformers.toErrorEvent(doc)
-            const details = JSON.parse(String(row.details)) as ActivityErrorDetails
+            const { details } = row
 
             expect(row.path).toBe(`error/${String(doc.name)}`)
             expect(row.type).toBe('error')
@@ -62,5 +61,6 @@ describe('ActivityTransformers', () => {
             const row = ActivityTransformers.toErrorEvent(doc)
 
             expect(row.path).toBe('error/unknown')
+            expect(row.details.name).toBe('unknown')
         }))
 })

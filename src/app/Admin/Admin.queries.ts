@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { Query } from '@common-utils'
 import { Session } from '@shared-context'
 import type { AxiosError, AxiosResponse } from 'axios'
-import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@common-types'
+import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@api/app'
 import type { ErrorResponse } from '@common-utils'
 import type { UsePost } from './Admin.types'
 

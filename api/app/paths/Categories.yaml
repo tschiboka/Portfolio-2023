@@ -1,0 +1,88 @@
+paths:
+    /api/categories:
+        get:
+            operationId: getCategories
+            summary: The requesting user's categories, optionally parents only.
+            tags:
+                - category
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: isParent
+                  in: query
+                  required: false
+                  description: When truthy, returns only parent categories.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: The user's categories.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        type: array
+                                        items:
+                                            $ref: '../schemas/CategoryResource.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+        post:
+            operationId: postCategory
+            summary: Creates a category for the requesting user.
+            tags:
+                - category
+            security:
+                - bearerAuth: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../schemas/PostCategoryPayload.yaml'
+            responses:
+                '201':
+                    description: The category was created.
+                '400':
+                    description: The request body is invalid or the parent is not a parent category.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '404':
+                    description: The parent category does not exist.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '409':
+                    description: The user already has a category with that name.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'

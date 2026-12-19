@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { DateTime, Functions, Regexp } from '@common-utils'
 import type { Nullable } from '@common-utils'
-import type { GetVersionResponse } from '../../types'
+import type { GetVersionResponse } from './Version.types'
 
 /** How often the deployed version is asked for, in minutes. */
 const POLL_INTERVAL_MINUTES = 10

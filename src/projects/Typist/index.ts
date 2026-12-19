@@ -10,10 +10,9 @@ export type {
     TypistStatus,
     TypistEvent,
     Keystroke,
-    PostRoundRequest,
     TypistEditorState,
     EditorAction,
     TypistContextValues,
-    RoundResponse,
+    PostTypistRoundResponse,
     TypingStats,
 } from './Typist.types'

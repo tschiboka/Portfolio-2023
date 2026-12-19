@@ -1,0 +1,27 @@
+paths:
+    /projects/gym/muscle-group:
+        get:
+            operationId: getGymMuscleGroupOptions
+            summary: The muscle groups an exercise can be filed under.
+            tags:
+                - gym
+            responses:
+                '200':
+                    description: The muscle group options.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - muscleGroups
+                                properties:
+                                    muscleGroups:
+                                        type: array
+                                        items:
+                                            $ref: '../../schemas/MuscleGroupOption.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

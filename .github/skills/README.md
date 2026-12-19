@@ -43,6 +43,12 @@ The order work moves through. Each hands to or from its neighbours. The
 | `db`     | storage and persistence — schemas, reads, writes, indexes           |
 | `auth`   | sessions and tokens, login and logout, guards, permissions          |
 
+## API
+
+| Skill       | Use it to                                                              |
+| ----------- | ---------------------------------------------------------------------- |
+| `api`       | write the hand-written OpenAPI documents and their generated types     |
+
 ## Lookup
 
 Every feature file role and the skill that owns it. Determine the owning skill
@@ -93,6 +99,7 @@ before touching the file.
 | `Feature.errors.ts`           | BE   | `implement`                       |
 | `Feature.business.md`         | both | `document`                        |
 | `Feature.generated.ts`        | both | none — build output, never edited |
+| `api/**`                      | both | `api`                             |
 
 ## Reference
 

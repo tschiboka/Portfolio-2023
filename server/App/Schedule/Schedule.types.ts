@@ -1,9 +1,4 @@
-﻿import type { PostDailyBreakdownResponse, TypedRequest, TypedResponse } from '@common-types'
-
-export type PostDailyBreakdownReq = TypedRequest
-export type PostDailyBreakdownRes = TypedResponse<PostDailyBreakdownResponse>
-
-export type PathBreakdownItem = {
+﻿export type PathBreakdownItem = {
     path: string
     count: number
 }

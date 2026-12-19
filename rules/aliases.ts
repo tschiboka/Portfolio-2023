@@ -4,9 +4,9 @@
  * one list.
  */
 export const AliasPrefixes = [
+    '@api',
     '@app',
     '@common-mocks',
-    '@common-types',
     '@common-utils',
     '@common-ux',
     '@portfolio',

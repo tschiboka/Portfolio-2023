@@ -1,5 +1,5 @@
-import type { FullRow, Row } from './Table.spec.types'
-import type { TableColumns } from '../Table.types'
+import type { FullRow, RichDetails, RichRow, Row } from './Table.spec.types'
+import type { TableColumn, TableColumns } from '../Table.types'
 
 const rows: Row[] = [
     { name: 'Alpha', value: '10', status: 'active', note: 'First' },
@@ -75,4 +75,32 @@ const fullColumns: TableColumns<FullRow> = [
     },
 ]
 
-export const TableMocks = { rows, basicColumns, selectorRows, baseSelection, fullData, fullColumns }
+const richDetails: RichDetails = { note: 'Read the small print', tags: ['alpha', 'beta'] }
+
+const richRow: RichRow = {
+    id: '1',
+    name: 'Alpha',
+    score: 42,
+    details: richDetails,
+    tags: ['one', 'two'],
+    mixed: ['one', { note: 'inside an array' }],
+    active: true,
+    seen: new Date('2026-01-02T03:04:05.000Z'),
+}
+
+const richColumns: TableColumn<RichRow>[] = [
+    { header: 'Name', accessor: 'name' },
+    { header: 'Score', accessor: 'score' },
+]
+
+export const TableMocks = {
+    rows,
+    basicColumns,
+    selectorRows,
+    baseSelection,
+    fullData,
+    fullColumns,
+    richDetails,
+    richRow,
+    richColumns,
+}

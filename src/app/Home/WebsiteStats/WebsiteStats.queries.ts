@@ -2,8 +2,9 @@ import { AxiosError } from 'axios'
 import { useQuery } from '@tanstack/react-query'
 import { Query } from '@common-utils'
 import { Session } from '@shared-context'
-import type { GetActivityFeedQuery, GetActivityFeedResponse } from '@common-types'
+import type { GetActivityFeedResponse } from '@api/app'
 import type { ErrorResponse } from '@common-utils'
+import type { GetActivityFeedQuery } from './BreakdownTable'
 
 type UseGetActivityFeedProps = {
     params: GetActivityFeedQuery

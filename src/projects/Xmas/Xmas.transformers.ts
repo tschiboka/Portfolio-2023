@@ -1,7 +1,8 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import moment from 'moment'
 import { Transformer, DateTime } from '@common-utils'
-import type { PostXmasMessageRequest, User, XmasMessage } from '@common-types'
+import type { UserResource } from '@api/app'
+import type { PostXmasMessagePayload, XmasMessageResource } from '@api/projects'
 import type { XmasFormData, XmasMessageRow } from './Xmas.types'
 
 /**
@@ -11,7 +12,7 @@ import type { XmasFormData, XmasMessageRow } from './Xmas.types'
  * @param user - the reader who signed it.
  * @returns the request body.
  */
-const Post = (data: XmasFormData, user?: User): PostXmasMessageRequest => ({
+const Post = (data: XmasFormData, user?: UserResource): PostXmasMessagePayload => ({
     name: data.name,
     message: data.message,
     userId: user!.id!,
@@ -23,12 +24,12 @@ const Post = (data: XmasFormData, user?: User): PostXmasMessageRequest => ({
  * @param message - the message as the server sends it.
  * @returns the row, with its date formatted.
  */
-const toMessageRow = ({ createdAt, ...rest }: XmasMessage): XmasMessageRow => ({
+const toMessageRow = ({ createdAt, ...rest }: XmasMessageResource): XmasMessageRow => ({
     ...rest,
     date: moment(createdAt).format(DateTime.Formats.DisplayDateTime),
 })
 
 export const XmasTransformers = {
-    ...Transformer.Client<XmasFormData, PostXmasMessageRequest, User>({ Post }),
+    ...Transformer.Client<XmasFormData, PostXmasMessagePayload, UserResource>({ Post }),
     toMessageRow,
 }

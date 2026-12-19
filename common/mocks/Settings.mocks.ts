@@ -1,8 +1,8 @@
 import { DateTime } from '@common-utils'
 import { MockBuilder } from './MockBuilder'
-import type { Settings } from '@common-types'
+import type { SettingsResource } from '@api/app'
 
-export const SettingsMocks = MockBuilder<Settings>({
+export const SettingsMocks = MockBuilder<SettingsResource>({
     maxUsers: 10,
     enableMaintenanceMode: false,
     enableUserRegistration: true,

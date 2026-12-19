@@ -1,8 +1,21 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
-import { isDefined } from '@common-utils'
+import { isValidElement } from 'react'
+import { isArray, isNumber, isString } from '@common-utils'
 import type { ReactNode } from 'react'
 import type { Dictionary } from '@common-utils'
 import type { RenderCellArgs } from './Table.types'
+
+/**
+ * Whether a cell's value is something React can draw without a column renderer.
+ *
+ * @param value - the cell's value.
+ * @returns whether React can draw it as it stands.
+ */
+const isRenderable = (value: unknown): value is ReactNode =>
+    isValidElement(value) ||
+    isString(value) ||
+    isNumber(value) ||
+    (isArray(value) && value.every((item) => isRenderable(item)))
 
 /**
  * What one cell shows: the column's own renderer where it has one, its value otherwise.
@@ -12,7 +25,7 @@ import type { RenderCellArgs } from './Table.types'
  * @param props - the column, its row, the row's index, the whole data and the context.
  * @returns the content the cell renders.
  */
-const getCellContent = <TData extends Dictionary<ReactNode>, TContext>({
+const getCellContent = <TData extends Dictionary, TContext>({
     col,
     row,
     index,
@@ -23,7 +36,7 @@ const getCellContent = <TData extends Dictionary<ReactNode>, TContext>({
 
     if (col.cell) return col.cell(value, { cell: value, context, row, index, data })
 
-    return isDefined(value) && value !== '' ? value : (col.defaultValue ?? '-')
+    return isRenderable(value) && value !== '' ? value : (col.defaultValue ?? '-')
 }
 
 /**

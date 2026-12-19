@@ -2,14 +2,14 @@
 import { VisitRepository } from './Visit.repository'
 import { VisitSchema } from './Visit.schema'
 import { BreakdownModel } from '../Breakdown'
+import type { PostVisitResponse, VisitCount, VisitSummary } from '@api/app'
 import type { Dictionary } from '@common-utils'
-import type { GetVisitSummaryResponse, GetVisitResponse, PostVisitResponse } from '@common-types'
 import type { VisitInput } from './Visit.types'
 
 /** Business logic for visits - persistence via the repository, validation via the schema. */
 export const VisitService = {
     /** Returns visits grouped by path, plus the paths that have at least one visit. */
-    summary: async (): Promise<GetVisitSummaryResponse> => {
+    summary: async (): Promise<VisitSummary> => {
         const visits = await VisitRepository.find()
         const visitsByPath = visits.reduce<Dictionary<number>>((grouped, visit) => {
             if (!visit.path) return grouped
@@ -19,7 +19,7 @@ export const VisitService = {
         return { visits: visitsByPath }
     },
     /** Returns the number of visits recorded for a single path. */
-    countByPath: async (path: string): Promise<GetVisitResponse> => {
+    countByPath: async (path: string): Promise<VisitCount> => {
         const visits = await VisitRepository.countByPath(path)
         return { visits }
     },

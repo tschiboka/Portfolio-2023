@@ -8,6 +8,7 @@ import { ApiMessage } from '@common-utils'
 import { AppMiddleware } from './App.middleware'
 import { AppConstants } from './App.constants'
 import { SettingsService } from './Settings'
+import type { AppCreateOptions } from './App.types'
 
 /** Application composition root - builds the Express app and (optionally) boots it. */
 export const App = {
@@ -25,7 +26,7 @@ export const App = {
         setupValidation: () => (Joi.objectId = joiObjectId(Joi)),
     },
     /** Builds and wires the Express application: middleware and routes. */
-    create: (): Application => {
+    create: ({ contract = true }: AppCreateOptions = {}): Application => {
         const app = express()
         app.use(express.json())
         app.use(express.json({ type: AppConstants.jsonContentTypes }))
@@ -39,6 +40,7 @@ export const App = {
         )
 
         App.Boot.setupValidation()
+        if (contract) AppMiddleware.contract(app)
         AppMiddleware.prod(app)
 
         return app

@@ -1,0 +1,15 @@
+type: object
+required:
+    - name
+    - email
+    - message
+properties:
+    name:
+        type: string
+    email:
+        type: string
+    phone:
+        type: string
+        description: Absent when the sender did not provide one.
+    message:
+        type: string

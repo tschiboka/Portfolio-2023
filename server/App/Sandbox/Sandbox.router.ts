@@ -1,16 +1,16 @@
-import express from 'express'
 import { Server } from '@common-utils'
+import { Router } from '@common-utils/Server/Router'
 import { SandboxService } from './Sandbox.service'
-import type { GetSandboxReq, GetSandboxRes } from './Sandbox.types'
+import type { GetSandboxRequest, GetSandboxResponse } from '@api/app'
 
-export const SandboxRouter = express
-    .Router()
-    // One case per answer the client's interceptor can classify, plus a socket the server cuts.
-    .get('/:case', (req: GetSandboxReq, res: GetSandboxRes) => {
+export const SandboxRouter = Router().get<GetSandboxRequest, GetSandboxResponse>(
+    '/:case',
+    (req, res) => {
         if (req.params.case === 'network') {
             req.socket.destroy()
             return
         }
 
         Server.ApiResponder.ok(res, SandboxService.answer(req.params.case))
-    })
+    },
+)

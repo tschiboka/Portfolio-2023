@@ -1,7 +1,7 @@
 import { Permissions } from '..'
 import { ApiError } from '../../ApiError'
 import { isInstanceOf } from '../../../Predicate'
-import type { CurrentUser } from '@common-types'
+import type { CurrentUser } from '../Permissions.types'
 import type { OwnedResource } from '..'
 import type { Nullable, VoidFunction } from '../../../Generics'
 

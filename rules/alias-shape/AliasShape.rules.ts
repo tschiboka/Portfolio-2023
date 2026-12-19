@@ -1,6 +1,6 @@
 import { AliasShapes, Description } from './AliasShape.constants.js'
 import type { Rule } from 'eslint'
-import type { UnionNode, TypeLike } from './AliasShape.types.js'
+import type { TypeLike } from './AliasShape.types.js'
 
 const Eslint = {
     AliasShape9: {
@@ -15,7 +15,7 @@ const Eslint = {
                 context.sourceCode.getText(node as unknown as Rule.Node)
 
             const check = (node: Rule.Node): void => {
-                const shape = AliasShapes.find(({ matches }) => matches(node as UnionNode, getText))
+                const shape = AliasShapes.find(({ matches }) => matches(node, getText))
                 if (!shape) return
 
                 context.report({ message: shape.message, node })

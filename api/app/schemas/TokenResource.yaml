@@ -1,0 +1,10 @@
+type: object
+required:
+    - token
+    - created
+properties:
+    token:
+        type: string
+    created:
+        type: string
+        format: date-time

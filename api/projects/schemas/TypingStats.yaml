@@ -1,0 +1,33 @@
+type: object
+required:
+    - practiceMode
+    - errorCombinations
+    - speed
+    - accuracy
+    - score
+properties:
+    practiceMode:
+        $ref: './PracticeMode.yaml'
+    errorCombinations:
+        type: array
+        description: The distinct two-character combinations the round mistyped.
+        items:
+            type: string
+    speed:
+        type: object
+        required:
+            - wpm
+            - cpm
+        properties:
+            wpm:
+                type: number
+                description: Words per minute, one decimal place.
+            cpm:
+                type: number
+                description: Characters per minute, one decimal place.
+    accuracy:
+        type: number
+        description: Correct keystrokes as a percentage, one decimal place.
+    score:
+        type: number
+        description: The round's score on a 1000 scale.

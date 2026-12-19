@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { WdaClientSessionState, WdaWsRequest, WdaWsResponse } from '@common-types'
+import type { WdaClientSessionState, WdaWsRequest, WdaWsResponse } from '@api/projects'
 import type { Nullable, VoidFunction } from '@common-utils'
 
 // Re-export shared constants with local names
@@ -9,7 +9,7 @@ export {
     WdaPlayerDerivedStatuses as PlayerDerivedStatus,
     WdaWsRequestTypes as WebSocketRequestType,
     WdaWsResponseTypes as WebSocketResponseType,
-} from '@common-types'
+} from '@api/projects'
 
 // Re-export shared types with local names
 export type {
@@ -27,7 +27,7 @@ export type {
     WdaClientSessionState as WebSocketSessionState,
     WdaWsRequest as WebSocketRequest,
     WdaWsResponse as WebSocketResponse,
-} from '@common-types'
+} from '@api/projects'
 
 export type SessionDefault = { state: WdaClientSessionState }
 

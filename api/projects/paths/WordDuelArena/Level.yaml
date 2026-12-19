@@ -1,0 +1,53 @@
+paths:
+    /projects/word_duel_arena/level:
+        post:
+            operationId: postWdaLevel
+            summary: Stores a level, replacing the one of the same name.
+            tags:
+                - word-duel-arena
+            security:
+                - bearerAuth: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../../schemas/PostWdaLevelPayload.yaml'
+            responses:
+                '200':
+                    description: The stored level, with an OK marker beside it.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        type: object
+                                        required:
+                                            - message
+                                            - level
+                                        properties:
+                                            message:
+                                                type: string
+                                            level:
+                                                $ref: '../../schemas/WdaLevelResource.yaml'
+                '400':
+                    description: The request body is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

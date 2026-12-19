@@ -1,0 +1,49 @@
+paths:
+    /api/user/login:
+        post:
+            operationId: postLogin
+            summary: Answers an auth token, the user and the current settings.
+            tags:
+                - user
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../../schemas/PostLoginPayload.yaml'
+            responses:
+                '200':
+                    description: The session token, the user and the settings.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - token
+                                    - user
+                                    - settings
+                                properties:
+                                    token:
+                                        type: string
+                                    user:
+                                        $ref: '../../schemas/UserResource.yaml'
+                                    settings:
+                                        $ref: '../../schemas/SettingsResource.yaml'
+                '400':
+                    description: The credentials are invalid or the request body is malformed.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '404':
+                    description: No settings exist.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

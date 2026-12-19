@@ -40,8 +40,8 @@ them.
   keeps for a human, each argued through the owning skill rather than from memory:
     - `ui` — is everything below the feature root reaching state through the context?
     - `queries` — do one path's several operations share a subpath?
-    - `types` — does a shared type already express this shape, and has a domain type
-      reached its second consumer without moving to `common/types`?
+    - `types` — does a shared type already express this shape, and has a hand-written
+      type reached its second consumer without moving to its owner's folder?
     - `table` — is persistence opted out deliberately?
     - `auth` — does the guard sit closest to what it protects?
     - `AGENTS.md` — is this one-off generic code, and does anything mutate an

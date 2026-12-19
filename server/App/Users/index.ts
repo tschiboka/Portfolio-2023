@@ -1,5 +1,6 @@
 export { UsersRouter } from './Users.router'
 export { UsersService } from './Users.service'
+export { UsersTransformers } from './Users.transformers'
 export { UsersUtils } from './Users.utils'
 export { UsersRepository } from './Users.repository'
 export { UsersSchema } from './Users.schema'

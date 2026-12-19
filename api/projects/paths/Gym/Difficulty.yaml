@@ -1,0 +1,27 @@
+paths:
+    /projects/gym/difficulty:
+        get:
+            operationId: getGymDifficultyOptions
+            summary: The difficulty levels an exercise can be given.
+            tags:
+                - gym
+            responses:
+                '200':
+                    description: The difficulty options.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - difficulties
+                                properties:
+                                    difficulties:
+                                        type: array
+                                        items:
+                                            $ref: '../../schemas/DifficultyOption.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

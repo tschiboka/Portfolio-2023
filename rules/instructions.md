@@ -47,3 +47,4 @@ It's a tree-shaped representation of your source code that describes what the co
 | `X.rules.ts`      | The rule module, `Rules.Eslint.<Rule>9`, and nothing else.              |
 | `X.registrar.ts`  | `id`, `description`, `scope`, `enabled`, `severity` and `rules`.        |
 | `tests/X.spec.ts` | The `ruleTester` cases, each named `should …`.                          |
+| `X.md`            | The rule's document — from [`template.md`](./template.md).              |

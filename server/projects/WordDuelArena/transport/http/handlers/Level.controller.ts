@@ -1,20 +1,24 @@
 ﻿import { Server, Transformer, isEmpty, ApiMessage } from '@common-utils'
-import { TypedRequest } from '@common-types'
 import { LevelSchema } from '../validation'
 import { LevelRepository } from '../../../infrastructure/persistence/db'
-import type { WdaLevel } from '@common-types'
 import type {
-    GetLevelReq,
-    GetLevelRes,
-    GetLevelsRes,
-    PostLevelReq,
-    PostLevelRes,
-} from '../../../model'
+    GetWdaLevelRequest,
+    GetWdaLevelResponse,
+    GetWdaLevelsRequest,
+    GetWdaLevelsResponse,
+    PostWdaLevelRequest,
+    PostWdaLevelResponse,
+    WdaLevelResource,
+} from '@api/projects'
+import type { TypedRequest, TypedResponse } from '@common-utils/Server/Router'
 
 // The level boundary: the reads and the one validated upsert, through the repository.
 export const LevelController = {
     // Every level, its display name taken from its last target word, with its difficulty.
-    ListLevels: async (_req: TypedRequest, res: GetLevelsRes) => {
+    ListLevels: async (
+        _req: TypedRequest<GetWdaLevelsRequest>,
+        res: TypedResponse<GetWdaLevelsResponse>,
+    ) => {
         const levels = await LevelRepository.findAll()
         if (!levels) throw Server.ApiResponder.internalServerError()
 
@@ -30,15 +34,21 @@ export const LevelController = {
         return Server.ApiResponder.ok(res, { levels: result })
     },
     // One level by name, shaped for the client.
-    GetLevel: async (req: GetLevelReq, res: GetLevelRes) => {
+    GetLevel: async (
+        req: TypedRequest<GetWdaLevelRequest>,
+        res: TypedResponse<GetWdaLevelResponse>,
+    ) => {
         const { name } = req.params
         const level = await LevelRepository.findByName(name)
 
         if (!level) throw Server.ApiResponder.notFound('level')
-        return Server.ApiResponder.ok(res, Transformer.Api.toApiResource<WdaLevel>(level))
+        return Server.ApiResponder.ok(res, Transformer.Api.toApiResource<WdaLevelResource>(level))
     },
     // Validates a level, then upserts it and answers with the stored one.
-    UpsertLevel: async (req: PostLevelReq, res: PostLevelRes) => {
+    UpsertLevel: async (
+        req: TypedRequest<PostWdaLevelRequest>,
+        res: TypedResponse<PostWdaLevelResponse>,
+    ) => {
         const level = req.body
         const { error } = LevelSchema.validate(level)
 

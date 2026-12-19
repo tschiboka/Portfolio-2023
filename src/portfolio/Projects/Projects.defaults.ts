@@ -1,4 +1,4 @@
-import type { ProjectType } from '.'
+import type { ProjectType } from './Projects.types'
 
 export const ProjectsDefaults = {
     // Set the filter to 'featured' to switch this page to a portfolio

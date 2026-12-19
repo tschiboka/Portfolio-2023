@@ -2,7 +2,6 @@ import { render } from '@testing-library/react'
 import { TableAccessor } from './Table.accessor'
 import { Accessor } from '../Accessor'
 import { Table as TableComponent } from '../../Table'
-import type { ReactNode } from 'react'
 import type { Dictionary } from '@common-utils'
 import type { TableProps } from '../../Table'
 
@@ -18,7 +17,7 @@ export const Table = Object.assign(
     },
     {
         Set: {
-            mock: <TData extends Dictionary<ReactNode>, TContext = unknown>(
+            mock: <TData extends Dictionary, TContext = unknown>(
                 props: Partial<TableProps<TData, TContext>> & Dictionary,
             ) =>
                 render(

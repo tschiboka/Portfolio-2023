@@ -1,0 +1,42 @@
+paths:
+    /api/user/session:
+        get:
+            operationId: getSession
+            summary: The current session's user and settings.
+            tags:
+                - user
+            security:
+                - bearerAuth: []
+            responses:
+                '200':
+                    description: The session's user and the app's settings.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - user
+                                    - settings
+                                properties:
+                                    user:
+                                        $ref: '../../schemas/UserResource.yaml'
+                                    settings:
+                                        $ref: '../../schemas/SettingsResource.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '404':
+                    description: The user no longer exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

@@ -33,9 +33,9 @@ Not how a feature calls an endpoint (`queries`), what it does with the result
 ### Endpoints
 
 - One router per domain, mounted once in `App.routes.ts` at its `Paths.Server` path, and exported as `<Domain>Router`.
-- Every route's request and response are typed, declared as a named pair in `<Domain>.types.ts` — `GetFeatureReq` / `GetFeatureRes`, `PostFeatureReq` / `PostFeatureRes`. One pair per route, verb in the name.
+- Routes are declared on `Router()` (from `@common-utils/Server/Router`); each takes its API pair as generics — `.get<GetFeatureRequest, GetFeatureResponse>(path, handler)` — and the handler's `req`/`res` infer without annotations. Never a `Req`/`Res` alias; `<Domain>.types.ts` keeps only the domain's own server shapes (`ISetting`, `SettingsInput`).
 - A handler delegates immediately. It validates and stores nothing.
-- Middleware is per-route, in order: authentication, then authorisation. A route that takes no session says so by carrying none — a token is the proof.
+- Middleware is per-route: a session-only route carries `AuthMiddleware.authenticate`, an admin route carries `AuthMiddleware.requireAdmin` (authenticates, then authorises). A route that takes no session says so by carrying none — a token is the proof.
 - A fixed path is declared before a parameterised one that would match it.
 
 ### Responses
@@ -43,15 +43,22 @@ Not how a feature calls an endpoint (`queries`), what it does with the result
 - Every response goes through `ApiResponder`. A route never calls `res.status` or `res.send` itself.
 - A failure is **thrown** as an `ApiError`, never returned. Everything else is a 500.
 
+### API
+
+- The endpoint's API definition lives under `api/`, owned by `/api`, and changes in the same commit as the route.
+- Declare only the statuses the handler can answer; every failure is the shared `ErrorResponse`.
+- A guarded route declares its security — 401 unauthenticated, 403 unauthorised.
+
 ## Workflow
 
 1. Name the endpoint and the domain that serves it.
-2. Add the fragment to `Paths.Server`.
-3. Declare the route's `Req` / `Res` pair in `<Domain>.types.ts`.
-4. Add the handler to that domain's router.
-5. Mount the router in `App.routes.ts` if the domain is new.
-6. Guard the route, in order.
-7. Hand the request's shape to `queries`.
+2. Add the operation to its API definition (`/api`).
+3. Add the fragment to `Paths.Server`.
+4. Register the route on `Router()` with the API pair as generics — `.get<<Verb><Entity>Request, <Verb><Entity>Response>(path, handler)`; keep server-only shapes in `<Domain>.types.ts`.
+5. Add the handler to that domain's router.
+6. Mount the router in `App.routes.ts` if the domain is new.
+7. Guard the route, in order.
+8. Hand the request's shape to `queries`.
 
 ## File structure
 
@@ -101,7 +108,7 @@ Rules:
 
 ### `<Domain>.router.ts`
 
-Return type: an `express.Router`, exported as `<Domain>Router`.
+Return type: a `Router()`, exported as `<Domain>Router`.
 Example: [`Feature.router.ts`](./Feature.router.ts)
 
 ### `<Domain>.middleware.ts`

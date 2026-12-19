@@ -1,4 +1,4 @@
-import { Navigation } from '.'
+import { Navigation } from './Navigation'
 import type { Dictionary } from '@common-utils'
 
 export type NavigationProps = {

@@ -3,7 +3,7 @@ import { useCallback, useRef } from 'react'
 import { TableHeadConstants } from './TableHead.constants'
 import { TableHeadUtils } from './TableHead.utils'
 import { TableCheckboxHeader } from '../TableCheckbox'
-import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react'
+import type { MouseEvent as ReactMouseEvent } from 'react'
 import type { Dictionary, Nullable } from '@common-utils'
 import type { ResizeState, TableHeadProps } from './TableHead.types'
 import './TableHead.styles.css'
@@ -17,7 +17,7 @@ import './TableHead.styles.css'
  * @example
  * <TableHead columns={columns} hasBreakpoints={false} hasActions={false} sorting={sorting} data={rows} />
  */
-export const TableHead = <TData extends Dictionary<ReactNode>, TContext>({
+export const TableHead = <TData extends Dictionary, TContext>({
     columns,
     hasBreakpoints,
     hasActions,

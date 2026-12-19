@@ -1,6 +1,6 @@
 import { ActivityDetailsModalConstants } from './ActivityDetailsModal.constants'
 import { ActivityDetailsModalDefaults } from './ActivityDetailsModal.defaults'
-import type { ActivityType } from '@common-types'
+import type { ActivityType } from '@api/app'
 
 /**
  * The title a type is shown under.

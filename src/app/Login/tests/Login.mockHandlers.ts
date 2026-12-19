@@ -30,7 +30,7 @@ const postLoginRejected = postLogin.reject(
 /** The refusal that carries no words, so the screen falls back to its own. */
 const postLoginRejectedNoMessage = postLogin.reject(
     Server.HttpStatus.BAD_REQUEST,
-    MockBuilder<ErrorResponse>({ message: undefined }),
+    MockBuilder({ message: undefined }),
 )
 
 export const LoginMockHandlers = {

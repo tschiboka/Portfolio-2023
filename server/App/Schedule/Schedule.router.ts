@@ -1,16 +1,15 @@
-﻿import express from 'express'
-import { Server } from '@common-utils'
+﻿import { Server } from '@common-utils'
+import { Router } from '@common-utils/Server/Router'
 import { ScheduleAuth } from './Schedule.auth'
 import { ScheduleService } from './Schedule.service'
-import type { PostDailyBreakdownReq, PostDailyBreakdownRes } from './Schedule.types'
+import type { PostDailyBreakdownRequest, PostDailyBreakdownResponse } from '@api/app'
 
-export const ScheduleRouter = express
-    .Router()
+export const ScheduleRouter = Router()
     // The daily breakdown email, for cron or an admin.
-    .post(
+    .post<PostDailyBreakdownRequest, PostDailyBreakdownResponse>(
         '/daily-breakdown',
         [ScheduleAuth.cronOrAdmin],
-        async (_req: PostDailyBreakdownReq, res: PostDailyBreakdownRes) => {
+        async (_req, res) => {
             const data = await ScheduleService.triggerDailyBreakdown()
             Server.ApiResponder.created(res, data)
         },

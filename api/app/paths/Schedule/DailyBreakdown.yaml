@@ -1,0 +1,46 @@
+paths:
+    /api/schedule/daily-breakdown:
+        post:
+            operationId: postDailyBreakdown
+            summary: Builds and sends the daily breakdown email.
+            tags:
+                - schedule
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: x-cron-secret
+                  in: header
+                  required: false
+                  description: Cron secret that authorises the call in place of an admin bearer token.
+                  schema:
+                      type: string
+            responses:
+                '201':
+                    description: The daily breakdown email was sent.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - success
+                                properties:
+                                    success:
+                                        type: boolean
+                '401':
+                    description: No valid bearer token or cron secret was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller is not an admin.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

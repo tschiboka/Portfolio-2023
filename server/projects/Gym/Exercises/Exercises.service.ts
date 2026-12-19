@@ -2,7 +2,8 @@
 import { ExercisesRepository } from './Exercises.repository'
 import { ExercisesPermissions } from './Exercises.permissions'
 import { ExercisesSchema } from './Exercises.schema'
-import type { CurrentUser, GymExerciseResource, PatchGymExerciseRequest } from '@common-types'
+import type { GymExerciseResource, PatchGymExercisePayload } from '@api/projects'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { ExerciseValidationInput } from './Exercises.types'
 
 /** Business logic for exercises - persistence via the repository, authorisation via permissions. */
@@ -26,7 +27,7 @@ export const ExercisesService = {
     /** Updates an exercise the user is allowed to modify. */
     update: async (
         id: string,
-        patch: PatchGymExerciseRequest,
+        patch: PatchGymExercisePayload,
         user: CurrentUser,
     ): Promise<GymExerciseResource> => {
         if (!isValidObjectId(id)) throw Server.ApiResponder.invalidId('exercise')

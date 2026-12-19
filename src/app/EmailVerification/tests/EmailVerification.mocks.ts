@@ -1,6 +1,6 @@
+import { PostConfirmResponse } from '@api/app'
 import { MockBuilder } from '@common-ux/Test'
 import { TestMocks } from '@common-mocks'
-import type { PostConfirmResponse } from '@common-types'
 
 export const EmailVerificationMocks = {
     confirm: MockBuilder<PostConfirmResponse>({

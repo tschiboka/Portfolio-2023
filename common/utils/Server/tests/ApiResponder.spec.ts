@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { ApiMessage } from '@common-utils'
 import { ApiResponderTestUtils } from './ApiResponder.spec.utils'
 import { Server } from '..'
 
@@ -11,6 +12,16 @@ describe('ApiResponder error methods', () => {
             expect(result).toBeInstanceOf(Server.ApiError)
             expect(result.status).toBe(Server.HttpStatus.BAD_REQUEST)
             expect(result.message).toBe('Bad Content')
+        })
+
+        it('should title the refusal as an invalid request', () => {
+            const result = Server.ApiResponder.badRequest('Bad Content')
+            expect(result.context.title).toBe(ApiMessage.invalidRequest())
+        })
+
+        it('should let the caller replace the title through its context', () => {
+            const result = Server.ApiResponder.badRequest('Bad Content', { title: 'Custom title' })
+            expect(result.context).toEqual({ title: 'Custom title' })
         })
 
         it('should extract a message from a validation result', () => {
@@ -168,6 +179,7 @@ describe('ApiResponder success methods', () => {
             const { captured, response } = createResponse()
             Server.ApiResponder.text(response, '<<<OK>>>')
             expect(captured.statusCode).toBe(Server.HttpStatus.OK)
+            expect(captured.contentType).toBe('text/plain')
             expect(captured.body).toBe('<<<OK>>>')
         }))
 })

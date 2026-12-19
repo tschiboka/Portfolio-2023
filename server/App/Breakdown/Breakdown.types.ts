@@ -1,5 +1,4 @@
 ﻿import type { Document } from 'mongoose'
-import type { PostBackfillResponse, TypedRequest, TypedResponse } from '@common-types'
 
 /** Mongoose document shape for a daily visit/like breakdown (one per date+path). */
 export type IBreakdown = Document & {
@@ -35,6 +34,3 @@ export type BreakdownBulkOperation = {
         upsert: true
     }
 }
-
-export type PostBackfillReq = TypedRequest
-export type PostBackfillRes = TypedResponse<PostBackfillResponse>

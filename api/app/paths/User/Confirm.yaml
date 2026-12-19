@@ -1,0 +1,49 @@
+paths:
+    /api/user/confirm:
+        post:
+            operationId: postConfirm
+            summary: Confirms a registration token, creating the user.
+            tags:
+                - user
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../../schemas/PostConfirmPayload.yaml'
+            responses:
+                '200':
+                    description: The user was created.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - token
+                                properties:
+                                    token:
+                                        $ref: '../../schemas/TokenResource.yaml'
+                '400':
+                    description: The token is invalid or has expired.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '404':
+                    description: No verification token matches.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '409':
+                    description: A user with that name or email already exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

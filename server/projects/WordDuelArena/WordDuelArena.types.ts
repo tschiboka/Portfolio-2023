@@ -1,6 +1,5 @@
 ﻿// Game state types for Word Duel Arena (server-side)
 import type WebSocket from 'ws'
-import type { Nullable, Dictionary } from '@common-utils'
 import type {
     PlayerRole,
     OptionalPlayerRole,
@@ -11,7 +10,8 @@ import type {
     WdaLevelWordStatus,
     WdaMatchPlayerStatus,
     WdaMatchEndReason,
-} from '@common-types/projects/wda'
+} from '@api/projects'
+import type { Nullable, Dictionary } from '@common-utils'
 
 export type { PlayerRole, OptionalPlayerRole, LastWordAttempt }
 

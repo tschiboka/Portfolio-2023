@@ -1,8 +1,8 @@
 import { TableColumns } from '@common-ux'
 import { CategoriesUtils } from './Categories.utils'
-import type { GetCategoryResponse } from '@common-types'
+import type { CategoryResource } from '@api/app'
 
-export const CategoriesColumns: TableColumns<GetCategoryResponse> = [
+export const CategoriesColumns: TableColumns<CategoryResource> = [
     { header: 'Name', accessor: 'name' },
     {
         header: 'Parent',

@@ -1,0 +1,71 @@
+paths:
+    /api/log:
+        get:
+            operationId: getLog
+            summary: The full log table, or a paginated and sorted page when query parameters are given.
+            tags:
+                - log
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: sortBy
+                  in: query
+                  required: false
+                  description: Field to sort by; timestamp sorts by the entry id.
+                  schema:
+                      type: string
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                - name: limit
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                - name: desc
+                  in: query
+                  required: false
+                  description: '`true` sorts descending.'
+                  schema:
+                      type: string
+                - name: select
+                  in: query
+                  required: false
+                  description: Space-separated fields to project.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: The full table when no query is given, otherwise one page.
+                    content:
+                        application/json:
+                            schema:
+                                oneOf:
+                                    - $ref: '../schemas/LogTable.yaml'
+                                    - $ref: '../schemas/LogPage.yaml'
+                '400':
+                    description: The query is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller is not an admin.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'

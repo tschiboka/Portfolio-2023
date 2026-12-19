@@ -1,0 +1,10 @@
+type: object
+required:
+    - path
+    - likeDate
+properties:
+    path:
+        type: string
+    likeDate:
+        type: string
+        format: date-time

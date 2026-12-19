@@ -2,8 +2,8 @@
 import { PointsService } from './Points.service'
 import { HintService } from './Hint.service'
 import { GameConstants } from '../../config/constants'
+import type { MovePayload } from '@api/projects'
 import type { Optional } from '@common-utils'
-import type { MovePayload } from '@common-types/projects/wda'
 import type { SessionState, PlayerRole, LevelWord } from '../../WordDuelArena.types'
 
 export const MoveService = {

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
-import { Capability, Feature } from '@common-types'
 import { AccessibleProps, InteractiveProps } from '@common-ux/index.types'
+import type { Capability, Feature } from '../AccessGuard'
 
 export type MenuItem = {
     label: string

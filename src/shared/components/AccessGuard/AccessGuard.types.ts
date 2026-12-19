@@ -1,6 +1,11 @@
 import { ReactNode } from 'react'
-import { Capability } from '@common-types'
 import type { Dictionary, Predicate, VoidFunction } from '@common-utils'
+
+/** What a signed-in reader may do. */
+export type Capability = 'admin'
+
+/** The feature flags the front end knows by name. */
+export type Feature = 'xmas2025'
 
 export type AccessMap = {
     capabilities: Capability[]

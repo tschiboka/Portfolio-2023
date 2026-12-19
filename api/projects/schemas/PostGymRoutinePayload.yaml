@@ -1,0 +1,11 @@
+type: object
+required:
+    - name
+    - entries
+properties:
+    name:
+        type: string
+    entries:
+        type: array
+        items:
+            $ref: './GymRoutineEntry.yaml'

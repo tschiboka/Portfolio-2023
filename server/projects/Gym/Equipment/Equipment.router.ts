@@ -1,10 +1,9 @@
-﻿import express from 'express'
-import { Server } from '@common-utils'
+﻿import { Server } from '@common-utils'
+import { Router } from '@common-utils/Server/Router'
 import { EquipmentOptions } from './Equipment.options'
-import type { GetEquipmentOptionsRes, GetEquipmentReq } from './Equipment.types'
+import type { GetGymEquipmentOptionsRequest, GetGymEquipmentOptionsResponse } from '@api/projects'
 
-export const EquipmentRouter = express
-    .Router()
-    .get('/', (_: GetEquipmentReq, res: GetEquipmentOptionsRes) =>
-        Server.ApiResponder.ok(res, { equipment: [...EquipmentOptions] }),
-    )
+export const EquipmentRouter = Router().get<
+    GetGymEquipmentOptionsRequest,
+    GetGymEquipmentOptionsResponse
+>('/', (_, res) => Server.ApiResponder.ok(res, { equipment: [...EquipmentOptions] }))

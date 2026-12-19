@@ -1,0 +1,116 @@
+paths:
+    /projects/gym/exercises/{id}:
+        delete:
+            operationId: deleteGymExercise
+            summary: Deletes an exercise the user is allowed to modify.
+            tags:
+                - gym
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  description: The exercise's id.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: The deletion confirmation.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - message
+                                properties:
+                                    message:
+                                        type: string
+                '400':
+                    description: The id is not a valid exercise id.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller may not modify this exercise.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '404':
+                    description: No exercise with that id exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+
+        patch:
+            operationId: patchGymExercise
+            summary: Updates an exercise the user is allowed to modify.
+            tags:
+                - gym
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  description: The exercise's id.
+                  schema:
+                      type: string
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../../../schemas/PatchGymExercisePayload.yaml'
+            responses:
+                '200':
+                    description: The updated exercise.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../schemas/GymExerciseResource.yaml'
+                '400':
+                    description: The id or the request body is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller may not modify this exercise.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '404':
+                    description: No exercise with that id exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'

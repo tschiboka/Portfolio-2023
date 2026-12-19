@@ -1,5 +1,5 @@
+import type { ActivityFeedContext, ActivityType } from '@api/app'
 import type { PillColor } from '@common-ux'
-import type { ActivityFeedContext, ActivityType } from '@common-types'
 
 /** Every type the pill can carry, with the colour it must take. */
 const types: { type: ActivityType; color: PillColor }[] = [

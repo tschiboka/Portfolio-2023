@@ -19,10 +19,10 @@ export default defineConfig(() => {
         resolve: {
             // WARNING! A new alias belongs in tsconfig.json and rules/aliases.ts too.
             alias: {
+                '@api': path.resolve(rootDir, 'api'),
                 '@app': path.resolve(rootDir, 'src/app'),
                 '@portfolio': path.resolve(rootDir, 'src/portfolio'),
                 '@projects': path.resolve(rootDir, 'src/projects'),
-                '@common-types': path.resolve(rootDir, 'common/types'),
                 '@common-ux': path.resolve(rootDir, 'common/ux'),
                 '@common-utils': path.resolve(rootDir, 'common/utils'),
                 '@common-mocks': path.resolve(rootDir, 'common/mocks'),

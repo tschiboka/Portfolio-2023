@@ -1,0 +1,7 @@
+type: object
+required:
+    - likes
+properties:
+    likes:
+        type: integer
+        description: Number of likes recorded for the requested path.

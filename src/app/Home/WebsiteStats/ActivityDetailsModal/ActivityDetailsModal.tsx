@@ -2,11 +2,11 @@ import { Overlay, Text } from '@common-ux'
 import { ErrorContent, MessageContent } from './components'
 import { ActivityDetailsModalSelectors } from './ActivityDetailsModal.selectors'
 import { ActivityDetailsModalUtils } from './ActivityDetailsModal.utils'
+import type { ActivityEventResource } from '@api/app'
 import type { VoidFunction } from '@common-utils'
-import type { BreakdownRow } from '../BreakdownTable'
 
 type ActivityDetailsModalProps = {
-    row: BreakdownRow
+    row: ActivityEventResource
     onClose: VoidFunction
 }
 

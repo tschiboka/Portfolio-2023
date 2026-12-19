@@ -1,8 +1,8 @@
 import { AxiosError } from 'axios'
 import { useMutation } from '@tanstack/react-query'
+import { PostUserPayload, PostUserResponse } from '@api/app'
 import { Query } from '@common-utils'
 import type { ErrorResponse } from '@common-utils'
-import type { PostUserRequest, PostUserResponse } from '@common-types'
 
 type UsePostProps = {
     onSuccess?: (response: PostUserResponse) => void
@@ -18,7 +18,7 @@ type UsePostProps = {
 const usePost = ({ onSuccess, onError }: UsePostProps = {}) => {
     const request = Query.FeatureQuery().path('RegisterUser').skipToast().build()
 
-    return useMutation<PostUserResponse, AxiosError<ErrorResponse>, PostUserRequest>({
+    return useMutation<PostUserResponse, AxiosError<ErrorResponse>, PostUserPayload>({
         ...request.Post({ onSuccess, onError }),
     })
 }

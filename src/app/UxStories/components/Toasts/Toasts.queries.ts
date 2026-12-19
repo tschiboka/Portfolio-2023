@@ -3,7 +3,7 @@ import { ClientMessage } from '@common-utils'
 import { Query } from '@common-utils/Query'
 import { Notifications } from '@shared-context'
 import type { AxiosError, AxiosResponse } from 'axios'
-import type { GetSandboxResponse } from '@common-types'
+import type { GetSandboxResponse } from '@api/app'
 import type { ErrorResponse } from '@common-utils/Query'
 
 /**

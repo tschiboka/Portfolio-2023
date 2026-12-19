@@ -16,6 +16,10 @@ const createResponse = () => {
             captured.statusCode = code
             return response
         },
+        set: (field: string, value: string) => {
+            if (field.toLowerCase() === 'content-type') captured.contentType = value
+            return response
+        },
         json: (payload: unknown) => {
             captured.body = payload
             captured.sent = true

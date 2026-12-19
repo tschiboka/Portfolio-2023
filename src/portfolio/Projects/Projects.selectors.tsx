@@ -16,9 +16,8 @@ import crayonsImg from '@portfolio/assets/projects/Crayons.png'
 import tschibokaDarkImg from '@portfolio/assets/projects/TschibokaDark.png'
 import adrikaClockImg from '@portfolio/assets/projects/AdrikaClock.png'
 import { Strings } from '@common-utils'
-import { Project } from '.'
 import type { PillColor } from '@common-ux'
-import type { Technology } from './Projects.types'
+import type { Project, Technology } from './Projects.types'
 
 /**
  * Every project the portfolio shows, with the badges and the links each carries.

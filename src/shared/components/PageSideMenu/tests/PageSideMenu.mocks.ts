@@ -1,10 +1,10 @@
 import { TestMocks } from '@common-mocks'
-import { GetLikeResponse, GetVisitResponse, PostLikeResponse } from '@common-types'
+import type { LikeCount, PostLikeResponse, VisitCount } from '@api/app'
 
-const likes: GetLikeResponse = { likes: 0 }
-const likesWithCount: GetLikeResponse = { likes: 5 }
-const visits: GetVisitResponse = { visits: 0 }
-const visitsWithCount: GetVisitResponse = { visits: 42 }
+const likes: LikeCount = { likes: 0 }
+const likesWithCount: LikeCount = { likes: 5 }
+const visits: VisitCount = { visits: 0 }
+const visitsWithCount: VisitCount = { visits: 42 }
 const postLikeSuccess: PostLikeResponse = {
     like: { path: '/projects', likeDate: TestMocks.createdAt },
 }

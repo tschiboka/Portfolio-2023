@@ -9,14 +9,14 @@
         "types": ["vitest/globals"],
         /* WARNING! A new alias belongs in vite.config.ts and rules/aliases.ts too. */
         "paths": {
+            "@api": ["./api"],
+            "@api/*": ["./api/*"],
             "@app": ["./src/app"],
             "@app/*": ["./src/app/*"],
             "@portfolio": ["./src/portfolio"],
             "@portfolio/*": ["./src/portfolio/*"],
             "@projects": ["./src/projects"],
             "@projects/*": ["./src/projects/*"],
-            "@common-types": ["./common/types"],
-            "@common-types/*": ["./common/types/*"],
             "@common-ux": ["./common/ux"],
             "@common-ux/*": ["./common/ux/*"],
             "@common-utils": ["./common/utils"],
@@ -51,6 +51,6 @@
         "noUnusedParameters": true,
         "noFallthroughCasesInSwitch": true
     },
-    "include": ["src", "common", "rules", "public/source/projects"],
+    "include": ["src", "common", "rules", "public/source/projects", "api"],
     "references": [{ "path": "./tsconfig.node.json" }]
 }

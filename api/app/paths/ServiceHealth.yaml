@@ -1,0 +1,25 @@
+paths:
+    /:
+        get:
+            operationId: getHealth
+            summary: The probe uptime monitors read `success` from.
+            tags:
+                - health
+            responses:
+                '200':
+                    description: The service is up.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - success
+                                properties:
+                                    success:
+                                        type: boolean
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'

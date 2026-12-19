@@ -1,6 +1,6 @@
 import { Pill } from '@common-ux'
 import { ActivityTypePillConstants } from './ActivityTypePill.constants'
-import type { ActivityType } from '@common-types'
+import type { ActivityType } from '@api/app'
 
 /**
  * One activity type, drawn as a pill in the colour the types are keyed to.

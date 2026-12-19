@@ -1,9 +1,8 @@
 import { AxiosError } from 'axios'
 import { useMutation } from '@tanstack/react-query'
 import { Query } from '@common-utils'
+import type { PostTypistRoundPayload, PostTypistRoundResponse } from '@api/projects'
 import type { ErrorResponse } from '@common-utils'
-import type { PostTypistRoundResponse } from '@common-types'
-import type { PostRoundRequest } from './Typist.types'
 
 type UsePostProps = {
     onSuccess?: (response: PostTypistRoundResponse) => void
@@ -19,7 +18,7 @@ type UsePostProps = {
 const usePost = ({ onSuccess, onError }: UsePostProps = {}) => {
     const request = Query.FeatureQuery().path('Typist').group('Projects').subpath('/round').build()
 
-    return useMutation<PostTypistRoundResponse, AxiosError<ErrorResponse>, PostRoundRequest>({
+    return useMutation<PostTypistRoundResponse, AxiosError<ErrorResponse>, PostTypistRoundPayload>({
         mutationKey: Query.QueryKey.TypistRound.build(),
         ...request.Post({ onSuccess, onError }),
     })

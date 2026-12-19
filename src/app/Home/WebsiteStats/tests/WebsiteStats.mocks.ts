@@ -1,13 +1,12 @@
 import { MockBuilder, TestMocks } from '@common-mocks'
 import { ErrorResponse, Paths } from '@common-utils'
-import type { ActivityEvent, GetActivityFeedResponse } from '@common-types'
+import type { ActivityEventResource, GetActivityFeedResponse } from '@api/app'
 
-const activityEvent = MockBuilder<ActivityEvent>({
+const activityEvent = MockBuilder<ActivityEventResource>({
     id: TestMocks.activityId,
     datetime: TestMocks.createdAt,
     path: Paths.Client.Portfolio.Home,
     type: 'visit',
-    details: undefined,
 })
 
 const activityFeed = MockBuilder<GetActivityFeedResponse>({

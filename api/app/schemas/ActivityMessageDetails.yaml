@@ -1,0 +1,23 @@
+type: object
+required:
+    - name
+    - email
+    - phone
+    - message
+    - isRead
+properties:
+    name:
+        type: string
+        description: The name the sender gave.
+    email:
+        type: string
+        description: The address the sender gave.
+    phone:
+        type: [string, 'null']
+        description: The number the sender gave, or null when they left none.
+    message:
+        type: string
+        description: What the sender wrote.
+    isRead:
+        type: boolean
+        description: Whether the message has been read.

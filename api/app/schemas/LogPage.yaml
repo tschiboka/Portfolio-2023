@@ -1,0 +1,12 @@
+type: object
+required:
+    - log
+    - total
+properties:
+    log:
+        type: array
+        items:
+            $ref: './LogResource.yaml'
+    total:
+        type: integer
+        description: Total number of log entries, across every page.

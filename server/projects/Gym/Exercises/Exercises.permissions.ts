@@ -1,5 +1,5 @@
 ﻿import { Server } from '@common-utils'
-import type { CurrentUser } from '@common-types'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { ExerciseOwnership } from './Exercises.types'
 
 /** Authorisation rules for exercises. */

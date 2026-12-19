@@ -1,0 +1,70 @@
+paths:
+    /api/visit:
+        get:
+            operationId: getVisit
+            summary: Visit counts — the summary by path, or the count for one path.
+            tags:
+                - visit
+            parameters:
+                - name: path
+                  in: query
+                  required: false
+                  description: When given, returns that path's count instead of the summary.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: The summary when no path is given, otherwise the path's count.
+                    content:
+                        application/json:
+                            schema:
+                                oneOf:
+                                    - $ref: '../schemas/VisitSummary.yaml'
+                                    - $ref: '../schemas/VisitCount.yaml'
+                '400':
+                    description: The query is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+        post:
+            operationId: postVisit
+            summary: Records a visit and upserts the daily aggregate.
+            tags:
+                - visit
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../schemas/PostVisitPayload.yaml'
+            responses:
+                '201':
+                    description: The recorded visit.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - visit
+                                properties:
+                                    visit:
+                                        $ref: '../schemas/VisitResource.yaml'
+                '400':
+                    description: The request body is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'

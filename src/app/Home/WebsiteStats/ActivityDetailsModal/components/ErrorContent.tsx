@@ -1,6 +1,6 @@
 import { Box, Code, CodeText, Stack, Text } from '@common-ux'
 import { Field } from './Field'
-import type { ActivityErrorDetails } from '@common-types'
+import type { ActivityErrorDetails } from '@api/app'
 
 /**
  * The body an error row opens: what failed, and the stack when the log carries one.

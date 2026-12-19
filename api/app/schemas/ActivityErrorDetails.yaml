@@ -1,0 +1,15 @@
+type: object
+required:
+    - name
+    - message
+    - stack
+properties:
+    name:
+        type: string
+        description: The call that failed, or `unknown` when it went unnamed.
+    message:
+        type: string
+        description: What went wrong.
+    stack:
+        type: string
+        description: The stack trace.

@@ -1,0 +1,86 @@
+paths:
+    /api/settings:
+        get:
+            operationId: getSettings
+            summary: App settings governing registration, features, sessions and maintenance.
+            tags:
+                - settings
+            responses:
+                '200':
+                    description: The current settings.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - settings
+                                properties:
+                                    settings:
+                                        $ref: '../schemas/SettingsResource.yaml'
+                '404':
+                    description: No settings exist.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+        post:
+            operationId: postSettings
+            summary: Creates the settings when none exist.
+            tags:
+                - settings
+            security:
+                - bearerAuth: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../schemas/PostSettingsPayload.yaml'
+            responses:
+                '201':
+                    description: The created settings.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - settings
+                                properties:
+                                    settings:
+                                        $ref: '../schemas/SettingsResource.yaml'
+                '400':
+                    description: The request body is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller is not an admin.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '409':
+                    description: Settings already exist.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'

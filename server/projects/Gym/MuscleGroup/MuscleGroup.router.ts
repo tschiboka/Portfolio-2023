@@ -1,10 +1,12 @@
-﻿import express from 'express'
-import { Server } from '@common-utils'
+﻿import { Server } from '@common-utils'
+import { Router } from '@common-utils/Server/Router'
 import { MuscleGroupOptions } from './MuscleGroup.options'
-import type { GetMuscleGroupOptionsRes, GetMuscleGroupReq } from './MuscleGroup.types'
+import type {
+    GetGymMuscleGroupOptionsRequest,
+    GetGymMuscleGroupOptionsResponse,
+} from '@api/projects'
 
-export const MuscleGroupRouter = express
-    .Router()
-    .get('/', (_: GetMuscleGroupReq, res: GetMuscleGroupOptionsRes) =>
-        Server.ApiResponder.ok(res, { muscleGroups: MuscleGroupOptions }),
-    )
+export const MuscleGroupRouter = Router().get<
+    GetGymMuscleGroupOptionsRequest,
+    GetGymMuscleGroupOptionsResponse
+>('/', (_, res) => Server.ApiResponder.ok(res, { muscleGroups: MuscleGroupOptions }))

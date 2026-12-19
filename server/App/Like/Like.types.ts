@@ -1,13 +1,4 @@
 ﻿import type { Document } from 'mongoose'
-import type {
-    GetLikeQuery,
-    GetLikeResponse,
-    GetLikeSummaryResponse,
-    PostLikeRequest,
-    PostLikeResponse,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
 
 /** Mongoose document shape for a like. */
 export type ILike = Document & {
@@ -19,9 +10,3 @@ export type ILike = Document & {
 export type LikeInput = {
     path: string
 }
-
-export type GetLikeReq = TypedRequest<{ query: GetLikeQuery }>
-export type GetLikeRes = TypedResponse<GetLikeSummaryResponse | GetLikeResponse>
-
-export type PostLikeReq = TypedRequest<{ body: PostLikeRequest }>
-export type PostLikeRes = TypedResponse<PostLikeResponse>

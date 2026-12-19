@@ -1,18 +1,5 @@
 ﻿import type { ObjectId } from 'mongodb'
 import type { Document } from 'mongoose'
-import type {
-    GetSessionResponse,
-    GetUserResponse,
-    GetUsersResponse,
-    PostConfirmRequest,
-    PostConfirmResponse,
-    PostLoginRequest,
-    PostLoginResponse,
-    PostUserRequest,
-    PostUserResponse,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
 
 /** Mongoose document shape for a user. `Document<ObjectId>` types `_id`, which defaults to `any`. */
 export type IUser = Document<ObjectId> & {
@@ -65,25 +52,3 @@ export type RegistrationPayload = {
     active: boolean
     verified: boolean
 }
-
-// /api/user
-export type GetUsersReq = TypedRequest
-export type GetUsersRes = TypedResponse<GetUsersResponse>
-
-export type GetUserReq = TypedRequest<{ params: { id: string } }>
-export type GetUserRes = TypedResponse<GetUserResponse>
-
-export type PostUserReq = TypedRequest<{ body: PostUserRequest }>
-export type PostUserRes = TypedResponse<PostUserResponse>
-
-// /api/login
-export type PostLoginReq = TypedRequest<{ body: PostLoginRequest }>
-export type PostLoginRes = TypedResponse<PostLoginResponse>
-
-// /api/confirm
-export type PostConfirmReq = TypedRequest<{ body: PostConfirmRequest }>
-export type PostConfirmRes = TypedResponse<PostConfirmResponse>
-
-// /api/session
-export type SessionReq = TypedRequest
-export type SessionRes = TypedResponse<GetSessionResponse>

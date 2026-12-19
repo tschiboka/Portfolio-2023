@@ -1,0 +1,20 @@
+paths:
+    /projects/xmas_2025/message/device:
+        get:
+            operationId: getXmasDeviceMessage
+            summary: The next message the device should show, unread first.
+            tags:
+                - xmas
+            responses:
+                '200':
+                    description: The device marker carrying one message as name:message:isRead.
+                    content:
+                        text/plain:
+                            schema:
+                                type: string
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'

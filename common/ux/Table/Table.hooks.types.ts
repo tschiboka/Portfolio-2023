@@ -1,14 +1,14 @@
-import type { Paging, SortDirection, TableSortState } from '@common-types'
 import type { Dictionary } from '@common-utils'
+import type { SortDirection, TablePagingState, TableSortingState } from '@common-utils/Table'
 import type { TableFilteringInput } from './Table.types'
 import type { FilterDefinitions } from './TableFilter'
 
-export type { SortDirection, TableSortState, Paging } from '@common-types'
+export type { SortDirection, TablePagingState, TableSortingState } from '@common-utils/Table'
 
 export type TableState<TFilters extends Dictionary> = {
     filters: TFilters
-    sorting: TableSortState
-    pagination: Paging
+    sorting: TableSortingState
+    pagination: TablePagingState
 }
 
 export type UrlPersistenceConfig = {
@@ -21,7 +21,7 @@ export type UrlPersistenceConfig = {
 export type UseTableConfig<TFilters extends Dictionary, TParams> = {
     filters?: FilterDefinitions<TFilters>
     sorting?: {
-        default?: TableSortState
+        default?: TableSortingState
     }
     pagination?: {
         pageSize?: number

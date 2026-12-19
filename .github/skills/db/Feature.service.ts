@@ -1,9 +1,10 @@
 // @ts-nocheck — skill example, outside the tsconfig include.
 
-import type { CurrentUser, GetFeatureResponse, PostFeatureRequest } from '@common-types'
 import { ApiMessage, ApiResponder } from '@common-utils'
 import { FeatureRepository } from './Feature.repository'
 import { FeatureSchema } from './Feature.schema'
+import type { GetFeatureResponse, PostFeatureRequest } from '@api/app'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { IFeature } from './Feature.types'
 
 // The layer the route calls. It owns the business rules and the validation;

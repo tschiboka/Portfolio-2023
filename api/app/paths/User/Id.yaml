@@ -1,0 +1,47 @@
+paths:
+    /api/user/{id}:
+        get:
+            operationId: getUser
+            summary: One user by id.
+            tags:
+                - user
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  description: The user's id.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: The requested user.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../schemas/UserResource.yaml'
+                '400':
+                    description: The id is not a valid user id.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '404':
+                    description: No user with that id exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

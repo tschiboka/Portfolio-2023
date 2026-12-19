@@ -1,13 +1,9 @@
 // @ts-nocheck — skill example, outside the tsconfig include.
 
 import type { Document, Types } from 'mongoose'
+import type { GetFeatureResponse, PostFeatureRequest } from '@api/app'
 import type { Optional } from '@common-utils'
-import type {
-    GetFeatureResponse,
-    PostFeatureRequest,
-    TypedRequest,
-    TypedResponse,
-} from '@common/types'
+import type { TypedRequest, TypedResponse } from '@common-utils/Server/Router'
 
 // Four roles, each with its own job. They are not interchangeable, and the
 // narrowing is deliberate.

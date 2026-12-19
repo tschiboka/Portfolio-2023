@@ -4,11 +4,11 @@ import { RoutinesRepository } from './Routines.repository'
 import { RoutinesPermissions } from './Routines.permissions'
 import { RoutinesSchema } from './Routines.schema'
 import type {
-    CurrentUser,
     GymRoutineResource,
-    PatchGymRoutineRequest,
-    PostGymRoutineRequest,
-} from '@common-types'
+    PatchGymRoutinePayload,
+    PostGymRoutinePayload,
+} from '@api/projects'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { RoutineValidationInput } from './Routines.types'
 
 /** Business logic for routines - persistence via the repository, authorisation via permissions. */
@@ -20,7 +20,7 @@ export const RoutinesService = {
     },
     /** Creates a user-owned routine from validated input. */
     create: async (
-        input: PostGymRoutineRequest,
+        input: PostGymRoutinePayload,
         user: CurrentUser,
     ): Promise<GymRoutineResource> => {
         const result = RoutinesSchema.validate({
@@ -46,7 +46,7 @@ export const RoutinesService = {
     /** Updates a routine the user is allowed to modify. */
     update: async (
         id: string,
-        patch: PatchGymRoutineRequest,
+        patch: PatchGymRoutinePayload,
         user: CurrentUser,
     ): Promise<GymRoutineResource> => {
         if (!isValidObjectId(id)) throw Server.ApiResponder.invalidId('routine')

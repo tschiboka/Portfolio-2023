@@ -1,15 +1,7 @@
 ﻿import type { ObjectId } from 'mongodb'
 import type { Document } from 'mongoose'
-import type { Dictionary, Nullable, WithoutId } from '@common-utils'
-import type {
-    GetGymUserRoutinesResponse,
-    GymRoutineSource,
-    GymRoutineResource,
-    PatchGymRoutineRequest,
-    PostGymRoutineRequest,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
+import type { GymRoutineResource, GymRoutineSource } from '@api/projects'
+import type { Nullable, WithoutId } from '@common-utils'
 
 /** Mongoose document shape for a gym routine. */
 export type IGymRoutine = Document & {
@@ -29,22 +21,3 @@ export type RoutineOwnership = {
     source: GymRoutineSource
     ownerId?: Nullable<{ toString: () => string }>
 }
-
-export type GetRoutinesRes = TypedResponse<GetGymUserRoutinesResponse>
-
-export type GetRoutineReq = TypedRequest
-
-export type PostRoutineReq = TypedRequest<{
-    body: PostGymRoutineRequest
-    params: Dictionary<string>
-}>
-export type PostRoutineRes = TypedResponse
-
-export type PatchRoutineReq = TypedRequest<{
-    body: PatchGymRoutineRequest
-    params: { id: string }
-}>
-export type PatchRoutineRes = TypedResponse
-
-export type DeleteRoutineReq = TypedRequest<{ params: { id: string } }>
-export type DeleteRoutineRes = TypedResponse

@@ -2,35 +2,36 @@
 import { UsersRepository } from './Users.repository'
 import { UsersSchema } from './Users.schema'
 import { UsersAuth } from './Users.auth'
+import { UsersTransformers } from './Users.transformers'
 import { UsersUtils } from './Users.utils'
 import { SettingsService } from '../Settings'
 import { TokenModel } from '../Token'
-import type { Dictionary } from '@common-utils'
 import type {
-    CurrentUser,
     GetSessionResponse,
-    PostConfirmRequest,
+    PostConfirmPayload,
     PostConfirmResponse,
-    PostLoginRequest,
+    PostLoginPayload,
     PostLoginResponse,
-    PostUserRequest,
-    User,
-} from '@common-types'
+    PostUserPayload,
+    UserResource,
+} from '@api/app'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
+import type { Dictionary } from '@common-utils'
 import type { IUser } from './Users.types'
 
 /** Business logic for users & auth - persistence via the repository, validation via the schema. */
 export const UsersService = {
     /** Mongoose types `toObject()` as `any`; this is the one place that boundary is closed. */
-    toUser: (doc: IUser): User => doc.toObject() as User,
+    toUser: (doc: IUser): UserResource => doc.toObject() as UserResource,
     /** Lists all users (admin-facing). */
-    list: async (): Promise<User[]> => {
+    list: async (): Promise<UserResource[]> => {
         const users = await UsersRepository.find()
         if (isEmpty(users)) throw Server.ApiResponder.notFound('users')
 
         return users.map(UsersService.toUser)
     },
     /** Returns a single user by id. */
-    get: async (id: string): Promise<User> => {
+    get: async (id: string): Promise<UserResource> => {
         if (!isValidObjectId(id)) throw Server.ApiResponder.invalidId('user')
         const user = await UsersRepository.findById(id)
 
@@ -38,7 +39,7 @@ export const UsersService = {
         return UsersService.toUser(user)
     },
     /** Registers a new user, sending a confirmation email. */
-    register: async (input: PostUserRequest): Promise<string> => {
+    register: async (input: PostUserPayload): Promise<string> => {
         const { fullName, userName, email, password: plainPassword } = input
         const { error } = UsersSchema.validateUser(input)
         if (error) throw Server.ApiResponder.badRequest(error)
@@ -77,7 +78,7 @@ export const UsersService = {
         return ApiMessage.sent('confirmation email')
     },
     /** Confirms a registration token and creates the user. */
-    confirm: async (input: PostConfirmRequest): Promise<PostConfirmResponse> => {
+    confirm: async (input: PostConfirmPayload): Promise<PostConfirmResponse> => {
         const { error } = UsersSchema.validateToken({ token: input.token })
         if (error) throw Server.ApiResponder.badRequest(error)
 
@@ -100,10 +101,10 @@ export const UsersService = {
 
         const user = UsersRepository.create(activeUser)
         await UsersRepository.save(user)
-        return { token }
+        return { token: UsersTransformers.toTokenResource(token) }
     },
     /** Logs a user in, returning an auth token, the user and current settings. */
-    login: async (input: PostLoginRequest): Promise<PostLoginResponse> => {
+    login: async (input: PostLoginPayload): Promise<PostLoginResponse> => {
         const { error } = UsersSchema.validateLogin(input)
         if (error) throw Server.ApiResponder.badRequest(error)
 

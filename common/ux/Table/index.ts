@@ -6,8 +6,8 @@ export type * from './TableFilter'
 export type {
     TableControl,
     UseTableConfig,
-    TableSortState,
-    Paging,
+    TableSortingState,
+    TablePagingState,
     TableState,
 } from './Table.hooks.types'
 export type * from './Table.types'

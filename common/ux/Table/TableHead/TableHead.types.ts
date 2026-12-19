@@ -1,8 +1,7 @@
-import type { ReactNode } from 'react'
 import type { Dictionary } from '@common-utils'
 import type { TableColumns, TableSelection, TableSorting } from '../Table.types'
 
-export type TableHeadProps<TData extends Dictionary<ReactNode>, TContext> = {
+export type TableHeadProps<TData extends Dictionary, TContext> = {
     columns: TableColumns<TData, TContext>
     hasBreakpoints: boolean
     hasActions: boolean

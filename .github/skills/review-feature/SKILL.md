@@ -33,8 +33,8 @@ result (`/review-file` returns it), nor the fixes (`/address`, `/implement`).
     - _Generalisation_ — is the difference between them data rather than code?
     - _Drift_ — do they solve one problem two ways: naming, error handling, state shape?
     - _Contract_ — has a request/response pair two features share diverged?
-    - _Promotion_ — has a domain type or helper reached its second consumer without
-      moving to `common/types` or `common/utils`? A single file cannot see this.
+    - _Promotion_ — has a hand-written type or helper reached its second consumer
+      without moving to the module that owns it? A single file cannot see this.
 - **Scope is confirmed, not assumed.** A boundary that is unclear, or that spans
   more than one folder, gets granular options before any file is opened.
 - **Never invent a rule**, and state what could not be verified — as in

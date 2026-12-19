@@ -14,7 +14,7 @@ import { TableUtils } from '../Table.utils'
 import type { Dictionary, Optional } from '@common-utils'
 import './TableBody.styles.css'
 
-type TableBodyProps<TData extends Dictionary<ReactNode>, TContext> = {
+type TableBodyProps<TData extends Dictionary, TContext> = {
     data: TData[]
     columns: TableColumns<TData, TContext>
     context?: TContext
@@ -36,7 +36,7 @@ type TableBodyProps<TData extends Dictionary<ReactNode>, TContext> = {
  * @example
  * <TableBody data={rows} columns={columns} hasBreakpoints={false} hiddenColumns={[]} />
  */
-export const TableBody = <TData extends Dictionary<ReactNode>, TContext>({
+export const TableBody = <TData extends Dictionary, TContext>({
     data,
     columns,
     context,

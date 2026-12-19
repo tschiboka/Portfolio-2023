@@ -1,10 +1,9 @@
-import { ReactNode } from 'react'
 import { TableColumns } from '../Table.types'
 import { TableUtils } from '../Table.utils'
 import { Stack } from '../../Layout'
 import type { Dictionary } from '@common-utils'
 
-type ExpandedRowProps<TData extends Dictionary<ReactNode>, TContext> = {
+type ExpandedRowProps<TData extends Dictionary, TContext> = {
     row: TData
     index: number
     data: TData[]
@@ -23,7 +22,7 @@ type ExpandedRowProps<TData extends Dictionary<ReactNode>, TContext> = {
  * @example
  * <ExpandedRow row={row} index={0} data={rows} columns={columns} colSpan={4} hasSelection />
  */
-export const ExpandedRow = <TData extends Dictionary<ReactNode>, TContext>({
+export const ExpandedRow = <TData extends Dictionary, TContext>({
     row,
     index,
     data,

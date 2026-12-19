@@ -1,0 +1,26 @@
+type: object
+required:
+    - maxUsers
+    - enableMaintenanceMode
+    - enableUserRegistration
+    - enabledFeatures
+    - registrationTokensExpireInMs
+    - sessionTokensExpireInMs
+    - sessionHeartbeatInMs
+properties:
+    maxUsers:
+        type: number
+    enableMaintenanceMode:
+        type: boolean
+    enableUserRegistration:
+        type: boolean
+    enabledFeatures:
+        type: array
+        items:
+            type: string
+    registrationTokensExpireInMs:
+        type: number
+    sessionTokensExpireInMs:
+        type: number
+    sessionHeartbeatInMs:
+        type: number

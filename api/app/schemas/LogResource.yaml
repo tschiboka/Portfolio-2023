@@ -1,0 +1,18 @@
+type: object
+required:
+    - _id
+    - timestamp
+    - name
+    - message
+    - stack
+properties:
+    _id:
+        type: string
+    timestamp:
+        type: string
+    name:
+        type: string
+    message:
+        type: string
+    stack:
+        type: string

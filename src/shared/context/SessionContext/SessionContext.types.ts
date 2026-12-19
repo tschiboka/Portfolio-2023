@@ -1,10 +1,10 @@
-import { Settings, User } from '@common-types'
 import type { ReactNode } from 'react'
+import type { SettingsResource, UserResource } from '@api/app'
 import type { VoidFunction } from '@common-utils'
 
 export type Session = {
-    user?: User
-    settings?: Settings
+    user?: UserResource
+    settings?: SettingsResource
     token?: string
 }
 

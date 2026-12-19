@@ -1,0 +1,36 @@
+type: string
+enum:
+    - bodyweight
+    - barbell
+    - ez_bar
+    - trap_bar
+    - dumbbell
+    - kettlebell
+    - weight_plate
+    - cable
+    - smith_machine
+    - machine
+    - bench
+    - power_rack
+    - squat_rack
+    - resistance_band
+    - mini_band
+    - trx
+    - pull_up_bar
+    - dip_station
+    - treadmill
+    - exercise_bike
+    - rowing_machine
+    - elliptical
+    - stair_climber
+    - ski_erg
+    - battle_rope
+    - medicine_ball
+    - slam_ball
+    - sandbag
+    - plyo_box
+    - sled
+    - jump_rope
+    - stability_ball
+    - foam_roller
+    - step

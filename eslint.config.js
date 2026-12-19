@@ -26,7 +26,7 @@ const scopedRules = Object.entries(scopes).map(([ruleId, scope]) => ({
 const styleFiles = ['**/*.{css,scss}']
 
 export default tseslint.config(
-    { ignores: ['public/**', '**/dist/**', '.github/**', '.opencode/**'] },
+    { ignores: ['public/**', '**/dist/**', '.github/**', '.opencode/**', 'api/**/generated/**'] },
     { ...js.configs.recommended, ignores: styleFiles },
     {
         languageOptions: { parserOptions: { tsconfigRootDir: rootDir } },

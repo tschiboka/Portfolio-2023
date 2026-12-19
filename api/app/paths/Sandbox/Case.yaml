@@ -1,0 +1,45 @@
+paths:
+    /api/sandbox/{case}:
+        get:
+            operationId: getSandbox
+            summary: Answers a deliberately chosen case, so the client's failure handling can be shown working.
+            tags:
+                - sandbox
+            parameters:
+                - name: case
+                  in: path
+                  required: true
+                  description: The case to answer — success, bad-request, invalid-request, forbidden, server, network or unauthorized.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: The case answered as a success.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../schemas/SandboxResource.yaml'
+                '400':
+                    description: The case names a refused request.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '401':
+                    description: The case names an unauthorised session.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '403':
+                    description: The case names a forbidden caller.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: The case names a server failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

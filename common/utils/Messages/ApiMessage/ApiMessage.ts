@@ -19,6 +19,7 @@ export const ApiMessage = {
     expired: (field: string) => `${Strings.capitalise(field)} expired`,
     unavailable: (resource: string) => `${Strings.capitalise(resource)} unavailable`,
     badRequest: (message: string) => message,
+    invalidRequest: () => 'Invalid request',
     unauthorized: (reason: string) => reason,
     conflict: (message: string) => message,
     internalServerError: (message = 'Internal Server Error') => message,

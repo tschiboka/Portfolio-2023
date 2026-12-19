@@ -1,0 +1,49 @@
+paths:
+    /api/log/{ids}:
+        delete:
+            operationId: deleteLog
+            summary: Deletes a comma-separated batch of logs.
+            tags:
+                - log
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: ids
+                  in: path
+                  required: true
+                  description: Comma-separated log ids.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: How many logs were deleted.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - acknowledged
+                                    - deletedCount
+                                properties:
+                                    acknowledged:
+                                        type: boolean
+                                    deletedCount:
+                                        type: integer
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller is not an admin.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

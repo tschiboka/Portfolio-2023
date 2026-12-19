@@ -1,7 +1,7 @@
 // @ts-nocheck — skill example, outside the tsconfig include.
 
 // A generic type in `common/utils/Generics/`. It says nothing about the domain —
-// which is the test for living here rather than in `common/types/`.
+// which is the test for living here rather than beside the code that uses it.
 export type Nil = null | undefined
 
 /** T | undefined — a value that may be omitted. */
@@ -20,6 +20,6 @@ export type Dictionary<T = unknown> = Record<string, T>
  * The three homes, side by side:
  *
  *   Generic   — no domain meaning                 `common/utils/Generics/`   `@common-utils`
- *   Domain    — a second feature consumes it      `common/types/`           `@common-types`
+ *   Wire      — a request or response shape       `api/<project>/`           `@api/app`, `@api/projects`
  *   Local     — only this feature uses it         `<Feature>.types.ts`      local relative
  */

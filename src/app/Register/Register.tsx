@@ -5,8 +5,8 @@ import { Screen } from '@shared-components/Screen/Screen'
 import { ClientMessage, isTruthy, Paths, Query } from '@common-utils'
 import { Form, Heading, LoadingIndicator, Main, Paragraph, Spacer } from '@common-ux'
 import { RegisterSchema } from './Register.schema'
-import { RegistrationFormData } from './Register.types'
 import { RegisterQueries } from './Register.queries'
+import type { RegistrationFormData } from './Register.types'
 import './Register.scss'
 
 type RegisterProps = {

@@ -1,7 +1,7 @@
 import { MockBuilder } from '@common-ux/Test'
 import { TestMocks } from '@common-mocks'
 import { Paths } from '@common-utils'
-import type { PostVisitResponse } from '@common-types'
+import type { PostVisitResponse } from '@api/app'
 
 /** Base visit response, recorded against the client home route. */
 const postVisit = MockBuilder<PostVisitResponse>({

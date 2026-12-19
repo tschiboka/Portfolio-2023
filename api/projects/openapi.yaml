@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info:
+    title: Tschiboka Hub — Projects API
+    version: 4.1.0
+servers:
+    - url: /
+paths:
+    /projects/gym/difficulty:
+        $ref: './paths/Gym/Difficulty.yaml#/paths/~1projects~1gym~1difficulty'
+    /projects/gym/equipment:
+        $ref: './paths/Gym/Equipment.yaml#/paths/~1projects~1gym~1equipment'
+    /projects/gym/exercises:
+        $ref: './paths/Gym/Exercises.yaml#/paths/~1projects~1gym~1exercises'
+    /projects/gym/exercises/{id}:
+        $ref: './paths/Gym/Exercises/Id.yaml#/paths/~1projects~1gym~1exercises~1{id}'
+    /projects/gym/muscle-group:
+        $ref: './paths/Gym/MuscleGroup.yaml#/paths/~1projects~1gym~1muscle-group'
+    /projects/gym/routines:
+        $ref: './paths/Gym/Routines.yaml#/paths/~1projects~1gym~1routines'
+    /projects/gym/routines/{id}:
+        $ref: './paths/Gym/Routines/Id.yaml#/paths/~1projects~1gym~1routines~1{id}'
+    /projects/typist/round:
+        $ref: './paths/Typist/Round.yaml#/paths/~1projects~1typist~1round'
+    /projects/word_duel_arena/level:
+        $ref: './paths/WordDuelArena/Level.yaml#/paths/~1projects~1word_duel_arena~1level'
+    /projects/word_duel_arena/level/name:
+        $ref: './paths/WordDuelArena/Level/Name.yaml#/paths/~1projects~1word_duel_arena~1level~1name'
+    /projects/word_duel_arena/level/name/{name}:
+        $ref: './paths/WordDuelArena/Level/Name/Name.yaml#/paths/~1projects~1word_duel_arena~1level~1name~1{name}'
+    /projects/word_duel_arena/word/anagrams:
+        $ref: './paths/WordDuelArena/Word/Anagrams.yaml#/paths/~1projects~1word_duel_arena~1word~1anagrams'
+    /projects/word_duel_arena/word/frequencies:
+        $ref: './paths/WordDuelArena/Word/Frequencies.yaml#/paths/~1projects~1word_duel_arena~1word~1frequencies'
+    /projects/word_duel_arena/word/list:
+        $ref: './paths/WordDuelArena/Word/List.yaml#/paths/~1projects~1word_duel_arena~1word~1list'
+    /projects/xmas_2025:
+        $ref: './paths/Xmas2025.yaml#/paths/~1projects~1xmas_2025'
+    /projects/xmas_2025/candles:
+        $ref: './paths/Xmas2025/Candles.yaml#/paths/~1projects~1xmas_2025~1candles'
+    /projects/xmas_2025/candles/device:
+        $ref: './paths/Xmas2025/Candles/Device.yaml#/paths/~1projects~1xmas_2025~1candles~1device'
+    /projects/xmas_2025/device:
+        $ref: './paths/Xmas2025/Device.yaml#/paths/~1projects~1xmas_2025~1device'
+    /projects/xmas_2025/message:
+        $ref: './paths/Xmas2025/Message.yaml#/paths/~1projects~1xmas_2025~1message'
+    /projects/xmas_2025/message/device:
+        $ref: './paths/Xmas2025/Message/Device.yaml#/paths/~1projects~1xmas_2025~1message~1device'
+    /projects/xmas_2025/message/device/markread:
+        $ref: './paths/Xmas2025/Message/Device/Markread.yaml#/paths/~1projects~1xmas_2025~1message~1device~1markread'

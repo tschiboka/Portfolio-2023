@@ -2,11 +2,11 @@
 
 import { ClientTransformers } from '@common-utils'
 import type { Optional } from '@common-utils'
-import type { PostFeatureMessageRequest } from '@common-types'
+import type { PostFeatureMessagePayload } from '@api/app'
 import type { FeatureFormData } from './Feature.types'
 
 /** Form → API payload. One verb per request the feature makes. */
-const Post = (data: FeatureFormData, context?: Optional<unknown>): PostFeatureMessageRequest => ({
+const Post = (data: FeatureFormData, context?: Optional<unknown>): PostFeatureMessagePayload => ({
     ...data,
     field1: data.field1,
     field2: data.field2.fn(),

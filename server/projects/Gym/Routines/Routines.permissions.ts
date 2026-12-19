@@ -1,5 +1,5 @@
 ﻿import { Server } from '@common-utils'
-import type { CurrentUser } from '@common-types'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { RoutineOwnership } from './Routines.types'
 
 /** Authorisation rules for routines. */

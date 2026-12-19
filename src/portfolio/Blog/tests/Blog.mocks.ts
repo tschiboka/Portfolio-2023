@@ -1,7 +1,7 @@
 import { blogArticles } from '@portfolio/Article'
-import type { GetLikeSummaryResponse, GetVisitSummaryResponse } from '@common-types'
+import type { LikeSummary, VisitSummary } from '@api/app'
 
-const visits: GetVisitSummaryResponse = {
+const visits: VisitSummary = {
     visits: {
         '/blog/riffmaster': 120,
         '/blog/sounds-with-howler': 85,
@@ -17,7 +17,7 @@ const visits: GetVisitSummaryResponse = {
     },
 }
 
-const likes: GetLikeSummaryResponse = {
+const likes: LikeSummary = {
     likes: {
         '/blog/riffmaster': 12,
         '/blog/sounds-with-howler': 8,

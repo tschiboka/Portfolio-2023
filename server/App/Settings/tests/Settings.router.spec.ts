@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Server, ApiMessage } from '@common-utils'
+import { SettingsMocks } from './Settings.mocks'
 import { SettingsTestUtils } from './Settings.spec.utils'
 import { ServerTest } from '../../../tests/ServerTest'
 
@@ -22,6 +23,8 @@ describe('SettingsRouter', () => {
             createApp(),
             '/api/settings',
             'POST',
+            {},
+            SettingsMocks.valid.build(),
         )
 
         expect(status).toBe(Server.HttpStatus.UNAUTHORIZED)
@@ -37,6 +40,7 @@ describe('SettingsRouter', () => {
             '/api/settings',
             'POST',
             { 'x-auth-token': buildToken(false) },
+            SettingsMocks.valid.build(),
         )
 
         expect(status).toBe(Server.HttpStatus.FORBIDDEN)

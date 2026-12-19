@@ -2,10 +2,10 @@ import { Paths } from '@common-utils'
 import { MockBuilder, TestMocks } from '@common-mocks'
 import type {
     ActivityErrorDetails,
-    ActivityEvent,
+    ActivityEventResource,
     ActivityMessageDetails,
     GetActivityFeedResponse,
-} from '@common-types'
+} from '@api/app'
 import type { BreakdownParamsInput } from '../BreakdownTable.types'
 
 const tableState = MockBuilder<BreakdownParamsInput>({
@@ -28,28 +28,34 @@ const errorDetails: ActivityErrorDetails = {
     stack: 'at Activity.spec',
 }
 
-const visitRow = MockBuilder<ActivityEvent>({
+const visitRow = MockBuilder<ActivityEventResource>({
     id: TestMocks.activityId,
     datetime: TestMocks.createdAt,
     path: Paths.Client.Portfolio.Article.Maybe,
     type: 'visit',
-    details: undefined,
 })
 
-const messageRow = MockBuilder<ActivityEvent>({
+const likeRow = MockBuilder<ActivityEventResource>({
+    id: TestMocks.activityId,
+    datetime: TestMocks.createdAt,
+    path: Paths.Client.Portfolio.Home,
+    type: 'like',
+})
+
+const messageRow = MockBuilder<ActivityEventResource>({
     id: TestMocks.activityId,
     datetime: TestMocks.createdAt,
     path: Paths.Client.Portfolio.Article.Maybe,
     type: 'message',
-    details: JSON.stringify(messageDetails),
+    details: messageDetails,
 })
 
-const errorRow = MockBuilder<ActivityEvent>({
+const errorRow = MockBuilder<ActivityEventResource>({
     id: TestMocks.activityId,
     datetime: TestMocks.createdAt,
     path: `error/${errorDetails.name}`,
     type: 'error',
-    details: JSON.stringify(errorDetails),
+    details: errorDetails,
 })
 
 const messageFeed = MockBuilder<GetActivityFeedResponse>({
@@ -58,12 +64,27 @@ const messageFeed = MockBuilder<GetActivityFeedResponse>({
     context: { visits: 0, likes: 0, messages: 1, errors: 0 },
 })
 
+const errorFeed = MockBuilder<GetActivityFeedResponse>({
+    data: [errorRow.build()],
+    meta: { totalItems: 1, totalPages: 1, pageNumber: 1 },
+    context: { visits: 0, likes: 0, messages: 0, errors: 1 },
+})
+
+const visitFeed = MockBuilder<GetActivityFeedResponse>({
+    data: [visitRow.build()],
+    meta: { totalItems: 1, totalPages: 1, pageNumber: 1 },
+    context: { visits: 1, likes: 0, messages: 0, errors: 0 },
+})
+
 export const BreakdownTableMocks = {
     tableState,
     messageDetails,
     errorDetails,
     visitRow,
+    likeRow,
     messageRow,
     errorRow,
     messageFeed,
+    errorFeed,
+    visitFeed,
 }

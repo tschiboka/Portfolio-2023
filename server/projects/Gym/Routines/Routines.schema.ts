@@ -1,6 +1,6 @@
 /* eslint-disable standards/matching-spec -- TODO [0013] check the convention */
 import Joi, { ValidationResult } from 'joi'
-import { ROUTINE_SOURCES } from '@common-types'
+import { GymConstants } from '../Gym.constants'
 import type { RoutineValidationInput } from './Routines.types'
 
 const schema = Joi.object({
@@ -12,7 +12,7 @@ const schema = Joi.object({
         }),
     ),
     source: Joi.string()
-        .valid(...ROUTINE_SOURCES)
+        .valid(...GymConstants.routineSources)
         .required(),
     ownerId: Joi.string().when('source', {
         is: 'user',

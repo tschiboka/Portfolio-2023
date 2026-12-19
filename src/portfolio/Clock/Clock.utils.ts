@@ -2,9 +2,9 @@
 import moment from 'moment'
 import { CanvasType, Centre, DateTime, Line } from '@common-utils'
 import { Const } from '@common-ux/Const'
-import { ClockData } from '.'
 import { ClockConstants } from './Clock.constants'
 import type { Nullable } from '@common-utils'
+import type { ClockData } from './Clock.types'
 
 /**
  * The moment as the face prints it.

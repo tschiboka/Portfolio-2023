@@ -1,11 +1,11 @@
 import { MockBuilder } from '@common-mocks/MockBuilder'
 import { TestMocks } from '@common-mocks'
 import { UsersConstants } from '../Users.constants'
-import type { PostUserRequest } from '@common-types'
+import type { PostUserPayload } from '@api/app'
 import type { LoginInput, RegistrationPayload, TokenInput } from '..'
 
 /** A registration the schema accepts: every identity value comes from the shared primitives. */
-const registration = MockBuilder<PostUserRequest>({
+const registration = MockBuilder<PostUserPayload>({
     fullName: TestMocks.userFullName,
     userName: TestMocks.userName,
     email: TestMocks.userEmail,
@@ -13,7 +13,7 @@ const registration = MockBuilder<PostUserRequest>({
 })
 
 /** The same identity as a browser might send it: padded, and the address in capitals. */
-const unnormalised = MockBuilder<PostUserRequest>({
+const unnormalised = MockBuilder<PostUserPayload>({
     fullName: `  ${TestMocks.userFullName}  `,
     userName: `  ${TestMocks.userName}  `,
     email: `  ${TestMocks.userEmail.toUpperCase()}  `,
@@ -40,7 +40,7 @@ const registrationToken = MockBuilder<RegistrationPayload>({
 })
 
 /** A registration carrying a key the schema does not know — the browser's `passwordConfirmation`. */
-const withPasswordConfirmation = MockBuilder<PostUserRequest & { passwordConfirmation: string }>({
+const withPasswordConfirmation = MockBuilder<PostUserPayload & { passwordConfirmation: string }>({
     fullName: TestMocks.userFullName,
     userName: TestMocks.userName,
     email: TestMocks.userEmail,

@@ -1,0 +1,92 @@
+paths:
+    /projects/xmas_2025/candles:
+        get:
+            operationId: getXmasCandles
+            summary: Which candles are lit, creating the default set when none exist.
+            tags:
+                - xmas
+            security:
+                - bearerAuth: []
+            responses:
+                '200':
+                    description: The four candles.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        type: object
+                                        required:
+                                            - candles
+                                        properties:
+                                            candles:
+                                                $ref: '../../schemas/XmasCandlesResource.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+        put:
+            operationId: putXmasCandles
+            summary: Writes which candles are lit.
+            tags:
+                - xmas
+            security:
+                - bearerAuth: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../../schemas/PutXmasCandlesPayload.yaml'
+            responses:
+                '200':
+                    description: The saved candles.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        type: object
+                                        required:
+                                            - candles
+                                        properties:
+                                            candles:
+                                                $ref: '../../schemas/XmasCandlesResource.yaml'
+                '400':
+                    description: The request body is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '404':
+                    description: No candles exist.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

@@ -1,8 +1,4 @@
-﻿import {
-    WdaLevelWordStatuses,
-    WdaMatchStatuses,
-    WdaPlayerDerivedStatuses,
-} from '@common-types/projects/wda'
+﻿import { WdaLevelWordStatuses, WdaMatchStatuses, WdaPlayerDerivedStatuses } from '@api/projects'
 
 /** The match, level-word and derived-status enums, plus the hint threshold. */
 export const GameConstants = {

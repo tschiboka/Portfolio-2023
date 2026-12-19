@@ -1,4 +1,4 @@
-import type { GetVersionResponse } from '../../../types'
+import type { GetVersionResponse } from '../Version.types'
 
 const VALID_SHA = 'a'.repeat(40)
 const OTHER_SHA = 'b'.repeat(40)

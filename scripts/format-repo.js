@@ -16,7 +16,7 @@ const getTrackedChanges = () =>
     execSync('git diff --name-only', { cwd: root }).toString().split('\n').filter(Boolean)
 
 /** The folders worth formatting: source, not vendored builds and not generated mirrors. */
-const Targets = ['src', 'common', 'server', 'rules', 'scripts']
+const Targets = ['src', 'common', 'server', 'rules', 'scripts', 'api']
 
 /** One `git add` carries about this much of a command line: Windows refuses a longer one. */
 const BatchChars = 8000

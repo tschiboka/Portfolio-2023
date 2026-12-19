@@ -1,17 +1,16 @@
-﻿import express from 'express'
+﻿import { Router } from '@common-utils/Server/Router'
 import { Server } from '@common-utils'
 import { ActivityService } from './Activity.service'
 import { AuthMiddleware } from '../Auth'
-import type { GetActivityFeedReq, GetActivityFeedRes } from './Activity.types'
+import type { GetActivityFeedRequest, GetActivityFeedResponse } from '@api/app'
 
-export const ActivityRouter = express
-    .Router()
+export const ActivityRouter = Router()
     // The paginated, filterable cross-collection feed.
-    .get(
+    .get<GetActivityFeedRequest, GetActivityFeedResponse>(
         '/admin',
-        [AuthMiddleware.authenticate, AuthMiddleware.authorise],
-        async (req: GetActivityFeedReq, res: GetActivityFeedRes) => {
-            const data = await ActivityService.feed(req.query)
+        AuthMiddleware.requireAdmin,
+        async (req, res) => {
+            const data = await ActivityService.feed(req.query ?? {})
             Server.ApiResponder.ok(res, data)
         },
     )

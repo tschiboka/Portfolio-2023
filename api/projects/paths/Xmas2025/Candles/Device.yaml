@@ -1,0 +1,20 @@
+paths:
+    /projects/xmas_2025/candles/device:
+        get:
+            operationId: getXmasDeviceCandles
+            summary: The candle state as a four-bit marker for the device.
+            tags:
+                - xmas
+            responses:
+                '200':
+                    description: The device marker carrying four 0/1 states, or 0000 when unset.
+                    content:
+                        text/plain:
+                            schema:
+                                type: string
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'

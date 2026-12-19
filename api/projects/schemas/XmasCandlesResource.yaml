@@ -1,0 +1,18 @@
+type: object
+required:
+    - _id
+    - candle1
+    - candle2
+    - candle3
+    - candle4
+properties:
+    _id:
+        type: string
+    candle1:
+        type: boolean
+    candle2:
+        type: boolean
+    candle3:
+        type: boolean
+    candle4:
+        type: boolean

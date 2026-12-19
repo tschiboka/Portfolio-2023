@@ -1,0 +1,33 @@
+paths:
+    /projects/word_duel_arena/level/name:
+        get:
+            operationId: getWdaLevels
+            summary: Every level, with its display name and difficulty.
+            tags:
+                - word-duel-arena
+            responses:
+                '200':
+                    description: The levels, most recently created first.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - levels
+                                properties:
+                                    levels:
+                                        type: array
+                                        items:
+                                            $ref: '../../../schemas/WdaLevelSummaryResource.yaml'
+                '404':
+                    description: No level has been stored yet.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'

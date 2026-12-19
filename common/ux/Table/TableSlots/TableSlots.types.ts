@@ -19,5 +19,5 @@ export type TableLegendProps = {
 }
 
 export type TableActionsProps = {
-    actions: TableAction<Dictionary<ReactNode>>[]
+    actions: TableAction<Dictionary>[]
 }

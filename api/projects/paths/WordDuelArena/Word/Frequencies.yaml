@@ -1,0 +1,30 @@
+paths:
+    /projects/word_duel_arena/word/frequencies:
+        get:
+            operationId: getWdaFrequencies
+            summary: Every word's frequency, keyed by the word.
+            tags:
+                - word-duel-arena
+            security:
+                - bearerAuth: []
+            responses:
+                '200':
+                    description: Each word mapped to the frequency it is drawn with.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                additionalProperties:
+                                    type: number
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '503':
+                    description: The frequency resource has not been loaded.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'

@@ -1,7 +1,7 @@
 import { TableFilterConfig } from '../../TableFilter'
 import type { Filters } from './TableUrlPersistence.spec.types'
 import type { FilterDefinitions } from '../../TableFilter'
-import type { TableSortState, Paging } from '../../Table.hooks.types'
+import type { TablePagingState, TableSortingState } from '../../Table.hooks.types'
 
 const { buildText, buildNumber, buildCheckbox } = TableFilterConfig
 
@@ -11,8 +11,8 @@ const filterDefs: FilterDefinitions<Filters> = {
     active: buildCheckbox({ label: 'Active' }),
 }
 
-const defaultSort: TableSortState = { column: 'datetime', direction: 'asc' }
-const defaultPaging: Paging = { pageNumber: 1, pageSize: 10 }
+const defaultSort: TableSortingState = { column: 'datetime', direction: 'asc' }
+const defaultPaging: TablePagingState = { pageNumber: 1, pageSize: 10 }
 
 const makeFilterState = (search?: string, min?: number, active = false): Filters => ({
     search,
@@ -21,7 +21,11 @@ const makeFilterState = (search?: string, min?: number, active = false): Filters
 })
 
 const buildNextState = (
-    overrides: Partial<{ filters: Filters; sorting: TableSortState; pagination: Paging }> = {},
+    overrides: Partial<{
+        filters: Filters
+        sorting: TableSortingState
+        pagination: TablePagingState
+    }> = {},
 ) => ({
     filters: makeFilterState(),
     sorting: defaultSort,

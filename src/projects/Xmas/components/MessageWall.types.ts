@@ -1,5 +1,5 @@
-import type { XmasMessage } from '@common-types'
+import type { XmasMessageResource } from '@api/projects'
 
 export type MessageWallProps = {
-    messages?: XmasMessage[]
+    messages?: XmasMessageResource[]
 }

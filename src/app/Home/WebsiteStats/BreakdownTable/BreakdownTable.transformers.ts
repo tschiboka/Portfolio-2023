@@ -1,6 +1,9 @@
 import { Transformer, isKeyOf } from '@common-utils'
-import type { ActivityFeedSortBy, GetActivityFeedQuery } from '@common-types'
-import type { BreakdownParamsInput } from './BreakdownTable.types'
+import type {
+    ActivityFeedSortBy,
+    BreakdownParamsInput,
+    GetActivityFeedQuery,
+} from './BreakdownTable.types'
 
 /** The columns the feed can sort by. Exhaustive: a new API key fails to compile until it is added. */
 const SORTABLE: Record<ActivityFeedSortBy, true> = { datetime: true, path: true, type: true }

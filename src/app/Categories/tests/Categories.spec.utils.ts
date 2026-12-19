@@ -3,8 +3,8 @@ import { Test } from '@shared-components/Screen/tests'
 import { ClientMessage } from '@common-utils'
 import { CategoriesMockHandlers } from './Categories.mockHandlers'
 import { AppRoutes } from '../../../app'
+import type { CategoryResource } from '@api/app'
 import type { Buildable } from '@common-ux/Test/Server'
-import type { GetCategoryResponse } from '@common-types'
 import type { CategoriesForm } from './Categories.spec.types'
 
 export const CategoriesTestUtils = {
@@ -34,15 +34,18 @@ export const CategoriesTestUtils = {
         },
     },
     /** Builds a category API payload, overriding whatever a case needs. */
-    categoryStub: (overrides: Partial<GetCategoryResponse> = {}): GetCategoryResponse =>
-        ({
-            _id: 'cat-1',
-            name: 'Work',
-            icon: 'circle',
-            // eslint-disable-next-line standards/no-raw-color -- the API field is `color`, and its values are database names
-            color: 'blue',
-            ...overrides,
-        }) as GetCategoryResponse,
+    categoryStub: (overrides: Partial<CategoryResource> = {}): CategoryResource => ({
+        _id: 'cat-1',
+        name: 'Work',
+        userId: 'user-1',
+        description: 'Professional work activities',
+        icon: 'circle',
+        // eslint-disable-next-line standards/no-raw-color -- the API field is `color`, and its values are database names
+        color: 'blue',
+        status: 'active',
+        created_at: '2026-01-01T00:00:00.000Z',
+        ...overrides,
+    }),
     /** Renders the Categories screen behind the given handlers and returns the bound form. */
     customRender: async (
         handlers: Buildable[] = CategoriesMockHandlers.Defaults,

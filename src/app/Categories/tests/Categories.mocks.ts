@@ -1,12 +1,12 @@
 /* eslint-disable standards/no-raw-color -- the API field is `color`, and its values are database names */
 
-import type { GetCategoryResponse, PostCategoryRequest } from '@common-types'
+import type { CategoryResource, PostCategoryPayload } from '@api/app'
 import type { SearchInputOption } from '@common-ux'
 import type { CategoryFormData } from '../Categories.types'
 
 export const CategoriesMocks: {
-    categories: GetCategoryResponse[]
-    postCategory: PostCategoryRequest
+    categories: CategoryResource[]
+    postCategory: PostCategoryPayload
     parentOptions: SearchInputOption[]
     formData: CategoryFormData
 } = {
@@ -15,16 +15,22 @@ export const CategoriesMocks: {
         {
             _id: 'cat-work',
             name: 'Work',
+            userId: 'user-1',
             description: 'Professional work activities',
             icon: 'circle',
             color: 'blue',
+            status: 'active',
+            created_at: '2026-01-01T00:00:00.000Z',
         },
         {
             _id: 'cat-personal',
             name: 'Personal',
+            userId: 'user-1',
             description: 'Personal activities',
             icon: 'heart',
             color: 'red',
+            status: 'active',
+            created_at: '2026-01-01T00:00:00.000Z',
         },
     ],
     /** Payload posted by POST /api/categories on submit. */

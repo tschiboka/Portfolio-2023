@@ -1,0 +1,15 @@
+type: object
+required:
+    - name
+    - displayName
+    - difficulty
+properties:
+    name:
+        type: string
+        description: The level's identifier, also used in its URL.
+    displayName:
+        type: string
+        description: The name a player sees, taken from the level's last target word.
+    difficulty:
+        type: number
+        description: How hard the level is, on a scale from 1 to 10.

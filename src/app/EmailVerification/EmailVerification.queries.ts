@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import { PostConfirmPayload, PostConfirmResponse } from '@api/app'
 import { ClientMessage, ErrorResponse, Query } from '@common-utils'
 import type { AxiosError } from 'axios'
-import type { PostConfirmRequest, PostConfirmResponse } from '@common-types'
 
 /**
  * Redeems the token the link carried.
@@ -13,7 +13,7 @@ const usePost = () => {
     const [message, setMessage] = useState('')
     const request = Query.FeatureQuery().path('ConfirmRegistration').skipToast().build()
 
-    const result = useMutation<PostConfirmResponse, AxiosError<ErrorResponse>, PostConfirmRequest>({
+    const result = useMutation<PostConfirmResponse, AxiosError<ErrorResponse>, PostConfirmPayload>({
         mutationKey: Query.QueryKey.ConfirmRegistration.build(),
         ...request.Post({
             onSuccess: () => setMessage(ClientMessage.Success.Verified('email')),

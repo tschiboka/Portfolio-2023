@@ -1,6 +1,5 @@
 import { ApiResponder } from '../ApiResponder'
-import type { CurrentUser } from '@common-types'
-import type { OwnedResource } from '.'
+import type { CurrentUser, OwnedResource } from './Permissions.types'
 
 /**
  * Throws FORBIDDEN unless the user is an admin when the resource is admin-managed

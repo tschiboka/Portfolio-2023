@@ -1,0 +1,31 @@
+type: object
+required:
+    - _id
+    - name
+    - userId
+    - description
+    - icon
+    - status
+    - created_at
+properties:
+    _id:
+        type: string
+    name:
+        type: string
+    userId:
+        type: string
+        description: The user who owns the category.
+    description:
+        type: string
+    icon:
+        type: string
+    color:
+        type: string
+    status:
+        $ref: './CategoryStatus.yaml'
+    created_at:
+        type: string
+        format: date-time
+    parentId:
+        type: [string, 'null']
+        description: The parent category's id, or null for a top-level category.

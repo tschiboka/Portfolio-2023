@@ -1,0 +1,35 @@
+paths:
+    /projects/word_duel_arena/word/list:
+        get:
+            operationId: getWdaWordList
+            summary: Every word a round may draw from.
+            tags:
+                - word-duel-arena
+            security:
+                - bearerAuth: []
+            responses:
+                '200':
+                    description: The words the loaded word data holds.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - wordList
+                                properties:
+                                    wordList:
+                                        type: array
+                                        items:
+                                            type: string
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'
+                '503':
+                    description: The word resource has not been loaded.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../common/ErrorResponse.yaml'

@@ -1,48 +1,51 @@
-﻿import express from 'express'
-import { Server, ApiMessage } from '@common-utils'
+﻿import { Server, ApiMessage } from '@common-utils'
+import { Router } from '@common-utils/Server/Router'
 import { ExercisesService } from './Exercises.service'
 import { UsersAuth } from '../../../App/Users'
 import { AuthMiddleware } from '../../../App/Auth'
 import type {
-    DeleteExerciseReq,
-    DeleteExerciseRes,
-    GetExerciseReq,
-    GetExercisesRes,
-    PatchExerciseReq,
-    PatchExerciseRes,
-    PostExerciseReq,
-    PostExerciseRes,
-} from './Exercises.types'
+    DeleteGymExerciseRequest,
+    DeleteGymExerciseResponse,
+    GetGymExercisesRequest,
+    GetGymExercisesResponse,
+    PatchGymExerciseRequest,
+    PatchGymExerciseResponse,
+    PostGymExerciseRequest,
+    PostGymExerciseResponse,
+} from '@api/projects'
 
-export const ExercisesRouter = express
-    .Router()
+export const ExercisesRouter = Router()
     // Canonical exercises plus the user's own private ones.
-    .get('/', [AuthMiddleware.authenticate], async (req: GetExerciseReq, res: GetExercisesRes) => {
-        const user = await UsersAuth.user.getCurrent(req)
-        const exercises = await ExercisesService.listVisibleTo(user)
-        Server.ApiResponder.ok(res, { exercises })
-    })
-    .post(
+    .get<GetGymExercisesRequest, GetGymExercisesResponse>(
         '/',
-        [AuthMiddleware.authenticate, AuthMiddleware.authorise],
-        async (req: PostExerciseReq, res: PostExerciseRes) => {
+        [AuthMiddleware.authenticate],
+        async (req, res) => {
+            const user = await UsersAuth.user.getCurrent(req)
+            const exercises = await ExercisesService.listVisibleTo(user)
+            Server.ApiResponder.ok(res, { exercises })
+        },
+    )
+    .post<PostGymExerciseRequest, PostGymExerciseResponse>(
+        '/',
+        AuthMiddleware.requireAdmin,
+        async (req, res) => {
             const exercise = await ExercisesService.create({ ...req.body, source: 'canonical' })
             Server.ApiResponder.created(res, exercise)
         },
     )
-    .patch(
+    .patch<PatchGymExerciseRequest, PatchGymExerciseResponse>(
         '/:id',
         [AuthMiddleware.authenticate],
-        async (req: PatchExerciseReq, res: PatchExerciseRes) => {
+        async (req, res) => {
             const user = await UsersAuth.user.getCurrent(req)
             const exercise = await ExercisesService.update(req.params.id, req.body, user)
             Server.ApiResponder.ok(res, exercise)
         },
     )
-    .delete(
+    .delete<DeleteGymExerciseRequest, DeleteGymExerciseResponse>(
         '/:id',
         [AuthMiddleware.authenticate],
-        async (req: DeleteExerciseReq, res: DeleteExerciseRes) => {
+        async (req, res) => {
             const user = await UsersAuth.user.getCurrent(req)
             await ExercisesService.remove(req.params.id, user)
             Server.ApiResponder.ok(res, { message: ApiMessage.deleted('exercise') })

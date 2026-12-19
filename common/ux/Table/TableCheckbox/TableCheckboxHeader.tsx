@@ -1,11 +1,10 @@
 import { isEmpty } from '@common-utils'
 import { TableCheckboxSelectors } from './TableCheckbox.selectors'
-import type { ReactNode } from 'react'
 import type { Dictionary } from '@common-utils'
 import type { TableSelection } from '../Table.types'
 import './TableCheckbox.styles.css'
 
-type TableCheckboxHeaderProps<TData extends Dictionary<ReactNode>, TContext> = {
+type TableCheckboxHeaderProps<TData extends Dictionary, TContext> = {
     data: TData[]
     selection: TableSelection<TData, TContext>
     context?: TContext
@@ -20,7 +19,7 @@ type TableCheckboxHeaderProps<TData extends Dictionary<ReactNode>, TContext> = {
  * @example
  * <TableCheckboxHeader data={rows} selection={selection} />
  */
-export const TableCheckboxHeader = <TData extends Dictionary<ReactNode>, TContext>({
+export const TableCheckboxHeader = <TData extends Dictionary, TContext>({
     data,
     selection,
     context,

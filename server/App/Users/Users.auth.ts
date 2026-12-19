@@ -6,8 +6,9 @@ import { UsersConstants } from './Users.constants'
 import { SettingsConstants } from '../Settings'
 import type { Request } from 'express'
 import type { Nullable, Optional } from '@common-utils'
-import type { CurrentUser, UserToken } from '@common-types'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { IUser, RegistrationPayload } from './Users.types'
+import type { UserToken } from '../Auth'
 
 /**
  * Auth utilities for users - grouped by concern: `password`, `token`, `user`.

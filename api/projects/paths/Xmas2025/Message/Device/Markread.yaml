@@ -1,0 +1,20 @@
+paths:
+    /projects/xmas_2025/message/device/markread:
+        put:
+            operationId: putXmasDeviceMessageMarkread
+            summary: Marks every unread message as read.
+            tags:
+                - xmas
+            responses:
+                '200':
+                    description: The fixed OK marker.
+                    content:
+                        text/plain:
+                            schema:
+                                type: string
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../../common/ErrorResponse.yaml'

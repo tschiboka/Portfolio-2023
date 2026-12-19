@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-import { ROUTINE_SOURCES } from '@common-types'
+import { GymConstants } from '../Gym.constants'
 import type { IGymRoutine } from './Routines.types'
 
 export const RoutinesModel = mongoose.model<IGymRoutine>(
@@ -15,7 +15,7 @@ export const RoutinesModel = mongoose.model<IGymRoutine>(
             ],
             default: [],
         },
-        source: { type: String, enum: ROUTINE_SOURCES, required: true },
+        source: { type: String, enum: GymConstants.routineSources, required: true },
         ownerId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'User',

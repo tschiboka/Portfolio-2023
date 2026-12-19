@@ -1,0 +1,86 @@
+description: One event in the activity feed. The `type` decides which payload it carries.
+oneOf:
+    - description: A page was visited.
+      type: object
+      required:
+          - id
+          - datetime
+          - path
+          - type
+      properties:
+          id:
+              type: string
+          datetime:
+              type: string
+              format: date-time
+          path:
+              type: string
+              description: The page the visit was to.
+          type:
+              type: string
+              enum:
+                  - visit
+    - description: A page was liked.
+      type: object
+      required:
+          - id
+          - datetime
+          - path
+          - type
+      properties:
+          id:
+              type: string
+          datetime:
+              type: string
+              format: date-time
+          path:
+              type: string
+              description: The page the like was on.
+          type:
+              type: string
+              enum:
+                  - like
+    - description: A message was left.
+      type: object
+      required:
+          - id
+          - datetime
+          - path
+          - type
+          - details
+      properties:
+          id:
+              type: string
+          datetime:
+              type: string
+              format: date-time
+          path:
+              type: string
+          type:
+              type: string
+              enum:
+                  - message
+          details:
+              $ref: './ActivityMessageDetails.yaml'
+    - description: A call failed and was logged.
+      type: object
+      required:
+          - id
+          - datetime
+          - path
+          - type
+          - details
+      properties:
+          id:
+              type: string
+          datetime:
+              type: string
+              format: date-time
+          path:
+              type: string
+          type:
+              type: string
+              enum:
+                  - error
+          details:
+              $ref: './ActivityErrorDetails.yaml'

@@ -1,0 +1,8 @@
+type: object
+required:
+    - keystrokes
+properties:
+    keystrokes:
+        type: array
+        items:
+            $ref: './Keystroke.yaml'

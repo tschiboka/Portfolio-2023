@@ -20,6 +20,7 @@ dist-ssr
 # Auto-generated version files
 public/version.json
 dist/version.json
+api/*/bundled.yaml
 
 # Editor directories and files
 .vscode/*

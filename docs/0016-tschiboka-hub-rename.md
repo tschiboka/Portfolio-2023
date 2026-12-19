@@ -8,7 +8,7 @@ manifests, the docs and every in-tree reference, so the old name does not linger
 
 ## 1.1 Info
 
-| Status       | Planned    |
+| Status       | Complete   |
 | ------------ | ---------- |
 | Last updated | 2026-12-18 |
 | Created      | 2026-12-18 |
@@ -37,11 +37,11 @@ manifests, the docs and every in-tree reference, so the old name does not linger
 - [x] Update `README.md` title
 - [x] Update the placeholder host in `.github/skills/router/getURL.ts`
 - [x] Update the local-path link in `.github/skills/review-file/SKILL.md` (and any other `file://` links holding the old path)
-- [ ] Update the OpenAPI `info.title`s (`api-contracts/*/openapi.yaml`, the contracts skill example) — lands with ticket 0014
+- [x] Update the OpenAPI `info.title`s (`api/*/openapi.yaml`, the api skill example) — lands with ticket 0014
 - [x] Delete the stray `rules-tmp-lint.txt`
 - [x] Rebuild or delete `dist/` and `server/dist/` — compiled output still carries the old host and name
 - [x] Sweep the repo for `portfolio[-_ ]?2023` and confirm only the Render hostname (if not renamed) or intentional historical mentions remain
-- [ ] Push and verify the deployed site still reaches the API
+- [x] Push and verify the deployed site still reaches the API
 
 ## 2.1. Task Details
 
@@ -66,8 +66,8 @@ src/projects/Xmas/device/xmas_advent_device.ino
 
 Not found anywhere: Cloudflare config, workflows, `public/` assets, `dark/*.vsix` binaries.
 
-`docs/0014-openapi-types.md` and the contracts skill (in the stash) also carry `Portfolio 2023` in
-the OpenAPI titles; they are updated through ticket 0014.
+The `api/*/openapi.yaml` titles and the api skill's `openapi.yaml` example now read
+`Tschiboka Hub` — updated once the 0014 stash was reapplied.
 
 ## 3. Decisions & Rationale
 
@@ -78,8 +78,3 @@ the OpenAPI titles; they are updated through ticket 0014.
 - GitHub redirects old URLs after a rename, so links in history and blog posts keep working.
 - A Render service rename changes its `onrender.com` hostname, which breaks the device firmware and
   any external bookmark — hence the explicit follow-up list.
-
-## 4. Open Questions
-
-- The rename edits files ticket 0014 (stashed) also touches — do the rename after 0014 is committed,
-  or before and reapply the stash?

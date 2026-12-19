@@ -1,0 +1,30 @@
+type: string
+enum:
+    - upper_chest
+    - middle_chest
+    - lower_chest
+    - lats
+    - traps
+    - rhomboids
+    - teres_major
+    - erector_spinae
+    - front_delts
+    - side_delts
+    - rear_delts
+    - biceps
+    - triceps
+    - brachialis
+    - brachioradialis
+    - forearms
+    - abs
+    - obliques
+    - transverse_abdominis
+    - glutes
+    - hip_flexors
+    - adductors
+    - abductors
+    - quadriceps
+    - hamstrings
+    - calves
+    - tibialis_anterior
+    - neck

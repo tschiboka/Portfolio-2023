@@ -44,6 +44,7 @@ Feature/
 - **`TableBreakpoint` is the seven size tokens plus `'accordion'`.** A token hides the column below it; `'accordion'` folds it into the row's expandable detail.
 - **`'accordion'` before hiding a column** whose value is still needed narrow.
 - **`filter` on a `TableAction`** keeps the action off rows it does not apply to.
+- **A row may carry fields the table never draws** — a wire row goes in whole. Without a `cell` renderer a column prints text, numbers, elements and arrays of those; an object, boolean or date falls back to `defaultValue`, then `-`.
 - **Persistence is `TableUrlPersistence`** — the default, not an opt-in. A feature that must not persist says so explicitly.
 - **How a table looks is `ui`; where its rows come from is `queries`.**
 

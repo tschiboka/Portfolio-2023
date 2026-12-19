@@ -1,8 +1,8 @@
 import { AxiosError } from 'axios'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Query } from '@common-utils'
+import type { GetSettingsResponse, PostLoginPayload, PostLoginResponse } from '@api/app'
 import type { ErrorResponse } from '@common-utils'
-import type { GetSettingsResponse, PostLoginRequest, PostLoginResponse } from '@common-types'
 
 /**
  * The settings the login screen reads before it shows the form.
@@ -30,7 +30,7 @@ type UsePostProps = {
 const usePost = ({ onSuccess, onError }: UsePostProps = {}) => {
     const request = Query.FeatureQuery().path('Login').skipToast().build()
 
-    return useMutation<PostLoginResponse, AxiosError<ErrorResponse>, PostLoginRequest>({
+    return useMutation<PostLoginResponse, AxiosError<ErrorResponse>, PostLoginPayload>({
         ...request.Post({ onSuccess, onError }),
     })
 }

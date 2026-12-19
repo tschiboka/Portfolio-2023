@@ -1,0 +1,11 @@
+type: object
+required:
+    - case
+    - answered
+properties:
+    case:
+        type: string
+        description: The sandbox case that was asked for.
+    answered:
+        type: boolean
+        description: Always true on this response — the failure cases answer with their own status instead.

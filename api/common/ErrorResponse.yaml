@@ -1,0 +1,13 @@
+type: object
+required:
+    - message
+properties:
+    message:
+        type: string
+    title:
+        type: string
+    detail:
+        type: string
+    data:
+        type: object
+        additionalProperties: true

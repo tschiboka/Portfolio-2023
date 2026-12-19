@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
+import { PostLoginResponse } from '@api/app'
 import { MockBuilder, SettingsMocks, TestMocks, UserMocks } from '@common-mocks'
-import type { PostLoginResponse } from '@common-types'
 import type { LoginFormData } from '../Login.types'
 
 const setSession = vi.fn()

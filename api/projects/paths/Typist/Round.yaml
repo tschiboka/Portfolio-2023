@@ -1,0 +1,41 @@
+paths:
+    /projects/typist/round:
+        post:
+            operationId: postTypistRound
+            summary: Scores a completed typing round and draws the next round's text.
+            tags:
+                - typist
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '../../schemas/PostTypistRoundPayload.yaml'
+            responses:
+                '200':
+                    description: The next round's text and how the last one scored.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - text
+                                    - stats
+                                properties:
+                                    text:
+                                        type: string
+                                        description: The words for the next round, space-separated.
+                                    stats:
+                                        $ref: '../../schemas/TypingStats.yaml'
+                '400':
+                    description: The request body is invalid.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

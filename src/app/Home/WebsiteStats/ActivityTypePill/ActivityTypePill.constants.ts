@@ -1,5 +1,5 @@
+import type { ActivityFeedContext, ActivityType } from '@api/app'
 import type { PillColor } from '@common-ux'
-import type { ActivityFeedContext, ActivityType } from '@common-types'
 
 export const ActivityTypePillConstants = {
     types: {

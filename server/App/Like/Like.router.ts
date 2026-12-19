@@ -1,19 +1,17 @@
-﻿import express from 'express'
-import { Server } from '@common-utils'
+﻿import { Server } from '@common-utils'
+import { Router } from '@common-utils/Server/Router'
 import { LikeService } from './Like.service'
-import type { GetLikeReq, GetLikeRes, PostLikeReq, PostLikeRes } from './Like.types'
+import type { GetLikeRequest, GetLikeResponse, PostLikeRequest, PostLikeResponse } from '@api/app'
 
-export const LikeRouter = express
-    .Router()
+export const LikeRouter = Router()
     // A per-path count when `path` is given, otherwise the grouped summary.
-    .get('/', async (req: GetLikeReq, res: GetLikeRes) => {
-        const data = req.query.path
+    .get<GetLikeRequest, GetLikeResponse>('/', async (req, res) => {
+        const data = req.query?.path
             ? await LikeService.countByPath(req.query.path)
             : await LikeService.summary()
         Server.ApiResponder.ok(res, data)
     })
-    // Records a like.
-    .post('/', async (req: PostLikeReq, res: PostLikeRes) => {
+    .post<PostLikeRequest, PostLikeResponse>('/', async (req, res) => {
         const data = await LikeService.create(req.body)
         Server.ApiResponder.created(res, data)
     })

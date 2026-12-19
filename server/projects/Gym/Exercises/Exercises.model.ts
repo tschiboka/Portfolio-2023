@@ -1,6 +1,6 @@
 import mongoose from 'mongoose'
-import { DIFFICULTY_LEVELS, EXERCISE_SOURCES, EXERCISE_TYPES } from '@common-types'
 import { ExercisesConstants } from './Exercises.constants'
+import { GymConstants } from '../Gym.constants'
 import type { IGymExercise } from './Exercises.types'
 
 export const ExercisesModel = mongoose.model<IGymExercise>(
@@ -10,9 +10,9 @@ export const ExercisesModel = mongoose.model<IGymExercise>(
         type: {
             type: String,
             required: true,
-            enum: EXERCISE_TYPES,
+            enum: GymConstants.exerciseTypes,
         },
-        difficulty: { type: String, enum: DIFFICULTY_LEVELS },
+        difficulty: { type: String, enum: GymConstants.difficultyLevels },
         description: { type: String, trim: true },
         primaryMuscleGroups: {
             type: [{ type: String, enum: ExercisesConstants.muscleGroupValues }],
@@ -30,7 +30,7 @@ export const ExercisesModel = mongoose.model<IGymExercise>(
         image: { type: String },
         video: { type: String },
         url: { type: String },
-        source: { type: String, enum: EXERCISE_SOURCES, required: true },
+        source: { type: String, enum: GymConstants.exerciseSources, required: true },
         ownerId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'User',

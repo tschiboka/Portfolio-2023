@@ -1,0 +1,7 @@
+type: object
+required:
+    - visits
+properties:
+    visits:
+        type: integer
+        description: Number of visits recorded for the requested path.

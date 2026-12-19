@@ -1,5 +1,5 @@
-﻿import { Arrays, isDefined, isEmpty } from '@common-utils'
-import { MovePayload } from '@common-types'
+﻿import { MovePayload } from '@api/projects'
+import { Arrays, isDefined, isEmpty } from '@common-utils'
 import { SessionState } from '../../WordDuelArena.types'
 import { GameConstants } from '../../config/constants'
 import type { Optional } from '@common-utils'

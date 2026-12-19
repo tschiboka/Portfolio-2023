@@ -1,7 +1,7 @@
 import { isDefined } from '@common-utils'
 import { Inline, Pill } from '@common-ux'
 import { ActivityTypePillConstants } from '../ActivityTypePill.constants'
-import type { ActivityFeedContext } from '@common-types'
+import type { ActivityFeedContext } from '@api/app'
 import '../ActivityTypePill.scss'
 
 type ActivityTypeLegendProps = {

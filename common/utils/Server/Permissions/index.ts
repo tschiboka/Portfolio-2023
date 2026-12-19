@@ -1,2 +1,2 @@
 export { Permissions } from './Permissions'
-export type { OwnedResource } from './Permissions.types'
+export type { CurrentUser, OwnedResource } from './Permissions.types'

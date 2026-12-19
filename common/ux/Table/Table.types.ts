@@ -1,13 +1,16 @@
 import { ReactNode } from 'react'
-import { PageMeta } from '@common-types'
+import type { PageMeta } from '@api/app'
 import type { Dictionary, Optional, Predicate, ValueOf, VoidFunction } from '@common-utils'
+import type { SortDirection } from '@common-utils/Table'
 import type { TableControl } from './Table.hooks.types'
 import type { DropdownOption } from './TableInputs'
 import type { AccessibleProps } from '../index.types'
 
+export type { SortDirection } from '@common-utils/Table'
+
 export type TableBreakpoint = '2xs' | 'xs' | 'sm' | 'mx' | 'md' | 'lg' | 'xl' | '2xl' | 'accordion'
-export type CellValue<TData extends Dictionary<ReactNode>> = ValueOf<TData>
-export type CellMeta<TData extends Dictionary<ReactNode>, TContext = unknown> = {
+export type CellValue<TData extends Dictionary> = ValueOf<TData>
+export type CellMeta<TData extends Dictionary, TContext = unknown> = {
     cell: CellValue<TData>
     index: number
     row: TData
@@ -18,7 +21,7 @@ export type CellMeta<TData extends Dictionary<ReactNode>, TContext = unknown> = 
 type Variant = 'primary' | 'secondary' | 'danger'
 
 export type CellVariant = Variant | 'disabled'
-export type TableColumn<TData extends Dictionary<ReactNode>, TContext = unknown> = {
+export type TableColumn<TData extends Dictionary, TContext = unknown> = {
     header: string
     accessor: keyof TData
     cell?: (cell: CellValue<TData>, meta: CellMeta<TData, TContext>) => ReactNode
@@ -32,14 +35,14 @@ export type TableColumn<TData extends Dictionary<ReactNode>, TContext = unknown>
         | CellVariant
         | ((cell: CellValue<TData>, meta: CellMeta<TData, TContext>) => Optional<CellVariant>)
 }
-export type TableColumns<TData extends Dictionary<ReactNode>, TContext = unknown> = TableColumn<
+export type TableColumns<TData extends Dictionary, TContext = unknown> = TableColumn<
     TData,
     TContext
 >[]
 
 type TableActionVariant = Variant
 
-export type TableAction<TData extends Dictionary<ReactNode>, TContext = unknown> = {
+export type TableAction<TData extends Dictionary, TContext = unknown> = {
     id: string
     label: string
     icon?: ReactNode
@@ -52,7 +55,7 @@ export type TableAction<TData extends Dictionary<ReactNode>, TContext = unknown>
 
 export type TableSelectionMode = 'single' | 'multiple'
 
-export type TableSelection<TData extends Dictionary<ReactNode>, TContext = unknown> = {
+export type TableSelection<TData extends Dictionary, TContext = unknown> = {
     mode?: TableSelectionMode
     getRowId: (row: TData) => string
     selectedRowIds: string[]
@@ -60,15 +63,13 @@ export type TableSelection<TData extends Dictionary<ReactNode>, TContext = unkno
     isRowSelectable?: Predicate<CellMeta<TData, TContext>>
 }
 
-export type SortDirection = 'asc' | 'desc'
-
-export type TableSorting<TData extends Dictionary<ReactNode>> = {
+export type TableSorting<TData extends Dictionary> = {
     column: keyof TData
     direction: SortDirection
     onSortChange: (column: keyof TData, direction: SortDirection) => void
 }
 
-export type TableDownload<TData extends Dictionary<ReactNode>> =
+export type TableDownload<TData extends Dictionary> =
     | { onDownload: (data: TData[]) => void; label?: string }
     | {
           options: DropdownOption[]
@@ -142,7 +143,7 @@ export type TablePagination = {
     onPageSizeChange: (size: number) => void
 }
 
-export type Table<TData extends Dictionary<ReactNode>, TContext = unknown> = AccessibleProps & {
+export type Table<TData extends Dictionary, TContext = unknown> = AccessibleProps & {
     id?: string
     data?: Array<TData>
     columns: TableColumns<TData, TContext>
@@ -168,7 +169,7 @@ export type Table<TData extends Dictionary<ReactNode>, TContext = unknown> = Acc
     actions?: TableAction<TData, TContext>[]
 }
 
-export type RenderCellArgs<TData extends Dictionary<ReactNode>, TContext> = {
+export type RenderCellArgs<TData extends Dictionary, TContext> = {
     col: TableColumn<TData, TContext>
     row: TData
     index: number

@@ -1,0 +1,20 @@
+type: object
+required:
+    - charIndex
+    - expected
+    - correct
+    - timestamp
+properties:
+    charIndex:
+        type: integer
+        description: The character position in the round's text this keystroke answered.
+    expected:
+        type: string
+    actual:
+        type: string
+        description: The key the client read; the server ignores it.
+    correct:
+        type: boolean
+    timestamp:
+        type: number
+        description: When the key was pressed, in epoch milliseconds.

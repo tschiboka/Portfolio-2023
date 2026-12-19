@@ -1,32 +1,31 @@
-﻿import express from 'express'
+﻿import { Router } from '@common-utils/Server/Router'
 import { Server, isTruthy } from '@common-utils'
 import { CategoryService } from './Category.service'
 import { UsersAuth } from '../Users'
 import { AuthMiddleware } from '../Auth'
 import type {
-    GetCategoriesReq,
-    GetCategoriesRes,
-    PostCategoryReq,
-    PostCategoryRes,
-} from './Category.types'
+    GetCategoriesRequest,
+    GetCategoriesResponse,
+    PostCategoryRequest,
+    PostCategoryResponse,
+} from '@api/app'
 
-export const CategoryRouter = express
-    .Router()
+export const CategoryRouter = Router()
     // The requesting user's categories, optionally parents only.
-    .get(
+    .get<GetCategoriesRequest, GetCategoriesResponse>(
         '/',
         [AuthMiddleware.authenticate],
-        async (req: GetCategoriesReq, res: GetCategoriesRes) => {
+        async (req, res) => {
             const user = await UsersAuth.user.getCurrent(req)
-            const categories = await CategoryService.list(user, isTruthy(req.query.isParent))
+            const categories = await CategoryService.list(user, isTruthy(req.query?.isParent))
             Server.ApiResponder.ok(res, { data: categories })
         },
     )
     // Creates a category for the requesting user.
-    .post(
+    .post<PostCategoryRequest, PostCategoryResponse>(
         '/',
         [AuthMiddleware.authenticate],
-        async (req: PostCategoryReq, res: PostCategoryRes) => {
+        async (req, res) => {
             const user = await UsersAuth.user.getCurrent(req)
             await CategoryService.create(user, req.body)
             Server.ApiResponder.created(res)

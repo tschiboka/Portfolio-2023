@@ -1,13 +1,4 @@
 ﻿import type { Document } from 'mongoose'
-import type {
-    GetVisitQuery,
-    GetVisitResponse,
-    GetVisitSummaryResponse,
-    PostVisitRequest,
-    PostVisitResponse,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
 
 /** Mongoose document shape for a visit. */
 export type IVisit = Document & {
@@ -19,9 +10,3 @@ export type IVisit = Document & {
 export type VisitInput = {
     path: string
 }
-
-export type GetVisitReq = TypedRequest<{ query: GetVisitQuery }>
-export type GetVisitRes = TypedResponse<GetVisitSummaryResponse | GetVisitResponse>
-
-export type PostVisitReq = TypedRequest<{ body: PostVisitRequest }>
-export type PostVisitRes = TypedResponse<PostVisitResponse>

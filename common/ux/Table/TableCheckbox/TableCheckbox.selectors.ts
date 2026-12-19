@@ -1,6 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
 import { hasLength, includesAll } from '@common-utils'
-import type { ReactNode } from 'react'
 import type { Dictionary, ValueOf } from '@common-utils'
 import type { SelectionContext } from './TableCheckbox.types'
 import type { CellMeta } from '../Table.types'
@@ -13,7 +12,7 @@ import type { CellMeta } from '../Table.types'
  * @param ctx - the rows, and the selection the table holds.
  * @returns those rows the selection accepts.
  */
-const getSelectableRows = <TData extends Dictionary<ReactNode>, TContext>({
+const getSelectableRows = <TData extends Dictionary, TContext>({
     data,
     selection,
     context,
@@ -41,7 +40,7 @@ const getSelectableRows = <TData extends Dictionary<ReactNode>, TContext>({
  * @param ctx - the rows, and the selection the table holds.
  * @returns one id per selectable row.
  */
-const getSelectableIds = <TData extends Dictionary<ReactNode>, TContext>(
+const getSelectableIds = <TData extends Dictionary, TContext>(
     ctx: SelectionContext<TData, TContext>,
 ): string[] => getSelectableRows(ctx).map(ctx.selection.getRowId)
 
@@ -53,7 +52,7 @@ const getSelectableIds = <TData extends Dictionary<ReactNode>, TContext>(
  * @param ctx - the rows, and the selection the table holds.
  * @returns whether the header's box reads as checked.
  */
-const getAllSelected = <TData extends Dictionary<ReactNode>, TContext>(
+const getAllSelected = <TData extends Dictionary, TContext>(
     ctx: SelectionContext<TData, TContext>,
 ): boolean => {
     const ids = getSelectableIds(ctx)

@@ -1,14 +1,14 @@
 import { AxiosError } from 'axios'
 import { useQuery } from '@tanstack/react-query'
-import {
+import { ErrorResponse, Query } from '@common-utils'
+import { Session } from '@shared-context'
+import type {
     GetGymDifficultyOptionsResponse,
     GetGymEquipmentOptionsResponse,
     GetGymExercisesResponse,
     GetGymMuscleGroupOptionsResponse,
     GetGymUserRoutinesResponse,
-} from '@common-types'
-import { ErrorResponse, Query } from '@common-utils'
-import { Session } from '@shared-context'
+} from '@api/projects'
 
 /**
  * The routines the reader has built.

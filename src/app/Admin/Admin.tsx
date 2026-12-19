@@ -3,7 +3,7 @@ import { Button, Code, Heading, Main, Paragraph, Section, Spacer } from '@common
 import { Screen } from '@shared-components/Screen/Screen'
 import { AdminQueries } from './Admin.queries'
 import { BreakdownPreview, BreakdownPreviewMocks } from './BreakdownPreview'
-import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@common-types'
+import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@api/app'
 import type { Nullable } from '@common-utils'
 
 type AdminProps = {

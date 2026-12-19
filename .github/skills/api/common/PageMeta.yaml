@@ -1,0 +1,15 @@
+type: object
+required:
+    - totalItems
+    - totalPages
+    - pageNumber
+properties:
+    totalItems:
+        type: integer
+        description: The number of rows in the full result.
+    totalPages:
+        type: integer
+        description: The number of pages the rows fill.
+    pageNumber:
+        type: integer
+        description: The page these rows belong to, counting from one.

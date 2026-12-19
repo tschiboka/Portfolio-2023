@@ -1,0 +1,30 @@
+paths:
+    /projects/xmas_2025:
+        get:
+            operationId: getXmasPing
+            summary: Pings the advent endpoints, so a cold server is awake before the form is used.
+            tags:
+                - xmas
+            responses:
+                '200':
+                    description: The service is up.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        type: object
+                                        required:
+                                            - message
+                                        properties:
+                                            message:
+                                                type: string
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../common/ErrorResponse.yaml'

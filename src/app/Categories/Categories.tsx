@@ -11,7 +11,7 @@ import { CategoriesOptions } from './Categories.options'
 import { CategoriesQueries } from './Categories.queries'
 import { CategoriesSchema } from './Categories.schema'
 import { CategoriesTransformers } from './Categories.transformers'
-import type { GetCategoryResponse } from '@common-types'
+import type { CategoryResource } from '@api/app'
 import type { SearchInputOption } from '@common-ux'
 import type { CategoryFormData } from './Categories.types'
 import './Categories.styles.scss'
@@ -174,7 +174,7 @@ export const Categories = ({ path }: CategoriesProps) => {
                         </Form.ButtonGroup>
                     </Form>
                 </div>
-                <Table<GetCategoryResponse, unknown>
+                <Table<CategoryResource, unknown>
                     title="See the list of categories"
                     id="categories-table"
                     ariaLabel="Categories table"

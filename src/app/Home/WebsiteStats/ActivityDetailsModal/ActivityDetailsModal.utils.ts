@@ -1,7 +1,6 @@
-import { isDefined, Objects } from '@common-utils'
+import { isDefined } from '@common-utils'
 import { ActivityDetailsModalConstants } from './ActivityDetailsModal.constants'
-import type { ActivityErrorDetails, ActivityMessageDetails, ActivityType } from '@common-types'
-import type { BreakdownRow } from '../BreakdownTable'
+import type { ActivityEventResource, ActivityType } from '@api/app'
 
 /**
  * Whether a row's type carries something the dialogue can show.
@@ -18,8 +17,8 @@ const hasDetails = (type: ActivityType) =>
  * @param row - the feed row.
  * @returns the payload, and nothing for any other row.
  */
-const getMessageDetails = (row: BreakdownRow) =>
-    row.type === 'message' ? Objects.tryParse<ActivityMessageDetails>(row.details) : undefined
+const getMessageDetails = (row: ActivityEventResource) =>
+    row.type === 'message' ? row.details : undefined
 
 /**
  * The payload an error row carries.
@@ -27,7 +26,7 @@ const getMessageDetails = (row: BreakdownRow) =>
  * @param row - the feed row.
  * @returns the payload, and nothing for any other row.
  */
-const getErrorDetails = (row: BreakdownRow) =>
-    row.type === 'error' ? Objects.tryParse<ActivityErrorDetails>(row.details) : undefined
+const getErrorDetails = (row: ActivityEventResource) =>
+    row.type === 'error' ? row.details : undefined
 
 export const ActivityDetailsModalUtils = { hasDetails, getMessageDetails, getErrorDetails }

@@ -1,6 +1,6 @@
 import { TableDefaults } from '../Table'
 import { isDefined, isDigits } from '../Predicate'
-import type { PageMeta } from '@common-types'
+import type { PageMeta } from '@api/app'
 import type { Optional } from '@common-utils'
 import type { Paged, PagingBounds } from './Paging.types'
 

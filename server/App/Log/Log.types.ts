@@ -1,12 +1,6 @@
 ﻿import type { Document } from 'mongoose'
-import type {
-    DeleteLogResponse,
-    GetLogQuery,
-    GetLogResponse,
-    GetLogTableResponse,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
+import type { GetLogRequest } from '@api/app'
+import type { Defined } from '@common-utils'
 
 /** Mongoose document shape for an error log entry. */
 export type ILog = Document & {
@@ -16,8 +10,5 @@ export type ILog = Document & {
     stack: string
 }
 
-export type GetLogReq = TypedRequest<{ query: GetLogQuery }>
-export type GetLogRes = TypedResponse<GetLogTableResponse | GetLogResponse>
-
-export type DeleteLogReq = TypedRequest<{ params: { ids: string } }>
-export type DeleteLogRes = TypedResponse<DeleteLogResponse>
+/** The query parameters of GET /api/log. */
+export type GetLogQuery = Defined<GetLogRequest['query']>

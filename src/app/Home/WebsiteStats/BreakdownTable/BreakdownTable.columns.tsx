@@ -1,8 +1,8 @@
 import { CodeText } from '@common-ux'
 import { BreakdownTableUtils } from './BreakdownTable.utils'
 import { ActivityTypePill } from '../ActivityTypePill'
+import type { ActivityType } from '@api/app'
 import type { TableColumns } from '@common-ux'
-import type { ActivityType } from '@common-types'
 import type { BreakdownRow } from './BreakdownTable.types'
 
 export const BreakdownTableColumns: TableColumns<BreakdownRow> = [

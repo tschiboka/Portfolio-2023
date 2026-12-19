@@ -1,0 +1,17 @@
+type: object
+required:
+    - message
+properties:
+    message:
+        type: string
+        description: The failure as the client shows it.
+    title:
+        type: string
+        description: A headline the client shows as written.
+    detail:
+        type: string
+        description: The long answer, for the client to unfold.
+    data:
+        type: object
+        additionalProperties: true
+        description: Whatever the client needs to act on the failure.

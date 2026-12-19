@@ -1,8 +1,8 @@
 import jwt, { TokenExpiredError } from 'jsonwebtoken'
 import { ApiMessage, DateTime, Server, isError, isInstanceOf, isString } from '@common-utils'
+import { AuthUtils } from './Auth.utils'
 import type { Request, Response, NextFunction } from 'express'
-import type { UserToken } from '@common-types'
-import type { AuthedRequest } from './Auth.types'
+import type { AuthedRequest, UserToken } from './Auth.types'
 
 /** Auth and authorisation middlewares, shared by every guarded router. */
 export const AuthMiddleware = {
@@ -16,17 +16,9 @@ export const AuthMiddleware = {
                 data: { reason: 'missing' },
             })
 
+        let decoded: unknown
         try {
-            const decoded = jwt.verify(token, process.env.JWT_PRIVATE_KEY as string)
-            if (isString(decoded))
-                throw Server.ApiResponder.unauthorized(ApiMessage.invalid('token'), {
-                    title: 'That token cannot be read',
-                    detail: 'The session token sent could not be verified, so sign in again.',
-                    data: { reason: 'invalid' },
-                })
-            ;(req as AuthedRequest).user = decoded as unknown as UserToken
-
-            next()
+            decoded = jwt.verify(token, process.env.JWT_PRIVATE_KEY as string)
         } catch (error) {
             if (isInstanceOf(error, TokenExpiredError)) {
                 const expiredAt = DateTime.Format.to('DisplayTimeStamp', error.expiredAt) ?? ''
@@ -38,14 +30,16 @@ export const AuthMiddleware = {
                 })
             }
 
-            if (isError(error))
-                throw Server.ApiResponder.unauthorized(ApiMessage.invalid('token'), {
-                    title: 'That token cannot be read',
-                    detail: 'The session token sent could not be verified, so sign in again.',
-                    data: { reason: 'invalid' },
-                })
+            if (isError(error)) throw AuthUtils.buildInvalidTokenRefusal()
             throw error
         }
+
+        if (isString(decoded)) throw AuthUtils.buildInvalidTokenRefusal()
+
+        ;(req as AuthedRequest).user = decoded as UserToken
+
+        // Outside the try: a refusal thrown by the next middleware is not a bad token.
+        next()
     },
     /** Throws FORBIDDEN unless the authenticated user is an admin. */
     authorise: (req: Request, _: Response, next: NextFunction): void => {
@@ -53,4 +47,7 @@ export const AuthMiddleware = {
         if (!isAdmin) throw Server.ApiResponder.forbidden()
         next()
     },
+    /** Authenticates the bearer JWT, then throws FORBIDDEN unless the user is an admin. */
+    requireAdmin: (req: Request, res: Response, next: NextFunction): void =>
+        AuthMiddleware.authenticate(req, res, () => AuthMiddleware.authorise(req, res, next)),
 }

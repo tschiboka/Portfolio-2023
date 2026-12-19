@@ -1,0 +1,9 @@
+type: object
+required:
+    - exerciseId
+    - order
+properties:
+    exerciseId:
+        type: string
+    order:
+        type: number

@@ -3,7 +3,11 @@ import { TypistContext } from './Typist.context'
 import { TypistDefaults } from './Typist.defaults'
 import { TypistQueries } from './Typist.queries'
 import { EditorReducer } from './Editor'
-import type { RoundResponse, TypistProviderProps, TypistContextValues } from './Typist.types'
+import type {
+    PostTypistRoundResponse,
+    TypistProviderProps,
+    TypistContextValues,
+} from './Typist.types'
 
 /**
  * Holds the editor's state, and posts a round whenever one starts from idle or ends; the editor and the
@@ -31,7 +35,7 @@ export const TypistProvider = ({ children }: TypistProviderProps) => {
             postRound(
                 { keystrokes },
                 {
-                    onSuccess: (data: RoundResponse) =>
+                    onSuccess: (data: PostTypistRoundResponse) =>
                         dispatch({
                             type: 'RESET',
                             text: data.text,

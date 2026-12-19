@@ -1,0 +1,15 @@
+type: object
+required:
+    - fullName
+    - userName
+    - email
+    - password
+properties:
+    fullName:
+        type: string
+    userName:
+        type: string
+    email:
+        type: string
+    password:
+        type: string

@@ -53,12 +53,17 @@ export const ServerTest = {
             path: string,
             method = 'GET',
             headers: Dictionary<string> = {},
+            payload?: Dictionary,
         ) => {
             const server = app.listen()
             await once(server, 'listening')
 
             const { port } = server.address() as AddressInfo
-            const response = await fetch(`http://127.0.0.1:${port}${path}`, { method, headers })
+            const response = await fetch(`http://127.0.0.1:${port}${path}`, {
+                method,
+                headers: payload ? { 'content-type': 'application/json', ...headers } : headers,
+                body: payload ? JSON.stringify(payload) : undefined,
+            })
             const text = await response.text()
             const isJson = response.headers.get('content-type')?.includes('application/json')
             const body: unknown = isJson ? (JSON.parse(text) as unknown) : text

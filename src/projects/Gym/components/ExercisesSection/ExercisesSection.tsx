@@ -1,9 +1,9 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { useForm } from 'react-hook-form'
-import { GymExerciseResource } from '@common-types'
 import { Code, Form, LoadingIndicator, Section } from '@common-ux'
 import { Query } from '@common-utils'
 import { GymQueries } from '../../Gym.queries'
+import type { GymExerciseResource } from '@api/projects'
 
 type ExercisesSectionProps = { exercises: GymExerciseResource[] }
 

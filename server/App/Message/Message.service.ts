@@ -2,12 +2,12 @@
 import { MessageRepository } from './Message.repository'
 import { MessageSchema } from './Message.schema'
 import { MessageUtils } from './Message.utils'
-import type { PostMessageRequest, PostMessageResponse } from '@common-types'
+import type { PostMessagePayload, PostMessageResponse } from '@api/app'
 
 /** Business logic for contact messages - persistence via the repository, validation via the schema. */
 export const MessageService = {
     /** Validates and persists a contact message, then notifies the owner by email. */
-    create: async (input: PostMessageRequest): Promise<PostMessageResponse> => {
+    create: async (input: PostMessagePayload): Promise<PostMessageResponse> => {
         const { name, email, phone, message } = input
         const { error } = MessageSchema.validate(input)
         if (error) throw Server.ApiResponder.badRequest(error)

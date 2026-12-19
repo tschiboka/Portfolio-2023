@@ -1,8 +1,8 @@
 import { AxiosError } from 'axios'
 import { useQuery } from '@tanstack/react-query'
 import { isTruthy, Query } from '@common-utils'
+import type { GetSessionResponse } from '@api/app'
 import type { ErrorResponse } from '@common-utils'
-import type { GetSessionResponse } from '@common-types'
 
 /**
  * Rehydrates the session from a stored token, re-asking on the interval the settings name, so the

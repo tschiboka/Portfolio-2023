@@ -1,0 +1,19 @@
+type: object
+required:
+    - visits
+    - likes
+    - messages
+    - errors
+properties:
+    visits:
+        type: integer
+        description: How many visit events the filtered feed holds.
+    likes:
+        type: integer
+        description: How many like events the filtered feed holds.
+    messages:
+        type: integer
+        description: How many message events the filtered feed holds.
+    errors:
+        type: integer
+        description: How many error events the filtered feed holds.

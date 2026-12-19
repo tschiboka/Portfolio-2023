@@ -10,7 +10,6 @@ import { TableDownloadButton } from './TableDownloadButton'
 import { TableSkeleton } from './TableSkeleton'
 import { TableSlots, TableSlotsUtils } from './TableSlots'
 import { Overlay } from '../Overlay'
-import type { ReactNode } from 'react'
 import type { Dictionary, Optional } from '@common-utils'
 import type { TableFilterPanelHandle } from './TableFilter'
 import type { Table as TableProps, TableColumns } from './Table.types'
@@ -26,7 +25,7 @@ import './Table.styles.css'
  * <Table columns={columns} data={rows} ariaLabel="Visits" />
  */
 export const Table = Object.assign(
-    <TData extends Dictionary<ReactNode>, TContext = unknown>({
+    <TData extends Dictionary, TContext = unknown>({
         id,
         title,
         data = [] as TData[],

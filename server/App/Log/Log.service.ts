@@ -1,22 +1,17 @@
 ﻿import { Transformer, Paging } from '@common-utils'
 import { LogRepository } from './Log.repository'
-import type {
-    GetLogQuery,
-    GetLogTableResponse,
-    GetLogResponse,
-    DeleteLogResponse,
-    Log,
-} from '@common-types'
+import type { DeleteLogResponse, LogPage, LogResource, LogTable } from '@api/app'
+import type { GetLogQuery } from './Log.types'
 
 /** Business logic for logs - persistence via the repository. */
 export const LogService = {
     /** Returns the full log table for the admin UI. */
-    table: async (): Promise<GetLogTableResponse> => {
+    table: async (): Promise<LogTable> => {
         const logs = await LogRepository.find()
-        return { table: logs.map(Transformer.Api.toApiResource<Log>) }
+        return { table: logs.map(Transformer.Api.toApiResource<LogResource>) }
     },
     /** Returns a paginated, sorted and projected page of logs. */
-    paged: async (query: GetLogQuery): Promise<GetLogResponse> => {
+    paged: async (query: GetLogQuery): Promise<LogPage> => {
         const { sortBy, select } = query
         const desc = query.desc === 'true'
         const sortString = `${desc ? '-' : ''}${sortBy === 'timestamp' ? '_id' : sortBy}`
@@ -26,7 +21,7 @@ export const LogService = {
         const logs = await LogRepository.findPaged(sortString, skip, limit, select)
         const total = await LogRepository.count()
 
-        return { log: logs.map(Transformer.Api.toApiResource<Log>), total }
+        return { log: logs.map(Transformer.Api.toApiResource<LogResource>), total }
     },
     /** Deletes a batch of logs by ids. */
     remove: async (ids: string[]): Promise<DeleteLogResponse> => {

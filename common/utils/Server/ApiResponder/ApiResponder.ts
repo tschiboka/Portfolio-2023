@@ -5,7 +5,7 @@ import { ResolveErrorMessage } from '../ResolveErrorMessage'
 import { isUndefined } from '../../Predicate'
 import { ApiMessage } from '../../Messages/ApiMessage'
 import type { Response } from 'express'
-import type { ErrorContext } from '@common-types'
+import type { ErrorContext } from '../ApiError'
 import type { Dictionary } from '../../Generics'
 
 /**
@@ -17,7 +17,10 @@ export const ApiResponder = {
     notFound: (resource: string, context?: ErrorContext): ApiError =>
         new ApiError(HttpStatus.NOT_FOUND, ApiMessage.notFound(resource), context),
     badRequest: (input: unknown, context?: ErrorContext): ApiError =>
-        new ApiError(HttpStatus.BAD_REQUEST, ResolveErrorMessage(input), context),
+        new ApiError(HttpStatus.BAD_REQUEST, ResolveErrorMessage(input), {
+            title: ApiMessage.invalidRequest(),
+            ...context,
+        }),
     invalidId: (resource: string, context?: ErrorContext): ApiError =>
         new ApiError(HttpStatus.BAD_REQUEST, ApiMessage.invalidId(resource), context),
     forbidden: (context?: ErrorContext): ApiError =>
@@ -36,5 +39,6 @@ export const ApiResponder = {
         isUndefined(data)
             ? res.status(HttpStatus.CREATED).send()
             : res.status(HttpStatus.CREATED).json(data),
-    text: (res: Response, text: string): Response => res.status(HttpStatus.OK).send(text),
+    text: (res: Response, text: string): Response =>
+        res.status(HttpStatus.OK).set('Content-Type', 'text/plain').send(text),
 }

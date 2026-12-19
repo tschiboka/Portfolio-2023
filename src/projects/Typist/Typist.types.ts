@@ -1,8 +1,12 @@
-import { Keystroke as SharedKeystroke, RoundResponse, TypingStats } from '@common-types'
 import { EditorWord } from './Editor/Character'
 import type { Dispatch, ReactNode } from 'react'
+import type {
+    Keystroke as SharedKeystroke,
+    PostTypistRoundResponse,
+    TypingStats,
+} from '@api/projects'
 
-export type { RoundResponse, TypingStats }
+export type { PostTypistRoundResponse, TypingStats }
 
 export type TypistProviderProps = { children: ReactNode }
 
@@ -11,9 +15,6 @@ export type TypistEvent = 'none' | 'started' | 'paused' | 'ended' | 'resumed' | 
 
 // FE extends shared Keystroke: actual is always present on the client
 export type Keystroke = SharedKeystroke & { actual: string }
-
-/** What a completed round sends back: the keystrokes the run recorded. */
-export type PostRoundRequest = { keystrokes: SharedKeystroke[] }
 
 export type TypistEditorState = {
     status: TypistStatus

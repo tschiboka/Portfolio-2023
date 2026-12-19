@@ -1,0 +1,12 @@
+type: object
+required:
+    - totalItems
+    - totalPages
+    - pageNumber
+properties:
+    totalItems:
+        type: number
+    totalPages:
+        type: number
+    pageNumber:
+        type: number

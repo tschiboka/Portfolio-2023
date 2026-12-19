@@ -1,11 +1,4 @@
 ﻿import type { Document } from 'mongoose'
-import type {
-    GetSettingsResponse,
-    PostSettingsRequest,
-    PostSettingsResponse,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
 
 /** Mongoose document shape for application settings. */
 export type ISetting = Document & {
@@ -30,9 +23,3 @@ export type SettingsInput = {
     sessionTokensExpireInMs?: number
     sessionHeartbeatInMs?: number
 }
-
-export type GetSettingsReq = TypedRequest
-export type GetSettingsRes = TypedResponse<GetSettingsResponse>
-
-export type PostSettingsReq = TypedRequest<{ body: PostSettingsRequest }>
-export type PostSettingsRes = TypedResponse<PostSettingsResponse>

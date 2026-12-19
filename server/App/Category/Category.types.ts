@@ -1,12 +1,6 @@
 ﻿import type { ObjectId } from 'mongodb'
 import type { Document } from 'mongoose'
 import type { Nullable } from '@common-utils'
-import type {
-    GetCategoryResponse,
-    PostCategoryRequest,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
 
 /** Mongoose document shape for a category. */
 export type ICategory = Document & {
@@ -30,9 +24,3 @@ export type CategoryInput = {
     status?: string
     parentId?: string
 }
-
-export type GetCategoriesReq = TypedRequest<{ query: { isParent?: string } }>
-export type GetCategoriesRes = TypedResponse<{ data: GetCategoryResponse[] }>
-
-export type PostCategoryReq = TypedRequest<{ body: PostCategoryRequest }>
-export type PostCategoryRes = TypedResponse

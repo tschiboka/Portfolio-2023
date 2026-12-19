@@ -1,9 +1,8 @@
-import type { ReactNode } from 'react'
 import type { Dictionary } from '@common-utils'
 import type { CellMeta, TableSelection } from '../Table.types'
 import './TableCheckbox.styles.css'
 
-type TableCheckboxCellProps<TData extends Dictionary<ReactNode>, TContext> = {
+type TableCheckboxCellProps<TData extends Dictionary, TContext> = {
     row: TData
     meta: CellMeta<TData, TContext>
     selection: TableSelection<TData, TContext>
@@ -18,7 +17,7 @@ type TableCheckboxCellProps<TData extends Dictionary<ReactNode>, TContext> = {
  * @example
  * <TableCheckboxCell row={row} meta={meta} selection={selection} />
  */
-export const TableCheckboxCell = <TData extends Dictionary<ReactNode>, TContext>({
+export const TableCheckboxCell = <TData extends Dictionary, TContext>({
     row,
     meta,
     selection,

@@ -1,7 +1,7 @@
 import { MockBuilder } from '@common-ux/Test'
 import { TestMocks } from '@common-mocks'
 import { Paths } from '@common-utils'
-import type { GetLikeResponse, GetLikeSummaryResponse, PostLikeResponse } from '@common-types'
+import type { LikeCount, LikeSummary, PostLikeResponse } from '@api/app'
 
 /** Base like response, recorded against the client home route. */
 const postLike = MockBuilder<PostLikeResponse>({
@@ -12,10 +12,10 @@ const postLike = MockBuilder<PostLikeResponse>({
 })
 
 /** The count for one path. */
-const getLikes = MockBuilder<GetLikeResponse>({ likes: 1 })
+const getLikes = MockBuilder<LikeCount>({ likes: 1 })
 
 /** Counts for every path, keyed by path. */
-const getLikeSummary = MockBuilder<GetLikeSummaryResponse>({
+const getLikeSummary = MockBuilder<LikeSummary>({
     likes: { [Paths.Client.App.Home]: 1 },
 })
 

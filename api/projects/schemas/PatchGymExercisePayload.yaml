@@ -1,0 +1,34 @@
+type: object
+properties:
+    name:
+        type: string
+    type:
+        $ref: './ExerciseType.yaml'
+    difficulty:
+        $ref: './DifficultyLevel.yaml'
+    description:
+        type: string
+    primaryMuscleGroups:
+        type: array
+        items:
+            $ref: './MuscleGroupResource.yaml'
+    secondaryMuscleGroups:
+        type: array
+        items:
+            $ref: './MuscleGroupResource.yaml'
+    unilateral:
+        type: boolean
+    equipment:
+        type: array
+        items:
+            $ref: './EquipmentResource.yaml'
+    instructions:
+        type: string
+    notes:
+        type: string
+    image:
+        type: string
+    video:
+        type: string
+    url:
+        type: string

@@ -1,5 +1,4 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
-import { ReactNode } from 'react'
 import { hasLength, isDefined, isFunction } from '@common-utils'
 import { ExpandedRow } from './ExpandedRow'
 import {
@@ -16,7 +15,7 @@ import { TableUtils } from '../Table.utils'
 import type { Dictionary, Optional, VoidFunction } from '@common-utils'
 import './TableRow.styles.css'
 
-type TableRowProps<TData extends Dictionary<ReactNode>, TContext> = {
+type TableRowProps<TData extends Dictionary, TContext> = {
     row: TData
     index: number
     data: TData[]
@@ -44,7 +43,7 @@ type TableRowProps<TData extends Dictionary<ReactNode>, TContext> = {
  * @example
  * <TableRow row={row} index={0} data={rows} columns={columns} {...rowState} />
  */
-export const TableRow = <TData extends Dictionary<ReactNode>, TContext>({
+export const TableRow = <TData extends Dictionary, TContext>({
     row,
     index,
     data,

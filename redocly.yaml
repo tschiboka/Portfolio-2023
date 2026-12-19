@@ -1,0 +1,31 @@
+extends:
+    - recommended
+
+apis:
+    app:
+        root: api/app/openapi.yaml
+    projects:
+        root: api/projects/openapi.yaml
+
+rules:
+    info-license: off
+    info-license-strict: off
+    no-unused-components: off
+    operation-4xx-response: off
+    operation-operationId: error
+    security-defined: off
+    tag-description: off
+    rule/operation-id-camel-case:
+        subject:
+            type: Operation
+            property: operationId
+        assertions:
+            pattern: /^[a-z][a-zA-Z0-9]*$/
+        message: operationId must be camelCase.
+    rule/no-nullable:
+        subject:
+            type: Schema
+            property: nullable
+        assertions:
+            defined: false
+        message: Never use nullable — declare a 3.1 type union instead.

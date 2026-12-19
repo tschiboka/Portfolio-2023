@@ -1,12 +1,17 @@
 import type { Dictionary, Nullable } from '@common-utils'
-import type { Paging, TableSortState, TableState, UrlPersistenceConfig } from '../Table.hooks.types'
+import type {
+    TablePagingState,
+    TableSortingState,
+    TableState,
+    UrlPersistenceConfig,
+} from '../Table.hooks.types'
 import type { FilterDefinitions } from '../TableFilter'
 
 /** Args to the URL-persistence hook — mirrors `UseTableConfig` naming. */
 export type UseTableUrlPersistenceArgs<TFilters extends Dictionary> = {
     filters?: FilterDefinitions<TFilters>
-    defaultSort: TableSortState
-    defaultPaging: Paging
+    defaultSort: TableSortingState
+    defaultPaging: TablePagingState
     config?: UrlPersistenceConfig
 }
 

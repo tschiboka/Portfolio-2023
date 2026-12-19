@@ -27,6 +27,7 @@ export class BreakdownTableHarness extends WebsiteStatsHarness {
             summaryPill: { via: () => Test.Pill('message (1)') },
             rowActions: { role: 'button', name: 'Row actions' },
             detailsDialog: { role: 'dialog', name: 'Message Details' },
+            errorDetailsDialog: { role: 'dialog', name: 'Error Details' },
         } satisfies ElementMap
     }
 

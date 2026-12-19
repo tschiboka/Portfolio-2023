@@ -187,6 +187,10 @@ describe('ApiMessage passthrough messages', () => {
     )
 })
 
+describe('ApiMessage.invalidRequest', () =>
+    it('should say the request is invalid', () =>
+        expect(ApiMessage.invalidRequest()).toBe('Invalid request')))
+
 describe('ApiMessage.invalid', () =>
     it.each([
         ['token', 'Invalid token'],

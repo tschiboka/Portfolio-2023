@@ -4,7 +4,7 @@ import { Version } from '@shared-context'
 import { DateTime } from '@common-utils'
 import { VersionTestUtils } from '@common-utils/Version/tests/Version.spec.utils'
 import { VersionBadge } from '../components'
-import type { GetVersionResponse } from '@common-types'
+import type { GetVersionResponse } from '@common-utils'
 
 const version: GetVersionResponse = {
     version: '2.0.0',

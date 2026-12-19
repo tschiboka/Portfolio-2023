@@ -1,13 +1,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import {
-    GetLikeResponse,
-    GetLikeSummaryResponse,
-    PostLikeRequest,
-    PostLikeResponse,
-} from '@common-types'
 import { ErrorResponse, isTruthy, Query } from '@common-utils'
 import { Session } from '@shared-context'
 import type { AxiosError } from 'axios'
+import type { LikeCount, LikeSummary, PostLikePayload, PostLikeResponse } from '@api/app'
 
 /**
  * Registers a like against a page path.
@@ -18,7 +13,7 @@ const usePostLike = () => {
     const token = Session.useContext().session?.token
     const request = Query.FeatureQuery().path('Like').token(token).build()
 
-    return useMutation<PostLikeResponse, AxiosError<ErrorResponse>, PostLikeRequest>({
+    return useMutation<PostLikeResponse, AxiosError<ErrorResponse>, PostLikePayload>({
         mutationKey: Query.QueryKey.Likes.build(),
         ...request.Post(),
     })
@@ -33,8 +28,8 @@ const usePostLike = () => {
 const useGetLikes = (path: string) => {
     const request = Query.FeatureQuery().path('Like').query({ path }).build()
 
-    return useQuery<GetLikeResponse, AxiosError<ErrorResponse>>({
-        ...request.Get<GetLikeResponse>(Query.QueryKey.Likes.byFilters({ path }).build()),
+    return useQuery<LikeCount, AxiosError<ErrorResponse>>({
+        ...request.Get<LikeCount>(Query.QueryKey.Likes.byFilters({ path }).build()),
         enabled: isTruthy(path),
     })
 }
@@ -47,8 +42,8 @@ const useGetLikes = (path: string) => {
 const useGetLikeSummary = () => {
     const request = Query.FeatureQuery().path('Like').build()
 
-    return useQuery<GetLikeSummaryResponse, AxiosError<ErrorResponse>>(
-        request.Get<GetLikeSummaryResponse>(Query.QueryKey.Likes.build()),
+    return useQuery<LikeSummary, AxiosError<ErrorResponse>>(
+        request.Get<LikeSummary>(Query.QueryKey.Likes.build()),
     )
 }
 

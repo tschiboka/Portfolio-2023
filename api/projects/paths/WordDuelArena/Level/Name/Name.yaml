@@ -1,0 +1,33 @@
+paths:
+    /projects/word_duel_arena/level/name/{name}:
+        get:
+            operationId: getWdaLevel
+            summary: One level by name.
+            tags:
+                - word-duel-arena
+            parameters:
+                - name: name
+                  in: path
+                  required: true
+                  description: The level's identifier.
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: The level.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../schemas/WdaLevelResource.yaml'
+                '404':
+                    description: No level with that name exists.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../../../common/ErrorResponse.yaml'

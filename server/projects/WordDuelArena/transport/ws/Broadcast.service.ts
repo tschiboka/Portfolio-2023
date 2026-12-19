@@ -1,12 +1,12 @@
-﻿import { WdaWsResponseTypes } from '@common-types/projects/wda'
+﻿import { WdaWsResponseTypes } from '@api/projects'
 import { validateSession } from './validation'
-import type { Nullable } from '@common-utils'
 import type {
     WdaClientSessionState,
     WdaPublicPlayer,
     WdaPlayableLevelWord,
     WdaWsResponse,
-} from '@common-types/projects/wda'
+} from '@api/projects'
+import type { Nullable } from '@common-utils'
 import type { DeviceWebSocket } from './WS.types'
 import type {
     Session,

@@ -1,16 +1,16 @@
 /* eslint-disable standards/matching-spec -- TODO [0013] check the convention */
 import Joi from 'joi'
-import { DIFFICULTY_LEVELS, EXERCISE_SOURCES, EXERCISE_TYPES } from '@common-types'
 import { ExercisesConstants } from './Exercises.constants'
+import { GymConstants } from '../Gym.constants'
 import type { ValidationResult } from 'joi'
 import type { ExerciseValidationInput } from './Exercises.types'
 
 const schema = Joi.object({
     name: Joi.string().required().trim(),
     type: Joi.string()
-        .valid(...EXERCISE_TYPES)
+        .valid(...GymConstants.exerciseTypes)
         .required(),
-    difficulty: Joi.string().valid(...DIFFICULTY_LEVELS),
+    difficulty: Joi.string().valid(...GymConstants.difficultyLevels),
     description: Joi.string(),
     primaryMuscleGroups: Joi.array()
         .items(Joi.string().valid(...ExercisesConstants.muscleGroupValues))
@@ -27,7 +27,7 @@ const schema = Joi.object({
     video: Joi.string(),
     url: Joi.string(),
     source: Joi.string()
-        .valid(...EXERCISE_SOURCES)
+        .valid(...GymConstants.exerciseSources)
         .required(),
     ownerId: Joi.string().when('source', {
         is: 'user',

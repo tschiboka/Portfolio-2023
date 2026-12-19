@@ -2,14 +2,14 @@
 import { LikeSchema } from './Like.schema'
 import { LikeRepository } from './Like.repository'
 import { BreakdownModel } from '../Breakdown'
+import type { LikeCount, LikeSummary, PostLikeResponse } from '@api/app'
 import type { Dictionary } from '@common-utils'
-import type { GetLikeSummaryResponse, GetLikeResponse, PostLikeResponse } from '@common-types'
 import type { LikeInput } from './Like.types'
 
 /** Business logic for likes - persistence via the repository, validation via the schema. */
 export const LikeService = {
     /** Returns likes grouped by path. */
-    summary: async (): Promise<GetLikeSummaryResponse> => {
+    summary: async (): Promise<LikeSummary> => {
         const likes = await LikeRepository.find()
         const likesByPath = likes.reduce<Dictionary<number>>((grouped, like) => {
             grouped[like.path] = (grouped[like.path] ?? 0) + 1
@@ -18,7 +18,7 @@ export const LikeService = {
         return { likes: likesByPath }
     },
     /** Returns the number of likes recorded for a single path. */
-    countByPath: async (path: string): Promise<GetLikeResponse> => {
+    countByPath: async (path: string): Promise<LikeCount> => {
         const likes = await LikeRepository.countByPath(path)
         return { likes }
     },

@@ -3,7 +3,7 @@ import { Resend } from 'resend'
 import { ApiMessage } from '@common-utils'
 import { MessageConstants } from './Message.constants'
 import { MailConstants } from '../Mail'
-import type { PostMessageRequest } from '@common-types'
+import type { PostMessagePayload } from '@api/app'
 
 export const MessageUtils = {
     /**
@@ -12,9 +12,7 @@ export const MessageUtils = {
      * @param input - the message's own fields.
      * @returns the email's HTML.
      */
-    buildNotificationEmail: (
-        input: Pick<PostMessageRequest, 'name' | 'email' | 'phone' | 'message'>,
-    ): string => {
+    buildNotificationEmail: (input: PostMessagePayload): string => {
         const { name, email, phone, message } = input
         return `
         <h1>You have a new message!</h1>
@@ -36,9 +34,7 @@ export const MessageUtils = {
      *
      * @param input - the message's own fields.
      */
-    sendNotificationEmail: async (
-        input: Pick<PostMessageRequest, 'name' | 'email' | 'phone' | 'message'>,
-    ): Promise<void> => {
+    sendNotificationEmail: async (input: PostMessagePayload): Promise<void> => {
         const { email } = input
         const resendApiKey = process.env.RESEND_API_KEY
 

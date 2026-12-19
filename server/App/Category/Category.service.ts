@@ -2,7 +2,8 @@
 import { Transformer, Server, ApiMessage } from '@common-utils'
 import { CategoryRepository } from './Category.repository'
 import { CategorySchema } from './Category.schema'
-import type { CurrentUser, GetCategoryResponse, PostCategoryRequest } from '@common-types'
+import type { CategoryResource, PostCategoryPayload } from '@api/app'
+import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { ICategory } from './Category.types'
 
 /** Business logic for categories persistence via the repository, validation via the schema. */
@@ -11,15 +12,15 @@ export const CategoryService = {
      * Lists the requesting user's categories. When `isParent` is set, returns only parent
      * categories; otherwise all the user's categories.
      */
-    list: async (user: CurrentUser, isParent: boolean): Promise<GetCategoryResponse[]> => {
+    list: async (user: CurrentUser, isParent: boolean): Promise<CategoryResource[]> => {
         const { _id } = user
         const categories = isParent
             ? await CategoryRepository.findParentsByUser(_id)
             : await CategoryRepository.findByUser(_id)
-        return categories.map(Transformer.Api.toApiResource<GetCategoryResponse>)
+        return categories.map(Transformer.Api.toApiResource<CategoryResource>)
     },
     /** Creates a category for the requesting user, enforcing uniqueness + parent rules. */
-    create: async (user: CurrentUser, input: PostCategoryRequest): Promise<GetCategoryResponse> => {
+    create: async (user: CurrentUser, input: PostCategoryPayload): Promise<CategoryResource> => {
         const { _id } = user
 
         const duplicates = await CategoryRepository.findByUserAndName(_id, input.name)
@@ -45,6 +46,6 @@ export const CategoryService = {
             userId: new mongoose.Types.ObjectId(String(_id)),
         } as Partial<ICategory>)
         await CategoryRepository.save(category)
-        return Transformer.Api.toApiResource<GetCategoryResponse>(category)
+        return Transformer.Api.toApiResource<CategoryResource>(category)
     },
 }

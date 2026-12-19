@@ -1,5 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
-import { ReactNode, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { hasLength } from '@common-utils'
 import { Overlay } from '../../Overlay'
 import type { Dictionary } from '@common-utils'
@@ -7,7 +7,7 @@ import type { CellMeta, TableAction } from '../Table.types'
 import type { ActionMenuItem } from '../../Overlay'
 import './TableActions.styles.css'
 
-type TableActionsProps<TData extends Dictionary<ReactNode>, TContext> = {
+type TableActionsProps<TData extends Dictionary, TContext> = {
     actions: TableAction<TData, TContext>[]
     meta: CellMeta<TData, TContext>
     disabled?: boolean
@@ -22,7 +22,7 @@ type TableActionsProps<TData extends Dictionary<ReactNode>, TContext> = {
  * @example
  * <TableActions actions={actions} meta={meta} />
  */
-export const TableActions = <TData extends Dictionary<ReactNode>, TContext>({
+export const TableActions = <TData extends Dictionary, TContext>({
     actions,
     meta,
     disabled = false,

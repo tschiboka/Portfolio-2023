@@ -1,0 +1,40 @@
+paths:
+    /api/breakdowns/backfill:
+        post:
+            operationId: postBackfill
+            summary: Rebuilds the daily breakdown from every visit and like record.
+            tags:
+                - breakdown
+            security:
+                - bearerAuth: []
+            responses:
+                '200':
+                    description: The number of breakdown rows written.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - upserted
+                                properties:
+                                    upserted:
+                                        type: integer
+                                        description: Number of daily breakdown rows upserted.
+                '401':
+                    description: No valid bearer token was sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '403':
+                    description: The caller is not an admin.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

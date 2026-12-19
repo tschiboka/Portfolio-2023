@@ -1,0 +1,19 @@
+type: object
+required:
+    - name
+    - description
+    - icon
+properties:
+    name:
+        type: string
+    description:
+        type: string
+    icon:
+        type: string
+    color:
+        type: string
+    status:
+        $ref: './CategoryStatus.yaml'
+    parentId:
+        type: string
+        description: The parent category's id; absent for a top-level category.

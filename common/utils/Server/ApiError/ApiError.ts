@@ -1,5 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0012] check the convention */
-import type { ErrorContext } from '@common-types'
+import type { ErrorContext } from './ApiError.types'
 import type { HttpStatusCode } from '../HttpStatus'
 
 /**

@@ -17,7 +17,7 @@ const schema = Joi.object({
     color: Joi.string(),
     status: Joi.string().valid('active', 'inactive', 'deleted'),
     parentId: (Joi as unknown as { objectId: (schema: unknown) => Schema })
-        .objectId(Joi as never)
+        .objectId(Joi)
         .optional(),
 })
 

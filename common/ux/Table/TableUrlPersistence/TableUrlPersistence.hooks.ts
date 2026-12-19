@@ -4,7 +4,7 @@ import { isDefined, Objects, Url, Numbers } from '@common-utils'
 import { TableUrlPersistenceConfig } from './TableUrlPersistence.config'
 import type { Dictionary, Optional, Nullable } from '@common-utils'
 import type { TableUrlPersistence, UseTableUrlPersistenceArgs } from './TableUrlPersistence.types'
-import type { TableSortState, TableState } from '../Table.hooks.types'
+import type { TableSortingState, TableState } from '../Table.hooks.types'
 import type { FilterConfig, FilterDefinitions } from '../TableFilter'
 
 /**
@@ -101,7 +101,7 @@ const useUrlState = <TFilters extends Dictionary>({
             filters: readFilterValues(searchParams, filterDefs, namespace),
             sorting: {
                 column: sortBy ?? defaultSort.column,
-                direction: (dir as TableSortState['direction']) ?? defaultSort.direction,
+                direction: (dir as TableSortingState['direction']) ?? defaultSort.direction,
             },
             pagination: {
                 pageNumber: page,

@@ -1,0 +1,9 @@
+type: object
+required:
+    - value
+    - label
+properties:
+    value:
+        $ref: './EquipmentResource.yaml'
+    label:
+        type: string

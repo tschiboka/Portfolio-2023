@@ -2,13 +2,9 @@
 import { ActivityRepository } from './Activity.repository'
 import { ActivityTransformers } from './Activity.transformers'
 import { ActivityConstants } from './Activity.constants'
+import type { ActivityEventResource, ActivityFeedContext, GetActivityFeedResponse } from '@api/app'
 import type { Dictionary } from '@common-utils'
-import type {
-    ActivityEvent,
-    ActivityFeedContext,
-    GetActivityFeedQuery,
-    GetActivityFeedResponse,
-} from '@common-types'
+import type { GetActivityFeedQuery } from './Activity.types'
 
 /**
  * Business logic for the activity feed - aggregates the latest activity across visits, likes,
@@ -32,7 +28,7 @@ export const ActivityService = {
         const pathFilter: Dictionary = path ? { path: { $regex: path, $options: 'i' } } : {}
 
         // Build each collection's rows in parallel, only for the requested type(s).
-        const queries: Promise<ActivityEvent[]>[] = []
+        const queries: Promise<ActivityEventResource[]>[] = []
 
         if (!type || type === 'visit')
             queries.push(

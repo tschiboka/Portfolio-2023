@@ -8,6 +8,7 @@ import { ansi } from './ansi.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const manifestPath = join(root, 'package.json')
+const apiPaths = ['app', 'projects'].map((project) => `api/${project}/openapi.yaml`)
 
 /** The answer the hook read from the terminal, if it asked for one. */
 const answer = process.argv[2]
@@ -41,7 +42,16 @@ const acceptedVersions = (version) => {
 const writeVersion = (version) => {
     const manifest = readFileSync(manifestPath, 'utf8')
     writeFileSync(manifestPath, manifest.replace(/("version":\s*")[^"]+(")/, `$1${version}$2`))
-    execSync('git add package.json', { cwd: root })
+
+    apiPaths.forEach((path) => {
+        const entry = readFileSync(join(root, path), 'utf8')
+        writeFileSync(
+            join(root, path),
+            entry.replace(/^ {4}version: .*$/m, `    version: ${version}`),
+        )
+    })
+
+    execSync(`git add package.json ${apiPaths.join(' ')}`, { cwd: root })
 }
 
 const pick = (choice, accepted) =>

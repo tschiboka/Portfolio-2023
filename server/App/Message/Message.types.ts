@@ -1,10 +1,4 @@
 ﻿import type { Document } from 'mongoose'
-import type {
-    PostMessageRequest,
-    PostMessageResponse,
-    TypedRequest,
-    TypedResponse,
-} from '@common-types'
 
 /** Mongoose document shape for a contact message. */
 export type IMessage = Document & {
@@ -25,6 +19,3 @@ export type MessageInput = {
     isRead?: boolean
     date?: Date
 }
-
-export type PostMessageReq = TypedRequest<{ body: PostMessageRequest }>
-export type PostMessageRes = TypedResponse<PostMessageResponse>

@@ -1,0 +1,15 @@
+type: object
+required:
+    - candle1
+    - candle2
+    - candle3
+    - candle4
+properties:
+    candle1:
+        type: boolean
+    candle2:
+        type: boolean
+    candle3:
+        type: boolean
+    candle4:
+        type: boolean

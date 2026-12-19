@@ -1,0 +1,27 @@
+paths:
+    /projects/gym/equipment:
+        get:
+            operationId: getGymEquipmentOptions
+            summary: The equipment an exercise can be done with.
+            tags:
+                - gym
+            responses:
+                '200':
+                    description: The equipment options.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - equipment
+                                properties:
+                                    equipment:
+                                        type: array
+                                        items:
+                                            $ref: '../../schemas/EquipmentOption.yaml'
+                '500':
+                    description: An unexpected failure.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '../../../common/ErrorResponse.yaml'

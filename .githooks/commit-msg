@@ -55,4 +55,4 @@ step "[commit-lint]" npm run lint
 
 step "[commit-tsc]" npm run tsc
 
-step "[commit-tests]" npm run test:run
+step "[commit-tests]" npm run run:test

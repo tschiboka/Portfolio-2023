@@ -1,0 +1,8 @@
+type: object
+required:
+    - table
+properties:
+    table:
+        type: array
+        items:
+            $ref: './LogResource.yaml'

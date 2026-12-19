@@ -1,0 +1,9 @@
+type: object
+required:
+    - visits
+properties:
+    visits:
+        type: object
+        description: Visit counts keyed by path; paths without visits are absent.
+        additionalProperties:
+            type: integer

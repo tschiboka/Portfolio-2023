@@ -133,6 +133,11 @@ export const ToastsData: {
             note: 'Answers 400. An error, unless the request asked to be left alone: Login does, and shows it in the form.',
         },
         {
+            label: 'Invalid request',
+            route: 'invalid-request',
+            note: "Answers 400. The validator's shape: a title, the long answer and the field errors in data.",
+        },
+        {
             label: 'Forbidden',
             route: 'forbidden',
             note: 'Answers 403. A warning, because the session is fine and the permission is not.',

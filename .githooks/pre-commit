@@ -20,6 +20,16 @@ if ! git diff --cached --quiet -- common/ux/tokens.generated.css \
     printf '\033[36m%s\033[0m\n' "[commit-tokens] mirrors regenerated and staged"
 fi
 
+# The generated API types are committed, so this gate repairs them before any later gate
+# reads them, the same way the token mirrors are repaired.
+step "[commit-api]" npm run --silent build:api
+
+git add -- api/app/generated api/projects/generated
+
+if ! git diff --cached --quiet -- api/app/generated api/projects/generated; then
+    printf '\033[36m%s\033[0m\n' "[commit-api] regenerated and staged"
+fi
+
 # Saving formats through the editor. A commit that never went through the editor has to arrive in
 # the same shape, so the whole tree is rewritten and every tracked change re-staged before any
 # later gate reads the index.

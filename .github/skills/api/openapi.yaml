@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info:
+    title: Tschiboka Hub — App API
+    version: 4.0.0
+servers:
+    - url: /
+paths:
+    /api/feature:
+        $ref: './paths/Feature.yaml#/paths/~1api~1feature'
+components:
+    securitySchemes:
+        bearerAuth:
+            type: http
+            scheme: bearer
+            bearerFormat: JWT

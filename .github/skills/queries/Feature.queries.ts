@@ -16,7 +16,7 @@ import type {
     GetFeatureSubfeatureResponse,
     PostFeatureRequest,
     PostFeatureResponse,
-} from '@common-types'
+} from '@api/app'
 import type { AxiosError } from 'axios'
 import type { FeatureFormData } from './Feature.types'
 

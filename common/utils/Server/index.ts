@@ -22,8 +22,10 @@ export const Server = {
     ResolveErrorMessage,
 }
 
+export type { ErrorContext } from './ApiError'
 export type { HttpStatusCode } from './HttpStatus'
-export type { OwnedResource } from './Permissions'
+export type { CurrentUser, OwnedResource } from './Permissions'
+export type { TypedHandler, TypedRequest, TypedResponse, TypedRouter } from './Router'
 export type {
     CrudRepository,
     Deleteable,
